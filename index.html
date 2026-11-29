@@ -69,7 +69,7 @@
 <script id="uc-addon">
 /* Seite im Aufbau: Besucher sehen einen Hinweis hinter einem Vorhang; Tester schalten die Seite mit dem Passwort frei (gilt pro Gerät bzw. App).
    Zum Freigeben für alle: AN auf false setzen. Gespeichert ist nur der SHA-256-Wert des Passworts. Kein echter Zugriffsschutz. */
-(function(){var AN=true,H="3e2633fc79adcf6115d64e34bf399d8e8f89f4ee0be9b9e46bdcd683b6aefd1a",K="skTester";if(!AN)return;
+(function(){var AN=true,H="34d71790615572b2be4bf9af3974e103e7bd8f9d419f88a980bec22fd10aa18d",K="skTester";if(!AN)return;
 function ok(){try{return localStorage.getItem(K)===H.slice(0,16)}catch(e){return false}}
 function set(){try{localStorage.setItem(K,H.slice(0,16))}catch(e){}}
 function hash(t){try{return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return(x<16?"0":"")+x.toString(16)}).join("")})}catch(e){return Promise.resolve("")}}
@@ -1637,7 +1637,7 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-11-26b"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-11-29a"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
