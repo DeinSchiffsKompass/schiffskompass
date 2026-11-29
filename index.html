@@ -1677,7 +1677,7 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-11-29f"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-11-29g"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
@@ -2806,6 +2806,8 @@ var dt=E("details","kfov"),sm=E("summary",null,"📖 Alle Kabinenlagen im Überb
 var ou=E("ul");O.forEach(function(x){var li=E("li");var d=E("div");var bb=E("b",null,x[0]);bb.style.display="block";d.appendChild(bb);d.appendChild(document.createTextNode(x[1]));li.appendChild(d);ou.appendChild(li)});dt.appendChild(ou);pan.appendChild(dt);
 var ag=E("button","kfagain","↺ Noch einmal starten");ag.onclick=function(){A={};step=0;render()};pan.appendChild(ag);pan.scrollTop=0}}
 var KI={
+alarm:"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z M10 20.5a2 2 0 0 0 4 0 M12 3v2 M3.5 8.5a9 9 0 0 1 2.2-3.8 M20.5 8.5a9 9 0 0 0-2.2-3.8",
+cap:"M2.5 9.5C2.5 6.5 7 4.5 12 4.5s9.5 2 9.5 5c0 1.6-2 2.6-3.5 3H6c-1.5-.4-3.5-1.4-3.5-3z M6 12.5v3h12v-3 M6 15.5c1.5 2.5 3.6 3.6 6 3.6s4.5-1.1 6-3.6 M12 6.4v3.6 M10.2 8.2h3.6",
 radar:"M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18 M12 7.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 1 1 0-9 M12 12l6.4-6.4 M12 12h.01",
 cal:"M4 6.5a1.5 1.5 0 0 1 1.5-1.5h13A1.5 1.5 0 0 1 20 6.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5z M4 10h16 M8 3v4 M16 3v4 M8 14h.01 M12 14h.01 M16 14h.01 M8 17.5h.01 M12 17.5h.01",
 rnor:"M2 19.5 7.5 5.5 12 15 M11 13l4.5-6.5 6.5 13 M2 21.5c1.7 0 1.7-1 3.3-1s1.7 1 3.4 1 1.6-1 3.3-1 1.7 1 3.3 1 1.7-1 3.4-1 1.6 1 3.3 1",
@@ -3297,7 +3299,7 @@ function jump(id,txt){[400,1400].forEach(function(ms){setTimeout(function(){var 
 function go(h){if(location.hash==="#"+h)window.dispatchEvent(new HashChangeEvent("hashchange"));else location.hash="#"+h}
 function series(){var S=[];[].forEach.call(document.querySelectorAll("#v-tipps .treihe"),function(x){var n=x.textContent.replace(/\s*\(.*\)$/,"");if(S.indexOf(n)<0)S.push(n)});return S}
 var M={
- flotte:function(){return[["Alle Schiffe heute",function(){go("flotte")}],["Kapitäne & Crew",function(){go("flotte");jump("fleetupd")}],["Routen-Radar",function(){go("radar")},"radar","NEU"],["Crew-Alarm",function(){go("start");setTimeout(function(){tile(".pushtile")},60)}]]},
+ flotte:function(){return[["Alle Schiffe heute",function(){go("flotte")},"globe"],["Kapitäne & Crew",function(){go("flotte");jump("fleetupd")},"cap"],["Routen-Radar",function(){go("radar")},"radar","NEU"],["Crew-Alarm",function(){go("start");setTimeout(function(){tile(".pushtile")},60)},"alarm"]]},
  reise:function(){return[["Kabinen-Finder",function(){go("kabinen")},"bed","NEU"],["Reise-Countdown",function(){go("countdown")},"clock"],["Gut zu wissen an Bord",null],["Internet an Bord",function(){go("internet")},"wifi"],["Deine Reiseart",null],["Allein reisen",function(){go("allein")},"person"],["Queer reisen (LGBTQIA+)",function(){go("queer")},"rainbow"],["Junge Leute (18–25)",function(){go("jung")},"young"],["Zu zweit",function(){go("zuzweit")},"couple"],["Mit Kindern",function(){go("kinder")},"fam4"],["Reisen im besten Alter",function(){go("bestalter")},"sun"],["Barrierefrei reisen",function(){go("barrierefrei")},"access"]]},
  tipps:function(){return[["Alle Tipps & Reels",function(){go("tipps")}]].concat(series().map(function(n){return[n.replace(/,.*$/,""),function(){go("tipps");jump(null,n)}]}))},
  buchen:function(){return[["Kreuzfahrt buchen",function(){go("buchen")}],["Beratung per WhatsApp",WA],["E-Mail an uns","mailto:mail@deinschiffskompass.de"]]}};
