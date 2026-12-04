@@ -1703,7 +1703,7 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-04e"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-04f"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
@@ -4672,7 +4672,7 @@ function next(i){
   solve(i);
 }
 function solve(i){
-  if(isSolved(i))return;var rk0=rankIdx(total());S.solved.push(i);S.pts[i]=Math.max(0,100-spent(i));var rk1=rankIdx(total()),up=rk1>rk0?RANKS[rk1]:null;var rl=root.querySelector(".esc-rank");if(rl)rl.outerHTML=rankLine();if(i<ST.length-1)S.cur=i+1;save();
+  if(isSolved(i))return;var rk0=rankIdx(total());S.solved.push(i);S.pts[i]=Math.max(0,100-spent(i));var rk1=rankIdx(total()),up=rk1>rk0?rk(rk1):null;var rl=root.querySelector(".esc-rank");if(rl)rl.outerHTML=rankLine();if(i<ST.length-1)S.cur=i+1;save();
   var chipEl=root.querySelector(".esc-chip");if(chipEl)chipEl.textContent="⚓ "+total()+" sm";
   setTimeout(function(){
     if(i===ST.length-1){S.done=true;S.view=null;save();}
@@ -4700,15 +4700,17 @@ function menu(){
     return '<li><div class="esc-emo" style="flex:0 0 40px;height:40px;font-size:20px;'+(ok?'':'filter:grayscale(1);opacity:.5')+'">'+s.emo+'</div><span><b>'+(i+1)+'. '+s.t+'</b><br><span class="esc-small">'+(ok?'✅ '+S.pts[i]+' sm':open?'Aktuell':'🔒 Noch gesperrt')+'</span></span>'+
       (open?'<button class="esc-btn line esc-mini" data-a="go" data-i="'+i+'">'+(ok?'Ansehen':'Los')+'</button>':'')+'</li>';}).join("")+'</ul>'+
     (TTS.ok?'<div class="esc-toggle"><span><b>🔊 Automatisch vorlesen</b><br><span class="esc-small">Lina liest jede Station beim Öffnen vor.</span></span><button class="esc-sw" role="switch" aria-checked="'+TTS.auto+'" aria-label="Automatisch vorlesen" data-a="autoread"></button></div>':'')+
-    '<p class="esc-label" style="margin-top:16px">Deine Ränge</p><ul class="esc-ranks">'+RANKS.map(function(r,j){var k=rankIdx(total());return '<li class="'+(j<k?'ok':j===k?'cur':'')+'"><span>'+r[1]+'</span><b>'+r[0]+'</b><em>'+(j===RANKS.length-1?'alle Stationen + '+r[2]+' sm':r[2]+' sm')+'</em></li>';}).join('')+'</ul>'+
+    '<p class="esc-label" style="margin-top:16px">Deine Ränge · alle 100 Seemeilen eine Beförderung</p><ul class="esc-ranks">'+RANKS.map(function(r,j){var k=rankIdx(total());return '<li class="'+(j<k?'ok':j===k?'cur':'')+'"><span>'+r[1]+'</span><b>'+r[0]+'</b><em>'+r[2]+' sm</em></li>';}).join('')+'</ul>'+
     '<p class="esc-small">Gesamt: '+total()+' von '+(ST.length*100)+' Seemeilen</p>'+(S.done?'<button class="esc-btn gold" data-a="cert">Seepass ansehen 🏅</button>':'')+
     '<button class="esc-btn line" data-a="reset" style="margin-top:10px">Neu starten</button>';sheet(h);
 }
-var RANKS=[["Landratte","🏖️",0],["Moses","🧽",100],["Leichtmatros:in","🪢",200],["Matros:in","⚓",350],["Navigator:in","🧭",500],["Offizier:in","🎖️",650],["Erste:r Offizier:in","⭐",800],["Kapitän:in","🧑‍✈️",900]];
-function rankIdx(p){var k=0;for(var j=0;j<RANKS.length;j++)if(p>=RANKS[j][2])k=j;if(k===RANKS.length-1&&S.solved.length<ST.length)k--;return k;}
-function rank(p){var r=RANKS[rankIdx(p)];return r[1]+" "+r[0];}
-function rankLine(){var p=total(),k=rankIdx(p),r=RANKS[k],n=RANKS[k+1],rest;
-  if(!n)rest="Höchster Rang erreicht!";else if(k+1===RANKS.length-1&&p>=n[2])rest="Alle Stationen schaffen → "+n[0];else rest="noch "+(n[2]-p)+" sm bis "+n[0]+(k+1===RANKS.length-1?" (alle Stationen)":"");
+var RANKS=[["Moses","🧽",100],["Leichtmatros:in","🪢",200],["Matros:in","⚓",300],["Vollmatros:in","🛟",400],["Bootsmaat","🪝",500],["Rudergänger:in","☸️",600],["Navigator:in","🧭",700],["Dritte:r Offizier:in","🎖️",800],["Zweite:r Offizier:in","🏅",900],["Erste:r Offizier:in","⭐",1000],["Kapitän:in","🧑‍✈️",1100]];
+var R0=["Landratte","🏖️",0];
+function rankIdx(p){var k=-1;for(var j=0;j<RANKS.length;j++)if(p>=RANKS[j][2])k=j;return k;}
+function rk(k){return k<0?R0:RANKS[k];}
+function rank(p){var r=rk(rankIdx(p));return r[1]+" "+r[0];}
+function rankLine(){var p=total(),k=rankIdx(p),r=rk(k),n=RANKS[k+1],rest;
+  if(!n)rest="Höchster Rang erreicht!";else rest="noch "+(n[2]-p)+" sm bis "+n[0];
   return '<div class="esc-rank" aria-label="Dein Rang">'+r[1]+' Rang: <b>'+r[0]+'</b><span>'+rest+'</span></div>';}
 function cert(){
   TTS.stop();SEGS=[];var p=total(),hn=S.hints.reduce(function(a,b){return a+(b||0);},0);
