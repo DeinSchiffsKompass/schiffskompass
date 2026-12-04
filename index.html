@@ -1703,7 +1703,7 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-04c"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-04d"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
@@ -4230,7 +4230,7 @@ function appData(){
       return {date:u.d,dshort:String(u.d||"").replace(/\.\d{4}$/,"."),ship:ship,role:kd?"Kreuzfahrtdirektor":"Kapitän",to:to||"",text:String(u.t||"").replace(/^Mein Schiff [^:]+:\s*/,"")};}).filter(function(c){return c.ship;});}catch(x){}
   try{A.news=(window.SKTIPPS||[]).slice(-6).reverse().map(function(t){return {title:t.titel,tag:t.reihe||"",dateText:t.datum||""};});}catch(x){}
   try{var CD=window.CDTRIPS,today=new Date();today.setHours(12,0,0,0);
-    if(CD&&CD.r){A.shipNames=CD.s.slice();A.trips=CD.r.filter(function(x){var d=new Date(x[0]+"T12:00:00");var n=(d-today)/864e5;return n>=21&&n<=400;}).slice(0,60).map(function(x){return {date:x[0],ship:CD.s[x[1]],nights:x[2],name:CD.n[x[3]]};});}}catch(x){}
+    if(CD&&CD.r){A.shipNames=CD.s.slice();A.allTrips=CD.r.filter(function(x){var d=new Date(x[0]+"T12:00:00");return d>=today&&x[0]<="2028-10-31";}).map(function(x){return {date:x[0],ship:CD.s[x[1]],nights:x[2],name:CD.n[x[3]]};}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});A.trips=A.allTrips.filter(function(x){var n=(new Date(x.date+"T12:00:00")-today)/864e5;return n>=21;});}}catch(x){}
   if(!A.shipNames)A.shipNames=["Mein Schiff 1","Mein Schiff 2","Mein Schiff 3","Mein Schiff 4","Mein Schiff 5","Mein Schiff 6","Mein Schiff 7","Mein Schiff Relax","Mein Schiff Flow"];
   try{var S=(window.SKPACK&&window.SKPACK.S)||[];S=S.filter(function(x){return x&&Array.isArray(x.i)&&x.i.length;});if(S.length)A.packliste={kategorien:S.slice(0,3).map(function(s){return {name:s.t,items:s.i.filter(function(it){return !it[1];}).slice(0,3).map(function(it){return it[0];})};})};}catch(x){}
   try{A.radar=[].map.call(document.querySelectorAll("#v-radar .rrpane"),function(p){var se=p.querySelector(".rrsea b");
@@ -4469,9 +4469,9 @@ var ST=[
   var T=D.trips||[],tr=T.length?pickOne(r,T):null,ships=D.shipNames||[];
   if(!tr){var d0=new Date();d0.setDate(d0.getDate()+60);tr={ship:ships[0]||"Mein Schiff 1",date:iso(d0),name:"deine nächste Reise",nights:7};}
   return {intro:["Vorfreude ist die schönste Freude. Im Reise-Countdown trägst du deine Mein Schiff Reisen ein, und oben auf der Startseite siehst du jeden Tag, wie lange es noch bis zum Ablegen dauert."],
-   screen:screen("Reise-Countdown",'<label class="sk-lab">Schiff<select id="sk-cs"><option value="">Schiff wählen …</option>'+ships.map(function(s){return '<option>'+e(s)+'</option>';}).join("")+'</select></label><label class="sk-lab">Abfahrt<input type="date" id="sk-cd"></label><div class="sk-count" id="sk-cnt">⏳ Noch keine Reise eingetragen</div>'),
+   screen:screen("Reise-Countdown",'<label class="sk-lab">Schiff<select id="sk-cs"><option value="">Schiff wählen …</option>'+ships.map(function(s){return '<option>'+e(s)+'</option>';}).join("")+'</select></label><label class="sk-lab">Reisemonat<select id="sk-cm" disabled><option value="">Erst Schiff wählen …</option></select></label><label class="sk-lab">Reise aus dem Logbuch<select id="sk-cd" disabled><option value="">Erst Monat wählen …</option></select></label><div class="sk-count" id="sk-cnt">⏳ Noch keine Reise eingetragen</div>'),
    tasks:[{type:"form",q:"Trag diese Reise ein: <b>"+e(tr.ship)+"</b>, „"+e(tr.name)+"“ ("+tr.nights+" Nächte), Abfahrt am <b>"+fmtDate(tr.date)+"</b>.",ship:tr.ship,date:tr.date,
-     hints:["Wähle zuerst das Schiff, dann das Datum.","Das Datum steht in der Aufgabe, im Kalender auswählen.","Schiff: "+e(tr.ship)+", Datum: "+fmtDate(tr.date)+"."]}],
+     hints:["Wähle zuerst das Schiff, dann den Monat und danach die Reise aus dem Logbuch.","Alle Reisen bis Oktober 2028 sind hinterlegt – such nach dem Datum aus der Aufgabe.","Schiff: "+e(tr.ship)+", Monat: "+fmtDate(tr.date).replace(/^\d+\.\s*/,"")+", Reise am "+fmtDate(tr.date)+"."]}],
    done:"In der App kannst du mehrere Reisen eintragen."};}},
 {id:"kabinen",t:"Kabinen-Finder",emo:"🛏️",mod:"Kabinen-Finder",link:"kabinen",gate:true,
  build:function(r){
@@ -4639,12 +4639,17 @@ function mountTask(el,T,i){
       if(o===T.steps[got.length]){got.push(o);draw();if(got.length===T.steps.length){fb("Perfekt, so geht’s!",true);next(i);}else fb("Richtig, weiter …",true);}
       else{fb("Das kommt später.",false);}});
   }else if(T.type==="form"){
-    el.innerHTML='<p class="esc-small" style="margin:0">Nutze den Nachbau oben. Wenn Schiff und Datum stimmen, läuft der Countdown.</p>';
-    var sc=document.getElementById("sk-screen"),s=sc.querySelector("#sk-cs"),d=sc.querySelector("#sk-cd"),c=sc.querySelector("#sk-cnt");
+    el.innerHTML='<p class="esc-small" style="margin:0">Nutze den Nachbau oben. Wenn Schiff und Reise stimmen, läuft der Countdown.</p>';
+    var sc=document.getElementById("sk-screen"),s=sc.querySelector("#sk-cs"),mo=sc.querySelector("#sk-cm"),d=sc.querySelector("#sk-cd"),c=sc.querySelector("#sk-cnt"),AT=(D.allTrips||D.trips||[]),MN=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+    function fillM(){var L=AT.filter(function(x){return x.ship===s.value;}),ms=[];L.forEach(function(x){var k=x.date.slice(0,7);if(ms.indexOf(k)<0)ms.push(k);});
+      mo.innerHTML='<option value="">'+(s.value?"Monat wählen …":"Erst Schiff wählen …")+'</option>'+ms.map(function(k){return '<option value="'+k+'">'+MN[+k.slice(5)-1]+' '+k.slice(0,4)+'</option>';}).join("");mo.disabled=!s.value;fillT();}
+    function fillT(){var L=AT.filter(function(x){return x.ship===s.value&&x.date.slice(0,7)===mo.value;});
+      d.innerHTML='<option value="">'+(mo.value?"Reise wählen …":"Erst Monat wählen …")+'</option>'+L.map(function(x){return '<option value="'+x.date+'">'+fmtDate(x.date)+' · '+x.nights+' Nächte · '+e(x.name)+'</option>';}).join("");d.disabled=!mo.value;}
+    s.addEventListener("change",fillM);mo.addEventListener("change",fillT);
     function chk(){if(!s.value||!d.value)return;var t=new Date(d.value+"T12:00:00"),n=new Date();n.setHours(12,0,0,0);var days=Math.round((t-n)/864e5);
       c.innerHTML='⏳ <b>'+e(s.value)+'</b><br><span class="sk-big">'+days+'</span> Tage bis zum Ablegen';
       if(s.value===T.ship&&d.value===T.date){fb("Eingetragen! Noch "+days+" Tage Vorfreude.",true);next(i);}
-      else fb(s.value!==T.ship?"Schiff passt noch nicht.":"Das Datum stimmt noch nicht.",false);}
+      else fb(s.value!==T.ship?"Schiff passt noch nicht.":"Das ist noch nicht die Reise aus der Aufgabe.",false);}
     s.addEventListener("change",chk);d.addEventListener("change",chk);
   }
 }
