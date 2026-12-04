@@ -688,6 +688,7 @@ if(!red&&C.length>1)setInterval(function(){if(document.hidden||!vis||Date.now()<
     <div class="bkbtns"><a class="cta ctapulse" href="#" data-open="countdown">Countdown starten <span class="g3arr" aria-hidden="true">→</span></a><a class="cta" href="#packliste" style="background:var(--surface);color:var(--accent);border:2px solid var(--accent)">Zur Packliste</a></div>
   </div>
 </div></div>
+<div id="v-rallye" class="view" hidden><div class="esc" id="esc-root"></div></div>
 <div id="v-packliste" class="view" hidden><div class="wrap book">
   <p class="eyebrow">Meine Reise</p>
   <h1>Deine Kreuzfahrt-Packliste</h1>
@@ -1215,7 +1216,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==und
   if(use!==k)$("sthl").textContent+=" Für "+(T.tom?"morgen":"heute")+" ist noch nichts recherchiert, das ist der letzte Stand.";
 })();
 (function router(){
-  var V=["start","flotte","tipps","buchen","countdown","packliste","kabinen","allein","zuzweit","kinder","bestalter","jung","queer","barrierefrei","internet","radar","impressum","datenschutz"];
+  var V=["start","flotte","tipps","buchen","countdown","packliste","rallye","kabinen","allein","zuzweit","kinder","bestalter","jung","queer","barrierefrei","internet","radar","impressum","datenschutz"];
   function show(){var h=(location.hash||"").replace("#","");if(V.indexOf(h)<0)h="start";
     V.forEach(function(v){$("v-"+v).hidden=v!==h});
     Array.prototype.forEach.call(document.querySelectorAll(".nav .links a"),function(a){if(a.getAttribute("data-v")===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -3328,7 +3329,7 @@ function go(h){if(location.hash==="#"+h)window.dispatchEvent(new HashChangeEvent
 function series(){var S=[];[].forEach.call(document.querySelectorAll("#v-tipps .treihe"),function(x){var n=x.textContent.replace(/\s*\(.*\)$/,"");if(S.indexOf(n)<0)S.push(n)});return S}
 var M={
  flotte:function(){return[["Alle Schiffe heute",function(){go("flotte")},"globe"],["Kapitäne & Crew",function(){go("flotte");jump("fleetupd")},"cap"],["Routen-Radar",function(){go("radar")},"radar","NEU"],["Crew-Alarm",function(){go("start");setTimeout(function(){tile(".pushtile")},60)},"alarm"]]},
- reise:function(){return[["Frag den Kompass",function(){if(window.KKopen)window.KKopen()},"chat","NEU"],["Kabinen-Finder",function(){go("kabinen")},"bed"],["Reise-Countdown",function(){go("countdown")},"clock"],["Packliste",function(){go("packliste")},"suit","NEU"],["Gut zu wissen an Bord",null],["Internet an Bord",function(){go("internet")},"wifi"],["Deine Reiseart",null],["Allein reisen",function(){go("allein")},"person"],["Queer reisen (LGBTQIA+)",function(){go("queer")},"rainbow"],["Junge Leute (18–25)",function(){go("jung")},"young"],["Zu zweit",function(){go("zuzweit")},"couple"],["Mit Kindern",function(){go("kinder")},"fam4"],["Reisen im besten Alter",function(){go("bestalter")},"sun"],["Barrierefrei reisen",function(){go("barrierefrei")},"access"]]},
+ reise:function(){return[["Frag den Kompass",function(){if(window.KKopen)window.KKopen()},"chat","NEU"],["Kompass-Rallye",function(){go("rallye")},"map","NEU"],["Kabinen-Finder",function(){go("kabinen")},"bed"],["Reise-Countdown",function(){go("countdown")},"clock"],["Packliste",function(){go("packliste")},"suit","NEU"],["Gut zu wissen an Bord",null],["Internet an Bord",function(){go("internet")},"wifi"],["Deine Reiseart",null],["Allein reisen",function(){go("allein")},"person"],["Queer reisen (LGBTQIA+)",function(){go("queer")},"rainbow"],["Junge Leute (18–25)",function(){go("jung")},"young"],["Zu zweit",function(){go("zuzweit")},"couple"],["Mit Kindern",function(){go("kinder")},"fam4"],["Reisen im besten Alter",function(){go("bestalter")},"sun"],["Barrierefrei reisen",function(){go("barrierefrei")},"access"]]},
  tipps:function(){return[["Alle Tipps & Reels",function(){go("tipps")}]].concat(series().map(function(n){return[n.replace(/,.*$/,""),function(){go("tipps");jump(null,n)}]}))},
  buchen:function(){return[["Kreuzfahrt buchen",function(){go("buchen")}],["Beratung per WhatsApp",WA],["E-Mail an uns","mailto:mail@deinschiffskompass.de"]]}};
 var dd=document.createElement("div");dd.className="navdd";dd.setAttribute("role","menu");document.body.appendChild(dd);var cur=null,curA=null;
@@ -3345,7 +3346,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 window.addEventListener("resize",place);window.addEventListener("scroll",function(){if(cur)place()},{passive:true});window.addEventListener("hashchange",close);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-open]");if(!b)return;e.preventDefault();var w=b.getAttribute("data-open");
  if(w==="kabinen"){var pr=null;try{pr=JSON.parse(b.getAttribute("data-preset")||"null")}catch(x){}if(window.KFopen)window.KFopen(pr);else tile(".kftile")}else if(w==="countdown")tile(".cdtile")});
-["flotte","tipps","buchen","countdown","packliste","kabinen","allein","zuzweit","kinder","bestalter","jung","queer","barrierefrei","internet","radar","impressum","datenschutz"].forEach(function(v){var el=document.getElementById("v-"+v);if(!el||el.querySelector(".bhwrap"))return;var w=document.createElement("div");w.className="wrap bhwrap";var a=document.createElement("a");a.href="#start";a.className="backhome";a.textContent="Zurück zur Startseite";w.appendChild(a);el.insertBefore(w,el.firstChild)});
+["flotte","tipps","buchen","countdown","packliste","rallye","kabinen","allein","zuzweit","kinder","bestalter","jung","queer","barrierefrei","internet","radar","impressum","datenschutz"].forEach(function(v){var el=document.getElementById("v-"+v);if(!el||el.querySelector(".bhwrap"))return;var w=document.createElement("div");w.className="wrap bhwrap";var a=document.createElement("a");a.href="#start";a.className="backhome";a.textContent="Zurück zur Startseite";w.appendChild(a);el.insertBefore(w,el.firstChild)});
 var img=hd.querySelector("img");function home(){close();go("start")}
 if(img){img.setAttribute("role","link");img.setAttribute("aria-label","Zur Startseite");img.tabIndex=0;img.addEventListener("click",home);img.addEventListener("keydown",function(e){if(e.key==="Enter")home()})}
 var t=hd.querySelector("b");if(t)t.addEventListener("click",home);
@@ -3760,4 +3761,1014 @@ window.KKopen=open;window.KKanswer=answer;
 }catch(e){}})();
 </script>
 
+<style id="rallye-css">/* Kompass-Rallye: spielerische Tour durch alle Rubriken (Ansicht #rallye) und Hinweis oben auf der Startseite */
+
+.esc{--navy:#0A3A8C;--navy2:#0A6FD8;--title:var(--text);--blue:var(--accent);--blue-soft:var(--sea-bg);--card:var(--surface);--gold:#FFD43B;--gold-soft:var(--warn-bg);--ok:var(--go);--ok-soft:var(--go-bg);--bad:var(--stop);--bad-soft:var(--stop-bg);--r:22px;--sh:0 1px 2px rgba(7,26,79,.06),0 6px 20px rgba(7,26,79,.08);--fh:var(--display);--fb:var(--body);font-family:var(--body);color:var(--text);-webkit-tap-highlight-color:transparent;font-size:16px;line-height:1.5}
+.esc *{box-sizing:border-box}
+
+.esc button{font-family:inherit}
+.esc-wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+/* Kopfleiste */
+.esc-bar{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding:10px 16px 0;box-shadow:0 2px 12px rgba(11,42,91,.25)}
+.esc-bar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px;min-height:44px}
+.esc-brand{flex:1;min-width:0}
+.esc-brand small{display:block;font:600 11px var(--fb);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.esc-brand strong{display:block;font:800 17px/1.15 var(--fh);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.esc-chip{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.12);font:700 13px var(--fb);white-space:nowrap}
+.esc-ib{width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.esc-prog{max-width:560px;margin:10px auto 0;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding-bottom:10px}
+.esc-prog i{height:4px;border-radius:2px;background:rgba(255,255,255,.18)}
+.esc-prog i.d{background:var(--gold)}.esc-prog i.c{background:#7fb2ff}
+/* Hero */
+.esc-hero{background:linear-gradient(170deg,var(--navy) 0%,var(--navy2) 70%,#1d5bb0 100%);color:#fff;border-radius:0 0 28px 28px;margin:0 -16px;padding:22px 20px 26px;overflow:hidden;position:relative}
+.esc-hero svg{display:block;width:100%;height:auto;margin:6px 0 10px}
+.esc-kicker{font:700 12px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:#9cc2ff}
+.esc-hero h1{font:800 30px/1.08 var(--fh);margin:6px 0 10px;letter-spacing:-.01em}
+.esc-hero p{margin:0;opacity:.9}
+.esc-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.esc-facts span{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+/* Karten & Typo */
+.esc-card{background:var(--surface);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin:14px 0}
+.esc-h{display:flex;gap:12px;align-items:center;margin:18px 0 4px}
+.esc-emo{flex:0 0 48px;height:48px;border-radius:14px;background:var(--blue-soft);display:grid;place-items:center;font-size:24px}
+.esc-h small{display:block;color:var(--muted);font:600 12px var(--fb);letter-spacing:.06em;text-transform:uppercase}
+.esc-h h2{margin:0;font:800 23px/1.15 var(--fh)}
+.esc-label{font:700 12px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.esc-q{font:700 16px/1.35 var(--fb);margin:0 0 12px}
+.esc-small{font-size:13px;color:var(--muted)}
+/* Story */
+.esc-story{margin:10px 0}
+.esc-narr{color:#33445f;margin:12px 2px}
+.esc-msg{display:flex;gap:10px;margin:10px 0}
+.esc-av{flex:0 0 38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 14px var(--fh);color:#fff}
+.esc-bub{background:var(--surface);border-radius:4px 16px 16px 16px;padding:10px 13px;box-shadow:var(--sh);flex:1}
+.esc-bub b{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.esc-letter{background:var(--gold-soft);border:1px solid #f3dca6;border-radius:var(--r);padding:14px 16px;margin:12px 0;position:relative}
+.esc-letter::before{content:"✉️";position:absolute;top:-12px;right:14px;font-size:20px}
+.esc-letter p{margin:0;font-weight:600;color:#4b3a12}
+.esc-letter small{display:block;text-align:right;color:#8a6d2a;margin-top:6px}
+.esc-push{display:flex;gap:10px;background:var(--surface);border-radius:16px;padding:11px 12px;box-shadow:var(--sh);margin:8px 0;align-items:flex-start}
+.esc-push .ic{flex:0 0 34px;height:34px;border-radius:9px;background:var(--navy);display:grid;place-items:center;font-size:16px}
+.esc-push b{font-size:13px}.esc-push p{margin:1px 0 0;font-size:14px}
+.esc-push time{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap;padding-left:6px}
+/* Buttons & Eingaben */
+.esc-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:14px;background:var(--navy);color:#fff;font:700 16px var(--fb);cursor:pointer;padding:0 18px}
+.esc-btn.gold{background:var(--gold);color:var(--ink)}
+.esc-btn.line{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.esc-btn:active{transform:scale(.985)}
+.esc-in{width:100%;height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font:800 22px var(--fh);letter-spacing:.3em;text-align:center;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
+.esc-in:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+.esc-fb{min-height:20px;margin-top:10px;font-size:14px;font-weight:600}
+.esc-fb.bad{color:var(--bad)}.esc-fb.ok{color:var(--ok)}
+.esc-shake{animation:escSh .35s}@keyframes escSh{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+.esc-dock{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(242,245,250,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.esc-dock>div{max-width:560px;margin:0 auto;display:flex;gap:10px}
+/* Kabinen */
+.esc-cabins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.esc-cab{text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;color:var(--text)}
+.esc-cab strong{display:block;font:800 20px var(--fh);color:var(--ink)}
+.esc-cab span{display:inline-block;font-size:12px;font-weight:600;background:var(--bg);border-radius:999px;padding:2px 8px;margin:4px 4px 0 0}
+.esc-cab.hit{border-color:var(--ok);background:var(--ok-soft)}.esc-cab.miss{border-color:var(--bad);background:var(--bad-soft)}
+/* Deckplan */
+.esc-deck{display:grid;grid-template-columns:54px repeat(3,1fr);gap:4px;font-size:12px}
+.esc-deck .hd{font-weight:700;color:var(--muted);text-align:center;padding:2px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.esc-deck .dn{display:flex;align-items:center;font-weight:700;color:var(--ink);font-size:12px}
+.esc-v{min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:600 11.5px/1.15 var(--fb);padding:4px;cursor:pointer}
+.esc-v.hit{background:var(--ok);border-color:var(--ok);color:#fff}.esc-v.miss{background:var(--bad-soft);border-color:#f0b7bf}
+.esc-cabrow{grid-column:2/5;min-height:16px;border-radius:6px;background:repeating-linear-gradient(90deg,#e6ecf5 0 10px,#f4f7fb 10px 12px);font-size:10px;color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:600}
+.esc-cabrow.me{background:var(--gold-soft);color:#7a5a12;border:1.5px solid var(--gold)}
+.esc-hull{grid-column:2/5;height:14px;border-radius:0 0 40px 40px;background:var(--navy);margin-top:2px}
+/* Tresor */
+.esc-qs{display:grid;gap:8px;margin-bottom:14px}
+.esc-qi{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:10px 12px}
+.esc-qi b{flex:0 0 24px;height:24px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px}
+.esc-wheels{display:flex;justify-content:center;gap:8px;align-items:center;margin:6px 0 14px}
+.esc-wh{display:flex;flex-direction:column;align-items:center;gap:5px}
+.esc-wh button{width:56px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;cursor:pointer}
+.esc-wh output{width:56px;height:62px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 32px var(--fh)}
+.esc-colon{font:800 30px var(--fh);color:var(--ink)}
+/* Crew */
+.esc-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.esc-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:0 6px 6px}
+.esc-table td{padding:8px 6px;border-top:1px solid var(--line)}
+.esc-people{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.esc-person{display:flex;gap:10px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;text-align:left;color:var(--text)}
+.esc-person.hit{border-color:var(--ok);background:var(--ok-soft)}.esc-person.miss{border-color:var(--bad);background:var(--bad-soft)}
+.esc-person strong{display:block;font-size:14px}.esc-person span{font-size:12px;color:var(--muted)}
+/* Radar */
+.esc-route{list-style:none;margin:0;padding:0}
+.esc-route li{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.esc-route li:first-child{border-top:0}
+.esc-st{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.esc-st.h{background:var(--blue-soft);color:var(--blue)}.esc-st.s{background:#e6f4f6;color:#1d7c89}.esc-st.a{background:var(--bad-soft);color:var(--bad)}
+.esc-pcs{display:grid;gap:10px}
+.esc-pc{display:grid;grid-template-columns:92px 1fr;gap:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:10px;position:relative}
+.esc-pc.ok{border-color:var(--ok)}
+.esc-pc svg{width:92px;height:70px;border-radius:10px;display:block}
+.esc-pc p{margin:0 28px 8px 0;font-size:14px;line-height:1.35}
+.esc-pc select{width:100%;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font:600 14px var(--fb);color:var(--text);padding:0 8px}
+.esc-stamp{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 15px var(--fh)}
+.esc-stamp.x{background:var(--bad)}
+/* Flotte heute + Kompass */
+.esc-tile{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.esc-tile .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.esc-tile .kv{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 10px}
+.esc-tile .kv small{display:block;font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.06em}
+.esc-tile .kv strong{font:800 18px var(--fh)}
+.esc-rose{position:relative;width:min(290px,80vw);aspect-ratio:1;margin:8px auto}
+.esc-rose svg{position:absolute;inset:0;width:100%;height:100%}
+.esc-dr{position:absolute;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:800 14px var(--fh);cursor:pointer;box-shadow:var(--sh)}
+.esc-dr.hit{background:var(--ok);color:#fff;border-color:var(--ok)}.esc-dr.miss{background:var(--bad-soft);color:var(--bad)}
+/* Sheet */
+.esc-sheet{position:fixed;inset:0;z-index:30;background:rgba(11,42,91,.45);display:flex;align-items:flex-end;justify-content:center;animation:escFade .2s}
+@keyframes escFade{from{opacity:0}}
+.esc-sheet>div{background:var(--bg);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:8px 18px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.esc-sheet>div::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:#c8d2e1;margin:4px auto 12px}
+.esc-sheet h3{font:800 22px var(--fh);margin:0 0 6px;color:var(--ink)}
+.esc-hint{background:var(--surface);border-radius:14px;padding:11px 13px;margin:8px 0;box-shadow:var(--sh)}
+.esc-hint b{display:block;font-size:12px;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
+.esc-app{display:flex;gap:12px;align-items:center;background:var(--surface);border-radius:16px;padding:12px;box-shadow:var(--sh);margin:12px 0;text-decoration:none;color:var(--text)}
+.esc-app .esc-emo{flex-basis:44px;height:44px}
+.esc-app strong{display:block;font-size:14px}.esc-app span{font-size:13px;color:var(--muted)}
+.esc-app em{margin-left:auto;font-style:normal;color:var(--blue);font-weight:700;font-size:20px}
+.esc-big{font-size:46px;text-align:center;margin:4px 0}
+.esc-list{list-style:none;margin:0;padding:0}
+.esc-list li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.esc-list li span{flex:1}
+.esc-mini{min-height:36px;width:auto;padding:0 14px;font-size:14px;border-radius:10px}
+/* Urkunde */
+.esc-cert{background:var(--surface);border-radius:22px;box-shadow:var(--sh);overflow:hidden;text-align:center;margin-top:16px}
+.esc-cert .top{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:22px 16px}
+.esc-cert .top small{letter-spacing:.2em;font-weight:700;font-size:11px;opacity:.8}
+.esc-cert h3{font:800 24px/1.15 var(--fh);margin:6px 0 0}
+.esc-cert .rank{font:800 28px var(--fh);color:var(--ink);margin:18px 0 4px}
+.esc-cert .stats{display:flex;justify-content:center;gap:10px;padding:0 16px 20px}
+.esc-cert .stats div{background:var(--bg);border-radius:12px;padding:8px 14px}
+.esc-cert .stats strong{display:block;font:800 20px var(--fh);color:var(--ink)}
+/* Vorlesen */
+.esc-tts{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:700 14px var(--fb);cursor:pointer;margin:12px 0 2px}
+.esc-tts.on{background:var(--navy);color:#fff;border-color:var(--ink)}
+.esc-hero .esc-tts{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff;margin-top:14px}
+.esc-speaking{outline:3px solid #7fb2ff;outline-offset:3px;border-radius:16px;transition:outline-color .2s}
+.esc-toggle{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.esc-toggle span{flex:1}
+.esc-sw{width:50px;height:30px;border-radius:15px;border:0;background:#c8d2e1;position:relative;cursor:pointer;flex:0 0 50px}
+.esc-sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--surface);transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.esc-sw[aria-checked="true"]{background:var(--ok)}.esc-sw[aria-checked="true"]::after{left:23px}
+.esc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.esc-legal{font-size:12px;color:var(--muted);text-align:center;margin:18px 8px 0}
+
+/* ===== Rallye ===== */
+.esc-st.w{background:#fff4dc;color:#a36a00}
+.sk-demo{background:#fff4dc;border:1px solid #f3dca6;color:#6b4d0d;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;margin:12px 0}
+.sk-phone{background:var(--surface);border-radius:22px;box-shadow:0 0 0 6px #0b2a5b,0 10px 30px rgba(11,42,91,.25);overflow:hidden;margin:18px 6px}
+.sk-ph-bar{background:var(--navy);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sk-ph-bar span{font:800 13px var(--fh)}.sk-ph-bar small{font-size:11px;opacity:.8;text-align:right}
+.sk-ph-body{padding:12px 14px 14px}
+.sk-legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.sk-row{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 2px;font:14px/1.3 var(--fb);color:var(--text);cursor:pointer}
+.sk-row small{color:var(--muted);font-size:12.5px;line-height:1.45}
+.sk-ship{width:30px;height:30px;border-radius:9px;background:var(--blue-soft);display:grid;place-items:center;font-size:15px}
+.sk-hide{display:none!important}
+.sk-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sk-tile{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:9px 6px;font:13px/1.25 var(--fb);color:var(--text);cursor:pointer;min-height:64px}
+.sk-tile b{display:block;font:800 15px var(--fh);color:var(--ink)}
+.sk-tile small{display:block;font-size:11px;color:var(--muted);margin-top:4px}.sk-tile strong{color:var(--text);font-size:12px}
+.sk-tap{color:var(--blue)!important;font-weight:700}
+.sk-lvl{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.sk-lvl.l1{background:#e3f5ed;color:#1f7a55}.sk-lvl.l2{background:#e7effc;color:#1f6fe0}.sk-lvl.l3{background:#fff4dc;color:#a36a00}.sk-lvl.l4{background:#eef1f5;color:#5d6b82}
+.sk-ios{background:#f4f6f9;border-radius:14px;padding:10px}
+.sk-url{background:var(--surface);border-radius:10px;padding:8px 10px;font-size:13px;text-align:center;color:#334}
+.sk-tabbar{display:flex;justify-content:space-around;margin-top:10px;font-size:18px;color:#1f6fe0}
+.sk-share{background:var(--surface);border-radius:8px;padding:0 8px;box-shadow:0 0 0 2px #f2b134}
+.sk-lab{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 10px}
+.sk-lab select,.sk-lab input{display:block;width:100%;height:44px;margin-top:4px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font:600 15px var(--fb);color:var(--text);padding:0 10px;text-transform:none;letter-spacing:0}
+.sk-count{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:14px;text-align:center;font-size:14px}
+.sk-big{font:800 40px/1.1 var(--fh);color:var(--gold)}
+.sk-step{font-size:12px;color:var(--muted);margin:0 0 4px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.sk-opt{min-height:44px;margin-top:8px;font-size:15px}
+.sk-result{background:var(--ok-soft);border-radius:14px;padding:12px}.sk-result p{margin:6px 0 0}
+.sk-car{background:var(--bg);border-radius:14px;padding:12px}
+.sk-slide b{display:block;font:800 17px/1.25 var(--fh);color:var(--ink);margin:6px 0 4px}.sk-slide small{color:var(--muted)}
+.sk-tag{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700}
+.sk-carnav{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.sk-carnav button{width:40px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-size:20px;color:var(--ink);cursor:pointer}
+.sk-carnav span{font-size:13px;color:var(--muted);font-weight:600}
+.sk-up{display:grid;grid-template-columns:44px 1fr;gap:2px 8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.sk-up b{grid-row:span 2;background:var(--blue-soft);color:var(--blue);border-radius:8px;display:grid;place-items:center;font-size:12px;height:30px}
+.sk-up small{color:var(--muted);font-size:12px}
+.sk-book{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sk-book div{background:var(--bg);border-radius:12px;padding:10px}.sk-book small{display:block;font-size:11px;color:var(--muted)}.sk-book strong{font:800 22px var(--fh);color:var(--ink)}
+.sk-opts{display:grid;gap:8px}
+.sk-mc{width:100%;min-height:48px;text-align:left;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font:600 15px/1.3 var(--fb);color:var(--text);padding:10px 14px;cursor:pointer}
+.sk-mc.hit{background:var(--ok);border-color:var(--ok);color:#fff}.sk-mc.miss{background:var(--bad-soft);border-color:#f0b7bf;color:var(--bad)}
+.sk-ord{margin:0 0 10px;padding-left:22px;font-weight:600;color:var(--ok)}.sk-ord li{margin:4px 0}
+.sk-locked{opacity:.4;pointer-events:none;filter:grayscale(.6)}
+.sk-stamp-big{width:84px;height:84px;margin:4px auto 8px;border-radius:50%;border:3px dashed var(--navy);display:grid;place-items:center;font-size:40px;transform:rotate(-8deg);background:#fff}
+.sk-pass{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px}
+.sk-pass div{border:2px dashed var(--line);border-radius:14px;padding:8px 4px;filter:grayscale(1);opacity:.45}
+.sk-pass div.ok{border-color:var(--ink);filter:none;opacity:1}
+.sk-pass span{font-size:24px;display:block}.sk-pass small{font-size:11px;color:var(--muted);line-height:1.2;display:block}
+.sk-pass-mini{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
+.sk-pass-mini span{width:36px;height:36px;border-radius:50%;border:2px dashed rgba(255,255,255,.4);display:grid;place-items:center;font-size:17px}
+
+
+/* ===== Installations-Assistent ===== */
+.sk-pass-mini span.ok{background:var(--gold);border-color:var(--gold)}
+.sk-inst{border:2px solid var(--gold)}
+.sk-h3{font:800 21px/1.2 var(--fh);color:var(--ink);margin:0 0 6px}
+.sk-ok-big{font-size:48px;text-align:center}
+.sk-bro{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sk-b{position:relative;display:flex;gap:8px;align-items:center;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px;min-height:58px;cursor:pointer;color:var(--text);font:13px/1.25 var(--fb)}
+.sk-b .ic{font-size:22px}.sk-b b{display:block;font-size:13.5px}.sk-b small{color:var(--muted);font-size:11.5px}
+.sk-b.on{border-color:var(--ink);background:var(--blue-soft);box-shadow:0 0 0 2px var(--navy) inset}
+.sk-b em{position:absolute;top:-8px;right:8px;background:var(--ok);color:#fff;font:700 10px var(--fb);font-style:normal;border-radius:999px;padding:2px 7px}
+.sk-desk,.sk-other{background:var(--bg);border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:14px}
+.sk-simwrap{margin-top:16px}
+.sk-stepdots{display:flex;gap:5px;justify-content:center;margin-bottom:8px}
+.sk-stepdots i{width:22px;height:5px;border-radius:3px;background:var(--line)}.sk-stepdots i.d{background:var(--ok)}.sk-stepdots i.c{background:var(--gold)}
+.sk-cap{background:var(--navy);color:#fff;border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:15px;font-weight:600;min-height:64px}
+.sk-cap b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.sk-simnav{display:flex;justify-content:space-between;margin-top:12px}
+.sk-real{margin-top:14px;background:var(--gold-soft);border:1px solid #f3dca6;border-radius:14px;padding:12px}
+/* Handy-Rahmen */
+.sw-phone{position:relative;width:250px;height:510px;margin:0 auto;border-radius:38px;border:9px solid #111827;background:var(--surface);overflow:hidden;box-shadow:0 12px 30px rgba(11,42,91,.25);font-family:-apple-system,system-ui,sans-serif;color:#111;user-select:none}
+.sw-phone::before{content:"";position:absolute;top:6px;left:50%;width:74px;height:20px;margin-left:-37px;background:#111827;border-radius:12px;z-index:9}
+.sw-phone.and{border-radius:26px}.sw-phone.and::before{width:10px;height:10px;margin-left:-5px;border-radius:50%;top:8px}
+.sw-phone img{width:100%;height:100%;object-fit:cover;display:block}
+.sw-status{position:absolute;top:0;left:0;right:0;height:28px;display:flex;justify-content:space-between;align-items:center;padding:4px 20px 0;font-size:11px;font-weight:700;z-index:3}
+.sw-status.and{font-weight:500;padding:4px 14px 0}
+.sw-page{position:absolute;left:0;right:0;overflow:hidden;background:#f2f5fa}
+.sw-hd{background:#0b2a5b;color:#fff;font:800 11px var(--fh);padding:9px 10px}
+.sw-hero{background:linear-gradient(160deg,#0b2a5b,#1d5bb0);color:#fff;padding:14px 10px 18px}
+.sw-hero b{display:block;font:800 16px var(--fh)}.sw-hero span{font-size:10px;opacity:.8}
+.sw-c{height:52px;background:#fff;border-radius:10px;margin:8px 10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}.sw-c.sh{height:30px}
+.sw-dim{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:4}
+.sw-phone .HOT{position:relative;z-index:8;animation:swPulse 1.3s infinite;box-shadow:0 0 0 3px #f2b134;border-radius:10px;cursor:pointer}
+@keyframes swPulse{0%,100%{box-shadow:0 0 0 3px #f2b134,0 0 0 3px rgba(242,177,52,.5)}50%{box-shadow:0 0 0 3px #f2b134,0 0 0 10px rgba(242,177,52,0)}}
+.sw-toast{position:absolute;left:12px;right:12px;bottom:40%;background:rgba(17,24,39,.9);color:#fff;font-size:12px;text-align:center;border-radius:10px;padding:8px;opacity:0;pointer-events:none;z-index:20}
+.sw-toast.show{animation:swToast 1.6s}@keyframes swToast{10%,80%{opacity:1}}
+/* iOS 26 Safari */
+.s26-bar{position:absolute;left:8px;right:8px;bottom:14px;display:flex;gap:6px;align-items:center;z-index:6}
+.s26-b{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);box-shadow:0 2px 10px rgba(0,0,0,.18);display:grid;place-items:center;font-size:14px;font-weight:700}
+.s26-b.on{background:#fff}
+.s26-url{flex:1;height:36px;border-radius:18px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);box-shadow:0 2px 10px rgba(0,0,0,.18);display:grid;place-items:center;font-size:11.5px}
+.s26-menu{position:absolute;right:10px;bottom:60px;width:190px;background:rgba(250,250,252,.96);border-radius:18px;padding:4px 0;z-index:7;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:12.5px}
+.s26-menu div{display:flex;justify-content:space-between;padding:9px 12px}.s26-menu div+div{border-top:1px solid #e5e7eb}
+/* iOS Teilen-Blatt */
+.sw-sheet{position:absolute;left:0;right:0;bottom:0;background:#f2f2f7;border-radius:16px 16px 0 0;z-index:7;padding:10px 10px 18px;font-size:12px}
+.sw-sheet.full{top:40px}
+.sh-head{display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:8px}
+.sh-head small{display:block;color:#6b7280;font-size:10px}.sh-x{margin-left:auto;color:#9ca3af}
+.sh-ic,.sh-appic{width:30px;height:30px;border-radius:8px;background:#0b2a5b;display:grid;place-items:center;font-size:16px}
+.sh-appic{width:52px;height:52px;border-radius:12px;font-size:26px}
+.sh-apps{display:flex;justify-content:space-between;padding:10px 2px;font-size:9.5px;text-align:center}
+.sh-apps i{display:block;width:40px;height:40px;border-radius:50%;margin:0 auto 3px;color:#fff;font-style:normal;line-height:40px;font-size:16px}
+.sh-list{background:#fff;border-radius:12px}
+.sh-list div{display:flex;justify-content:space-between;padding:9px 10px}.sh-list div+div{border-top:1px solid #e5e7eb}
+.sh-list i{font-style:normal;color:#374151}
+.sh-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:4px 2px 12px}
+.sh-top .bold{font-weight:700;padding:2px 6px}.sw-phone .blue{color:#0a84ff}
+.sh-add{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:10px}
+.sh-name{border-bottom:1px solid #e5e7eb;padding-bottom:4px;margin-bottom:4px;font-size:13px}.sh-add small{color:#6b7280;font-size:10px}
+.sh-tog{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:10px;margin-top:10px;font-size:12.5px}
+.sw-phone .tg{width:38px;height:23px;border-radius:12px;background:#34c759;position:relative}.sw-phone .tg::after{content:"";position:absolute;right:2px;top:2px;width:19px;height:19px;border-radius:50%;background:#fff}
+.sh-note{color:#6b7280;font-size:10.5px;margin:10px 4px}
+/* iOS 18 Safari */
+.s18-url{position:absolute;left:10px;right:10px;bottom:50px;height:34px;border-radius:12px;background:var(--surface);box-shadow:0 1px 6px rgba(0,0,0,.15);display:grid;place-items:center;font-size:11.5px;z-index:5}
+.s18-tb,.ci-tb,.si-tb{position:absolute;left:0;right:0;bottom:0;height:46px;background:#f9f9fb;border-top:1px solid #e5e7eb;display:flex;justify-content:space-around;align-items:center;font-size:17px;color:#0a84ff;z-index:5}
+.s18-tb span,.si-tb span{padding:2px 7px}
+/* Chrome iOS */
+.ci-bar{position:absolute;top:30px;left:0;right:0;height:46px;background:var(--surface);display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid #e5e7eb;z-index:5}
+.ci-url{flex:1;height:32px;border-radius:16px;background:#f1f3f4;display:flex;align-items:center;padding:0 10px;font-size:11px}
+.ci-sh{font-size:16px;color:#1a73e8;padding:2px 6px}
+.ci-tb{color:#5f6368}
+/* Chrome Android */
+.ac-bar{position:absolute;top:28px;left:0;right:0;height:42px;background:var(--surface);display:flex;align-items:center;gap:8px;padding:0 8px;z-index:5;font-size:14px;color:#5f6368;border-bottom:1px solid #e5e7eb}
+.ac-url{flex:1;height:30px;border-radius:15px;background:#f1f3f4;display:flex;align-items:center;padding:0 10px;font-size:11px;color:#202124}
+.ac-tabs{width:18px;height:18px;border:2px solid #5f6368;border-radius:4px;font-size:9px;display:grid;place-items:center;font-weight:700}
+.ac-dots{font-size:18px;font-weight:700;padding:0 6px}
+.ac-menu{position:absolute;top:34px;right:6px;width:180px;background:#fff;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:7;font-size:12px;padding:4px 0}
+.ac-menu div{padding:8px 12px}.ac-ic{display:flex;justify-content:space-between;color:#5f6368;font-size:14px;border-bottom:1px solid #e5e7eb}
+.ac-dlg{position:absolute;left:16px;right:16px;top:150px;background:#fff;border-radius:22px;padding:16px;z-index:7;font-size:12.5px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.ac-dlg b{font-size:15px;display:block;margin-bottom:12px}
+.ac-app{display:flex;gap:10px;align-items:center}.ac-app small{color:#6b7280;font-size:10.5px}
+.ac-btns{display:flex;justify-content:flex-end;gap:14px;margin-top:16px;color:#1a73e8;font-weight:600}.ac-btns span{padding:4px 8px}
+/* Samsung Internet */
+.si-url{position:absolute;top:28px;left:8px;right:8px;height:38px;border-radius:19px;background:#f2f2f2;display:flex;align-items:center;padding:0 12px;font-size:11px;z-index:5;margin-top:4px}
+.si-tb{color:#333;background:#fafafa}
+.si-menu{position:absolute;left:8px;right:8px;bottom:52px;background:#fff;border-radius:22px;padding:12px 6px;z-index:7;display:grid;grid-template-columns:repeat(4,1fr);gap:8px 2px;font-size:9.5px;text-align:center;box-shadow:0 -4px 20px rgba(0,0,0,.2)}
+.si-menu i{display:block;font-style:normal;font-size:17px;margin-bottom:3px}
+.si-menu span{padding:4px 2px}
+.si-list{position:absolute;left:12px;right:12px;bottom:16px;background:#fff;border-radius:22px;padding:14px 14px 8px;z-index:7;font-size:13px}
+.si-list b{display:block;font-size:14px;margin-bottom:6px}.si-list div{padding:10px 6px}
+/* Home-Bildschirm */
+.sw-home{position:absolute;inset:0;background:linear-gradient(170deg,#1d5bb0,#7fb2ff 60%,#f6d9a8)}
+.sw-home.and{background:linear-gradient(170deg,#143d7d,#4f8fd8)}
+.hm-grid{position:absolute;top:50px;left:14px;right:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;text-align:center}
+.hm-grid i{display:block;width:44px;height:44px;border-radius:12px;margin:0 auto 3px;opacity:.85}
+.sw-home.and .hm-grid i{border-radius:50%}
+.hm-grid small{color:#fff;font-size:9px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.hm-new i{background:#0b2a5b!important;opacity:1!important;font-style:normal;font-size:24px;line-height:44px;animation:hmPop .8s .2s both;box-shadow:0 0 0 3px #f2b134}
+@keyframes hmPop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.hm-grid span{min-width:0}
+.hm-grid small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.si-menu{padding:12px 10px}
+.si-menu span{min-width:0;overflow-wrap:break-word;hyphens:auto;font-size:9px}
+/* ===== Packliste & Frag den Kompass ===== */
+.sk-pk-bar{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.sk-pk-bar i{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.sk-pk-bar b{display:block;height:100%;background:var(--ok);transition:width .3s}
+.sk-pk-cat{font:800 13px var(--fh);color:var(--ink);margin:12px 0 4px}
+.sk-pk{display:flex;gap:10px;align-items:center;padding:7px 2px;border-top:1px solid var(--line);font-size:14px;cursor:pointer}
+.sk-pk input{width:20px;height:20px;accent-color:var(--ok)}
+.sk-pk input:checked+span{text-decoration:line-through;color:var(--muted)}
+.sk-multi{display:flex;gap:10px;align-items:center}
+.sk-box{flex:0 0 20px;height:20px;border-radius:6px;border:2px solid var(--line);background:#fff}
+.sk-multi.on{border-color:var(--ink);background:var(--blue-soft)}.sk-multi.on .sk-box{background:var(--navy);border-color:var(--ink);box-shadow:inset 0 0 0 3px #fff}
+.sk-multi.hit .sk-box{background:var(--surface);border-color:#fff}
+.sk-chat{background:var(--bg);border-radius:14px;padding:10px;max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.sk-bot,.sk-me{max-width:86%;padding:8px 11px;border-radius:14px;font-size:14px;line-height:1.4}
+.sk-bot{background:var(--surface);border-bottom-left-radius:4px;box-shadow:var(--sh);align-self:flex-start}
+.sk-me{background:var(--navy);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.sk-typing{color:var(--muted);letter-spacing:3px}
+.sk-chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:none}
+.sk-chipq{flex:0 0 auto;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font:600 12.5px var(--fb);color:var(--ink);cursor:pointer;white-space:nowrap}
+.sk-ask{display:flex;gap:8px}.sk-ask input{flex:1;height:44px;border-radius:22px;border:1.5px solid var(--line);padding:0 14px;font:15px var(--fb)}
+.sk-ask button{width:44px;height:44px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:16px;cursor:pointer}
+.sk-pass{grid-template-columns:repeat(4,1fr)}
+
+/* ===== Kompass-Rallye: Einbettung in die App ===== */
+#v-rallye{padding-bottom:110px}
+#v-rallye>.esc{padding-top:26px}
+#v-rallye .bhwrap{max-width:560px}
+html.rl-on #kkfab{display:none}
+.esc .esc-bar{position:relative;top:auto;max-width:560px;margin:8px auto 0;border-radius:22px;padding:14px 16px 2px;background:radial-gradient(600px 260px at 100% 0%,rgba(255,255,255,.18),transparent 60%),linear-gradient(135deg,#0A6FD8 0%,#0A3A8C 55%,#071A4F 100%);box-shadow:0 14px 34px rgba(7,26,79,.22);border:1px solid rgba(255,255,255,.18)}
+@media (max-width:592px){.esc .esc-bar{margin:8px 16px 0}}
+.esc .esc-bar .esc-bar-in{padding:0}
+.esc .esc-prog{padding-bottom:12px}
+.esc .esc-prog i.d{background:#FFD43B}.esc .esc-prog i.c{background:#7DD6FF}
+.esc .esc-chip{background:rgba(255,255,255,.14)}
+.esc .esc-hero{margin:14px 0 0;border-radius:22px;background:radial-gradient(600px 260px at 100% 0%,rgba(255,255,255,.18),transparent 60%),linear-gradient(135deg,#0A6FD8 0%,#0A3A8C 55%,#071A4F 100%);box-shadow:0 14px 34px rgba(7,26,79,.28);border:1px solid rgba(255,255,255,.18)}
+.esc .esc-kicker{display:inline-block;background:#B8F25A;color:#0B2470;font:800 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:999px}
+.esc .esc-hero h1{color:#fff;font:800 clamp(28px,6vw,36px)/1.08 var(--display)}
+.esc .esc-hero p{color:#E3EEFF}
+.esc h2,.esc h3{color:var(--title)}
+.esc .esc-dock{z-index:9000;background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.esc-sheet{z-index:10050!important}
+.esc .esc-sheet>div{background:var(--bg)}
+.esc .esc-push .ic{background:#0A3A8C}
+.esc .sk-phone{box-shadow:0 0 0 6px #0A3A8C,0 10px 30px rgba(7,26,79,.25);background:var(--surface)}
+.esc .sk-ph-bar{background:linear-gradient(135deg,#0A6FD8,#0A3A8C)}
+.esc .sk-ph-body{color:var(--text)}
+.esc .sk-inst{border-color:#FFD43B}
+.esc .sk-bot{background:var(--surface);color:var(--text)}
+.esc .sk-bot p{margin:0 0 6px}.esc .sk-bot p:last-child{margin:0}
+.esc .sk-bot ul{margin:4px 0;padding-left:18px}
+.esc .sk-segs{display:flex;gap:6px;margin-bottom:8px}
+.esc .sk-seg{flex:1;min-height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--title);font:700 13px var(--body);cursor:pointer}
+.esc .sk-seg.on{background:#0A3A8C;border-color:#0A3A8C;color:#fff}
+.esc .esc-st.h,.esc .sk-lvl.l2{background:var(--sea-bg);color:var(--accent)}
+.esc .sk-lvl.l1{background:var(--go-bg);color:var(--go)}.esc .sk-lvl.l3{background:var(--warn-bg);color:var(--warn)}.esc .sk-lvl.l4{background:var(--bg);color:var(--muted)}
+.esc .sk-mc,.esc .esc-cab,.esc .esc-person,.esc .sk-b,.esc .esc-pc,.esc .sk-tile,.esc .esc-wh button,.esc .sk-carnav button,.esc .sk-chipq,.esc .sk-pc select,.esc .sk-lab select,.esc .sk-lab input,.esc .sk-ask input{background:var(--surface);color:var(--text);border-color:var(--line)}
+.esc .esc-btn.line{background:var(--surface);color:var(--title);border-color:var(--line)}
+.esc .sk-b.on{background:var(--sea-bg);box-shadow:0 0 0 2px var(--accent) inset;border-color:var(--accent)}
+.esc .esc-letter{background:var(--warn-bg);border-color:transparent}.esc .esc-letter p{color:var(--text)}
+.esc .sk-real{background:var(--warn-bg);border-color:transparent}
+.esc .sk-cap{background:#0A3A8C}
+.esc .sk-cap b{color:#FFD43B}
+.esc .esc-cert .top{background:linear-gradient(135deg,#0A6FD8 0%,#0A3A8C 55%,#071A4F 100%)}
+.esc .esc-cert .rank,.esc .esc-cert .stats strong,.esc .sk-book strong,.esc .sk-slide b,.esc .sk-pk-cat,.esc .sk-pk-bar,.esc .esc-cab strong,.esc .sk-tile b{color:var(--title)}
+.esc .sk-pass div.ok{border-color:var(--accent)}
+.esc .sk-stamp-big{background:var(--surface);border-color:var(--accent)}
+.esc .esc-app{background:var(--surface);color:var(--text)}
+.esc .esc-app em{color:var(--accent)}
+/* Hinweis auf der Startseite */
+#rl-teaser{padding:14px 0 0}
+#rl-teaser .rlt-card{position:relative;overflow:hidden;border-radius:22px;padding:18px 18px 16px;color:#fff;background:radial-gradient(500px 220px at 100% 0%,rgba(255,255,255,.18),transparent 60%),linear-gradient(135deg,#0A6FD8 0%,#0A3A8C 55%,#071A4F 100%);box-shadow:0 14px 34px rgba(7,26,79,.28);border:1px solid rgba(255,255,255,.18);animation:rltIn .45s ease-out}
+#rl-teaser .rlt-card::after{content:"🧭";position:absolute;right:-12px;bottom:-30px;font-size:120px;opacity:.12;transform:rotate(-18deg);pointer-events:none}
+#rl-teaser .rlt-badge,.rlt-badge{display:inline-block;background:#B8F25A;color:#0B2470;font:800 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:999px}
+#rl-teaser h2{margin:8px 0 4px;font:800 clamp(21px,5vw,28px)/1.12 var(--display);color:#fff}
+#rl-teaser p{margin:0;font-size:16px;line-height:1.45;color:#E3EEFF;max-width:58ch}
+.rlt-stamps{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 14px}.rlt-stamps i{width:20px;height:20px;border-radius:50%;border:2px dashed rgba(255,255,255,.45)}.rlt-stamps i.on{background:#FFD43B;border:2px solid #FFD43B}
+.rlt-row{display:flex;gap:8px;position:relative;z-index:1}
+.rlt-go{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;background:#FFD43B;color:#0B2470!important;font:800 16px var(--body);text-decoration:none!important;padding:0 16px}
+.rlt-go:hover,.rlt-go:focus-visible{background:#FFE275}
+.rlt-later{min-height:48px;border-radius:14px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:700 15px var(--body);padding:0 16px;cursor:pointer}
+.rlt-x{position:absolute;top:6px;right:8px;z-index:2;width:40px;height:40px;border:0;background:none;color:#fff;font-size:22px;opacity:.75;cursor:pointer}
+#rl-pill{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:9989;display:flex;align-items:center;gap:6px;border-radius:999px;background:#0A3A8C;color:#fff;font:800 15px var(--body);padding:12px 16px;box-shadow:0 8px 22px rgba(7,26,79,.35);text-decoration:none}
+#rl-pill b{background:#FFD43B;color:#0B2470;border-radius:999px;padding:1px 8px;font-size:12px}
+html.uclock #rl-pill,html.kkopen #rl-pill,html.rl-on #rl-pill{display:none}
+#rl-toast{position:fixed;left:12px;right:12px;top:calc(76px + env(safe-area-inset-top,0px));z-index:10060;max-width:540px;margin:0 auto;display:flex;align-items:center;gap:10px;background:var(--surface);color:var(--text);border-radius:18px;padding:12px;border:1px solid var(--line);box-shadow:0 12px 30px rgba(7,26,79,.28);animation:rltIn .35s ease-out}
+#rl-toast>span{font-size:26px}#rl-toast p{margin:0;flex:1;font-size:14.5px;line-height:1.4}
+#rl-toast .rlt-go{flex:0 0 auto;min-height:40px;font-size:14px;padding:0 12px}
+#rl-toast .rlt-x{position:static;color:var(--muted);width:32px;height:32px}
+#rl-welcome{position:fixed;inset:0;z-index:10070;background:rgba(7,26,79,.5);display:flex;align-items:flex-end;justify-content:center;animation:rltFade .2s}
+#rl-welcome .rlw{width:100%;max-width:560px;background:var(--bg);color:var(--text);border-radius:24px 24px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));text-align:center;animation:rltUp .3s ease-out}
+#rl-welcome .rlw::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+#rl-welcome h2{font:800 26px var(--display);color:var(--ink);margin:2px 0 6px}#rl-welcome p{margin:0 0 14px}
+.rlw-big{font-size:46px}
+.rlw-lina{display:flex;gap:10px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:14px}
+.rlw-lina span{flex:0 0 36px;height:36px;border-radius:50%;background:#0A6FD8;color:#fff;display:grid;place-items:center;font:800 13px var(--display)}.rlw-lina p{margin:0!important;font-size:15px}
+#rl-welcome .rlt-go{display:flex;width:100%}
+.rlw-later{width:100%;min-height:48px;margin-top:8px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:700 15px var(--body);cursor:pointer}
+@keyframes rltIn{from{opacity:0;transform:translateY(-8px)}}@keyframes rltUp{from{transform:translateY(100%)}}@keyframes rltFade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){#rl-teaser .rlt-card,#rl-toast,#rl-welcome,#rl-welcome .rlw{animation:none}}
+.esc{--title:var(--ink)}
+.esc .esc-cert .top h3,.esc .esc-hero h1,.esc .esc-hero h2{color:#fff}
+</style>
+<script id="rallye-addon">
+/* Kompass-Rallye: 11 Stationen, nutzt die echten Daten der App (Flotte heute, Crew, Crew-Wechsel, News, Countdown-Reisen, Packliste, Routen-Radar, Frag den Kompass).
+   Spielstand im Gerät (localStorage "skRallye.v1"), Hinweise auf der Startseite in "skRallyeHint.v1". Testmodus ohne Installation: ?rallyetest=1 */
+(function(){
+"use strict";
+if(!document.getElementById("esc-root"))return;
+/* =====================================================================
+   KOMPASS-RALLYE · spielerische Tour durch DEIN SchiffsKompass
+   ---------------------------------------------------------------------
+   LIVE-DATEN: Die PWA setzt VOR diesem Skript entweder
+     window.SK_RALLYE_DATA = { ... }            (fertiges Objekt)
+   oder
+     window.SK_RALLYE_LOAD = async () => ({...}) (lädt z. B. eure JSONs)
+   Fehlt beides, laufen die Demo-Daten unten (mit Hinweisbanner).
+
+   Erwartete Struktur (alle Felder optional, fehlende Teile werden übersprungen):
+   {
+     stand: "2026-12-03T09:00:00+01:00",
+     fleet: [ { ship:"Mein Schiff 4", status:"Hafen"|"Seetag"|"Wechsel"|"Werft",
+                port:"Funchal", nextPort:"Teneriffa", region:"Kanaren/Madeira",
+                captain:"Vorname Nachname", cd:"Vorname Nachname" } ],
+     crewChanges: [ { date:"2026-12-02", ship:"Mein Schiff 2", role:"Kapitän"|"Kreuzfahrtdirektor",
+                      from:"Name", to:"Name" } ],          // neueste zuerst oder beliebig
+     news:    [ { date:"2026-12-01", title:"…", tag:"Routen-Radar" } ],
+     updates: [ { date:"2026-11-20", version:"3.2", text:"…" } ],
+     radar:   { season:"Sommer 2029",
+                ports:[ { port:"Bergen", region:"Norwegen/Nordland",
+                          ships:[ { ship:"Mein Schiff 1", level:"Starke Indizien" } ] } ] },
+     booking: { meinSchiff:"51090", aida:"32175" }
+   }
+   ===================================================================== */
+var LINKS={install:"#start",flotte:"#flotte",crew:"#flotte",alarm:"#start",countdown:"#countdown",kabinen:"#kabinen",packliste:"#packliste",radar:"#radar",news:"#tipps",fragen:"#start",buchen:"#buchen"};
+var KEY="skRallye.v1",COST=[10,25,60];
+var root=document.getElementById("esc-root");
+var LEVELS=["Starke Indizien","Erste Indizien","Nur Hinweise","Noch offen"];
+
+/* ---------- Demo-Daten (nur Platzhalter, keine echten Angaben) ---------- */
+var DEMO={};
+/* ---------- Echte Daten der App einsammeln ---------- */
+function appData(){
+  var A={},crew={};
+  try{(window.CREW||[]).forEach(function(c){crew[c.n]=c;});}catch(x){}
+  try{var G=(window.GL&&window.GL.ships)||[];
+    A.fleet=G.map(function(s){var c=crew[s.n]||{},st=s.st==="ausfall"?"Ausfall":s.st==="wechsel"?"Wechsel":s.type==="port"?"Hafen":"Seetag";
+      var port=s.type==="port"?(s.pn||String(s.ort||"").split(",")[0]):(s.sg||"auf See");
+      return {ship:s.n,status:st,port:port,nextPort:String(s.weiter||"").split(",")[0]||"–",captain:c.kap||"",cd:c.kd||""};});
+    if(!A.fleet.length)delete A.fleet;}catch(x){}
+  try{var U=(window.CREWUPD||[]).slice(0,6);
+    A.crewChanges=U.map(function(u){var ship=u.s||(String(u.t).match(/^(Mein Schiff [^:]+):/)||[])[1]||"";var kd=u.r?u.r==="kd":/Kreuzfahrtdirektor/.test(u.t);
+      var c=crew[ship]||{},to=kd?c.kd:c.kap;if(to&&String(u.t).indexOf(to)<0)to="";
+      return {date:u.d,dshort:String(u.d||"").replace(/\.\d{4}$/,"."),ship:ship,role:kd?"Kreuzfahrtdirektor":"Kapitän",to:to||"",text:String(u.t||"").replace(/^Mein Schiff [^:]+:\s*/,"")};}).filter(function(c){return c.ship;});}catch(x){}
+  try{A.news=(window.SKTIPPS||[]).slice(-6).reverse().map(function(t){return {title:t.titel,tag:t.reihe||"",dateText:t.datum||""};});}catch(x){}
+  try{var CD=window.CDTRIPS,today=new Date();today.setHours(12,0,0,0);
+    if(CD&&CD.r){A.shipNames=CD.s.slice();A.trips=CD.r.filter(function(x){var d=new Date(x[0]+"T12:00:00");var n=(d-today)/864e5;return n>=21&&n<=400;}).slice(0,60).map(function(x){return {date:x[0],ship:CD.s[x[1]],nights:x[2],name:CD.n[x[3]]};});}}catch(x){}
+  if(!A.shipNames)A.shipNames=["Mein Schiff 1","Mein Schiff 2","Mein Schiff 3","Mein Schiff 4","Mein Schiff 5","Mein Schiff 6","Mein Schiff 7","Mein Schiff Relax","Mein Schiff Flow"];
+  try{var S=(window.SKPACK&&window.SKPACK.S)||[];S=S.filter(function(x){return x&&Array.isArray(x.i)&&x.i.length;});if(S.length)A.packliste={kategorien:S.slice(0,3).map(function(s){return {name:s.t,items:s.i.filter(function(it){return !it[1];}).slice(0,3).map(function(it){return it[0];})};})};}catch(x){}
+  try{A.radar=[].map.call(document.querySelectorAll("#v-radar .rrpane"),function(p){var se=p.querySelector(".rrsea b");
+      return {season:se?se.textContent.replace(/^[^A-Za-zÄÖÜ]+/,"").trim():"",ships:[].map.call(p.querySelectorAll(".rrship"),function(d){var b=d.querySelector(".rrt b"),sm=d.querySelector(".rrt small"),lv=d.querySelector("summary .rrb");
+        return {ship:b?b.textContent.trim():"",region:sm?sm.textContent.trim():"",level:lv?lv.textContent.trim():""};}).filter(function(x){return x.ship&&x.level;})};}).filter(function(p){return p.season;});}catch(x){}
+  try{var bh=(document.getElementById("v-buchen")||{}).innerHTML||"",m1=bh.match(/<span>\s*Mein Schiff\s*<\/span>\s*<b>\s*(\d{4,6})/),m2=bh.match(/<span>\s*AIDA\s*<\/span>\s*<b>\s*(\d{4,6})/);
+    A.booking={meinSchiff:m1?m1[1]:"51090",aida:m2?m2[1]:"32175"};}catch(x){}
+  return A;
+}
+
+/* ---------- Zufall (pro Spielstand stabil) ---------- */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function pickOne(r,a){return a[Math.floor(r()*a.length)];}
+function shuffle(r,a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function opts(r,right,pool,n){var o=[right];shuffle(r,pool.filter(function(x){return x!==right;})).forEach(function(x){if(o.length<(n||4)&&o.indexOf(x)<0)o.push(x);});return shuffle(r,o);}
+function fmtDate(s){var d=new Date(s);return isNaN(d)?s:d.toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"});}
+function iso(d){return d.toISOString().slice(0,10);}
+function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+/* ---------- Zustand ---------- */
+function fresh(){return {started:false,cur:0,solved:[],hints:[],pts:[],sub:[],view:null,done:false,seed:Math.floor(Math.random()*1e9)};}
+var S=load(),D=DEMO,LIVE=false;
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.seed)return s;}catch(x){}return fresh();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(x){}try{if(typeof teaser==="function")teaser();}catch(x){}}
+function isSolved(i){return S.solved.indexOf(i)>-1;}
+function spent(i){var t=0;for(var k=0;k<(S.hints[i]||0);k++)t+=COST[k];return t;}
+function total(){return S.solved.reduce(function(a,i){return a+(S.pts[i]||0);},0);}
+function cur(){return S.view==null?S.cur:S.view;}
+
+/* ===== Vorlesen (Web Speech API, Stimme des Geräts, offline) ===== */
+var TTS=(function(){
+  var ok="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window,voice=null,queue=[],playing=false,onEnd=null;
+  /* Stimmfarbe je Figur: Tonhöhe und Tempo */
+  var STYLE={N:{p:1,r:1},K:{p:.9,r:.95},J:{p:1.05,r:1.02},M:{p:1.18,r:1.08},E:{p:1.28,r:1.06},G:{p:.82,r:.9},Q:{p:1,r:.98}};
+  var auto=false;try{auto=localStorage.getItem(KEY+".auto")==="1";}catch(e){}
+  function pick(){
+    if(!ok)return;var vs=speechSynthesis.getVoices().filter(function(v){return /^de(-|_|$)/i.test(v.lang);});
+    var pref=["Anna","Petra","Helena","Markus","Yannick","Google Deutsch","Microsoft Katja","Microsoft Conrad"];
+    voice=null;pref.some(function(n){voice=vs.find(function(v){return v.name.indexOf(n)>-1;})||null;return !!voice;});
+    if(!voice)voice=vs.find(function(v){return v.localService;})||vs[0]||null;
+  }
+  if(ok){pick();speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",pick);}
+  function clean(t){
+    return String(t).replace(/<[^>]+>/g," ")
+      .replace(/Kabine (\d{4,5})/g,function(m,n){return "Kabine "+n.split("").join(" ");})
+      .replace(/(\d+),(\d)° N/g,"$1 Komma $2 Grad Nord").replace(/(\d+),(\d)° O/g,"$1 Komma $2 Grad Ost").replace(/(\d+)°/g,"$1 Grad")
+      .replace(/\b(\d+) sm\b/g,"$1 Seemeilen").replace(/\bkn\b/g,"Knoten")
+      .replace(/([A-Za-zäöüß]+):innen/g,"$1innen").replace(/([A-Za-zäöüß]+):in\b/g,"$1in").replace(/([A-Za-zäöüß]+):r\b/g,"$1r")
+      .replace(/\bNO\b/g,"Nordost").replace(/ \+ /g," plus ").replace(/ = /g," gleich ").replace(/ × /g," mal ").replace(/→/g,", ").replace(/[„“"»«]/g,"").replace(/[\u{1F000}-\u{1FAFF}☀-➿️]/gu,"")
+      .replace(/\s+/g," ").trim();
+  }
+  function hl(id,on){if(!id)return;var el=document.getElementById(id);if(el)el.classList.toggle("esc-speaking",on);}
+  function next(){
+    if(!queue.length){playing=false;if(onEnd){var f=onEnd;onEnd=null;f();}return;}
+    var s=queue.shift(),u=new SpeechSynthesisUtterance(clean(s.t)),st=STYLE[s.w]||STYLE.N;
+    u.lang="de-DE";if(voice)u.voice=voice;u.pitch=st.p;u.rate=st.r;
+    u.onstart=function(){hl(s.id,true);if(s.id){var el=document.getElementById(s.id);if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"});}};
+    u.onend=u.onerror=function(){hl(s.id,false);if(playing)next();};
+    speechSynthesis.speak(u);
+  }
+  return {
+    ok:ok,
+    get auto(){return auto;},
+    setAuto:function(v){auto=!!v;try{localStorage.setItem(KEY+".auto",auto?"1":"0");}catch(e){}},
+    playing:function(){return playing;},
+    play:function(segs,done){if(!ok)return;this.stop();queue=segs.slice();playing=true;onEnd=done||null;next();},
+    stop:function(){if(!ok)return;queue=[];playing=false;onEnd=null;speechSynthesis.cancel();
+      Array.prototype.forEach.call(document.querySelectorAll(".esc-speaking"),function(e){e.classList.remove("esc-speaking");});}
+  };
+})();
+var SEGS=[];
+function ttsBtn(){return TTS.ok?'<button class="esc-tts" data-a="say" aria-pressed="false">🔊 Vorlesen</button>':'';}
+function ttsUi(on){Array.prototype.forEach.call(root.querySelectorAll('[data-a="say"]'),function(b){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"⏹ Stopp":"🔊 Vorlesen";});}
+function speak(segs){if(!TTS.ok||!segs.length)return;ttsUi(true);TTS.play(segs,function(){ttsUi(false);});}
+function rlVisible(){var v=document.getElementById("v-rallye");return !!(v&&!v.hidden);}
+function rlTop(){if(rlVisible())window.scrollTo(0,0);}
+function autoSpeak(){if(rlVisible()&&TTS.ok&&TTS.auto&&SEGS.length)setTimeout(function(){speak(SEGS);},350);}
+
+
+/* ===== Installations-Assistent ===== */
+/* Eigene Screenshots statt Nachbau: Pfad je Schritt eintragen, z. B. SHOTS.ios26[0]="/img/install/ios26-1.jpg" */
+var SHOTS={ios26:[],ios18:[],chromeios:[],android:[],samsung:[]};
+var DEFERRED=null,TESTMODE=/[?&]rallyetest=1/.test(location.search);
+window.addEventListener("beforeinstallprompt",function(ev){ev.preventDefault();DEFERRED=ev;if(!S.started&&document.getElementById("sk-inst"))drawInstall();});
+window.addEventListener("appinstalled",function(){markInstalled();});
+function standalone(){try{return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;}catch(x){return false;}}
+function isInstalled(){return standalone()||!!S.inst;}
+function markInstalled(){S.inst=1;save();if(!S.started)intro();}
+function detect(){
+  var ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  if(ios){if(/CriOS/.test(ua))return "chromeios";if(/FxiOS|EdgiOS|OPiOS/.test(ua))return "other";var v=+(ua.match(/Version\/(\d+)/)||[])[1]||0;return v>=26?"ios26":"ios18";}
+  if(/Android/.test(ua)){if(/SamsungBrowser/.test(ua))return "samsung";if(/Chrome/.test(ua)&&!/Edg|OPR|Firefox/.test(ua))return "android";return "other";}
+  return "desktop";
+}
+var DET=detect(),SEL=null,STEP=0;
+var BROWSERS=[
+  {k:"ios26",ic:"🍎",t:"iPhone · Safari",s:"iOS 26"},
+  {k:"ios18",ic:"🍎",t:"iPhone · Safari",s:"iOS 18 oder älter"},
+  {k:"chromeios",ic:"🍎",t:"iPhone · Chrome",s:""},
+  {k:"android",ic:"🤖",t:"Android · Chrome",s:""},
+  {k:"samsung",ic:"🌀",t:"Samsung Internet",s:"Galaxy-Handys"},
+  {k:"other",ic:"🧭",t:"Anderer Browser",s:"Firefox, Edge, …"}];
+
+/* Bausteine des Handy-Nachbaus */
+function stIOS(){return '<div class="sw-status"><span>9:41</span><span>▂▄▆ 5G ▮</span></div>';}
+function stAnd(){return '<div class="sw-status and"><span>12:30</span><span>▾ ◢ ▮</span></div>';}
+function page(top,bottom){return '<div class="sw-page" style="top:'+top+'px;bottom:'+(bottom||0)+'px"><div class="sw-hd">🧭 DEIN SchiffsKompass</div><div class="sw-hero"><b>Moin, Kreuzfahrtfans!</b><span>Die Flotte heute · Crew · Routen-Radar</span></div><div class="sw-c"></div><div class="sw-c"></div><div class="sw-c sh"></div></div>';}
+function dim(){return '<div class="sw-dim"></div>';}
+function iosShare(){return '<div class="sw-sheet"><div class="sh-head"><span class="sh-ic">🧭</span><div><b>DEIN SchiffsKompass</b><small>deinschiffskompass.de</small></div><span class="sh-x">✕</span></div>'+
+  '<div class="sh-apps"><span><i style="background:#3b82f6">⇪</i>AirDrop</span><span><i style="background:#22c55e">💬</i>Nachrichten</span><span><i style="background:#3b82f6">✉︎</i>Mail</span><span><i style="background:#25d366">✆</i>WhatsApp</span></div>'+
+  '<div class="sh-list"><div>Kopieren<i>⧉</i></div><div>Zur Leseliste hinzufügen<i>◎</i></div><div>Lesezeichen hinzufügen<i>📖</i></div><div>Zu Favoriten hinzufügen<i>☆</i></div><div class="HOT" data-hot>Zum Home-Bildschirm<i>⊞</i></div></div></div>';}
+function iosAdd(toggle){return '<div class="sw-sheet full"><div class="sh-top"><span class="blue">Abbrechen</span><b>Zum Home-Bildschirm</b><span class="blue bold HOT" data-hot>Hinzufügen</span></div>'+
+  '<div class="sh-add"><span class="sh-appic">🧭</span><div><div class="sh-name">SchiffsKompass</div><small>https://www.deinschiffskompass.de</small></div></div>'+
+  (toggle?'<div class="sh-tog"><span>Als Web-App öffnen</span><span class="tg on"></span></div>':'')+'<p class="sh-note">Ein Symbol wird zum Home-Bildschirm hinzugefügt, damit du schnell auf diese Website zugreifen kannst.</p></div>';}
+function home(and){var c=["#f97316","#22c55e","#3b82f6","#a855f7","#ef4444","#14b8a6","#eab308","#64748b","#ec4899","#0ea5e9","#84cc16"];
+  return '<div class="sw-home'+(and?' and':'')+'">'+(and?stAnd():stIOS())+'<div class="hm-grid">'+c.map(function(x){return '<span><i style="background:'+x+'"></i><small>App</small></span>';}).join("")+
+  '<span class="hm-new"><i>🧭</i><small>SchiffsKompass</small></span></div></div>';}
+
+var SIM={
+ ios26:{steps:[
+   {cap:"Tippe unten rechts auf die drei Punkte „…“.",scr:function(){return stIOS()+page(28,0)+'<div class="s26-bar"><span class="s26-b">‹</span><span class="s26-url">deinschiffskompass.de</span><span class="s26-b HOT" data-hot>•••</span></div>';}},
+   {cap:"Tippe im Menü auf „Teilen“.",scr:function(){return stIOS()+page(28,0)+dim()+'<div class="s26-menu"><div class="HOT" data-hot>Teilen<i>⬆︎</i></div><div>Zu Lesezeichen hinzufügen<i>📖</i></div><div>Neuer Tab<i>＋</i></div><div>Seite übersetzen<i>🌐</i></div><div>Reader-Darstellung<i>≡</i></div></div><div class="s26-bar"><span class="s26-b">‹</span><span class="s26-url">deinschiffskompass.de</span><span class="s26-b on">•••</span></div>';}},
+   {cap:"Scrolle etwas nach unten und tippe auf „Zum Home-Bildschirm“.",scr:function(){return stIOS()+page(28,0)+dim()+iosShare();}},
+   {cap:"Lass „Als Web-App öffnen“ eingeschaltet und tippe oben rechts auf „Hinzufügen“.",scr:function(){return stIOS()+page(28,0)+dim()+iosAdd(true);}},
+   {cap:"Geschafft! Das Kompass-Symbol liegt jetzt auf deinem Home-Bildschirm. Öffne die App darüber.",scr:function(){return home(false);},end:1}]},
+ ios18:{steps:[
+   {cap:"Tippe unten in der Leiste auf das Teilen-Symbol (Quadrat mit Pfeil nach oben).",scr:function(){return stIOS()+page(28,92)+'<div class="s18-url">🔒 deinschiffskompass.de</div><div class="s18-tb"><span>‹</span><span>›</span><span class="HOT" data-hot>⬆︎</span><span>📖</span><span>⧉</span></div>';}},
+   {cap:"Scrolle etwas nach unten und tippe auf „Zum Home-Bildschirm“.",scr:function(){return stIOS()+page(28,92)+dim()+iosShare();}},
+   {cap:"Tippe oben rechts auf „Hinzufügen“.",scr:function(){return stIOS()+page(28,0)+dim()+iosAdd(false);}},
+   {cap:"Geschafft! Das Kompass-Symbol liegt jetzt auf deinem Home-Bildschirm. Öffne die App darüber.",scr:function(){return home(false);},end:1}]},
+ chromeios:{steps:[
+   {cap:"Tippe in der Adressleiste rechts auf das Teilen-Symbol. Hast du die Adressleiste unten, findest du es dort.",scr:function(){return stIOS()+'<div class="ci-bar"><span class="ci-url">🔒 deinschiffskompass.de</span><span class="ci-sh HOT" data-hot>⬆︎</span></div>'+page(78,48)+'<div class="ci-tb"><span>‹</span><span>›</span><span>＋</span><span>▢</span><span>⋯</span></div>';}},
+   {cap:"Scrolle etwas nach unten und tippe auf „Zum Home-Bildschirm“.",scr:function(){return stIOS()+'<div class="ci-bar"><span class="ci-url">🔒 deinschiffskompass.de</span><span class="ci-sh">⬆︎</span></div>'+page(78,48)+dim()+iosShare();}},
+   {cap:"Tippe oben rechts auf „Hinzufügen“.",scr:function(){return stIOS()+page(28,0)+dim()+iosAdd(false);}},
+   {cap:"Geschafft! Das Kompass-Symbol liegt jetzt auf deinem Home-Bildschirm. Öffne die App darüber.",scr:function(){return home(false);},end:1}]},
+ android:{steps:[
+   {cap:"Tippe oben rechts auf die drei Punkte ⋮.",scr:function(){return stAnd()+'<div class="ac-bar"><span>⌂</span><span class="ac-url">deinschiffskompass.de</span><span class="ac-tabs">2</span><span class="HOT ac-dots" data-hot>⋮</span></div>'+page(70,0);}},
+   {cap:"Tippe auf „Zum Startbildschirm hinzufügen“. In manchen Versionen heißt der Eintrag direkt „App installieren“.",scr:function(){return stAnd()+'<div class="ac-bar"><span>⌂</span><span class="ac-url">deinschiffskompass.de</span><span class="ac-tabs">2</span><span class="ac-dots">⋮</span></div>'+page(70,0)+
+     '<div class="ac-menu"><div class="ac-ic"><span>→</span><span>☆</span><span>⬇</span><span>ⓘ</span><span>↻</span></div><div>Neuer Tab</div><div>Neuer Inkognitotab</div><div>Verlauf</div><div>Downloads</div><div>Lesezeichen</div><div>Teilen …</div><div>Auf Seite suchen</div><div class="HOT" data-hot>Zum Startbildschirm hinzufügen</div><div>Desktopversion</div></div>';}},
+   {cap:"Bestätige mit „Installieren“.",scr:function(){return stAnd()+page(28,0)+dim()+'<div class="ac-dlg"><b>App installieren</b><div class="ac-app"><span class="sh-appic">🧭</span><div><div>SchiffsKompass</div><small>deinschiffskompass.de</small></div></div><div class="ac-btns"><span>Abbrechen</span><span class="HOT" data-hot>Installieren</span></div></div>';}},
+   {cap:"Geschafft! Das Kompass-Symbol liegt auf deinem Startbildschirm. Öffne die App darüber.",scr:function(){return home(true);},end:1}]},
+ samsung:{steps:[
+   {cap:"Tippe unten rechts auf das Menü ≡ (drei Striche).",scr:function(){return stAnd()+'<div class="si-url">🔒 deinschiffskompass.de</div>'+page(74,52)+'<div class="si-tb"><span>‹</span><span>›</span><span>⌂</span><span>☆</span><span>▢</span><span class="HOT" data-hot>≡</span></div>';}},
+   {cap:"Tippe auf „Seite hinzufügen zu“ (Plus-Symbol).",scr:function(){return stAnd()+'<div class="si-url">🔒 deinschiffskompass.de</div>'+page(74,52)+dim()+
+     '<div class="si-menu"><span><i>☆</i>Lesezeichen</span><span><i>🕘</i>Verlauf</span><span><i>⬇</i>Downloads</span><span class="HOT" data-hot><i>＋</i>Seite hinzufügen zu</span><span><i>💾</i>Gespeicherte Seiten</span><span><i>🧩</i>Add-ons</span><span><i>⚙︎</i>Einstellungen</span><span><i>⏻</i>Beenden</span></div><div class="si-tb"><span>‹</span><span>›</span><span>⌂</span><span>☆</span><span>▢</span><span class="on">≡</span></div>';}},
+   {cap:"Wähle „Startbildschirm“.",scr:function(){return stAnd()+page(28,0)+dim()+'<div class="si-list"><b>Seite hinzufügen zu</b><div>Lesezeichen</div><div>Schnellzugriff</div><div class="HOT" data-hot>Startbildschirm</div></div>';}},
+   {cap:"Bestätige mit „Hinzufügen“.",scr:function(){return stAnd()+page(28,0)+dim()+'<div class="ac-dlg"><b>Zum Startbildschirm hinzufügen</b><div class="ac-app"><span class="sh-appic">🧭</span><div><div>SchiffsKompass</div><small>deinschiffskompass.de</small></div></div><div class="ac-btns"><span>Abbrechen</span><span class="HOT" data-hot>Hinzufügen</span></div></div>';}},
+   {cap:"Geschafft! Das Kompass-Symbol liegt auf deinem Startbildschirm. Öffne die App darüber.",scr:function(){return home(true);},end:1}]}
+};
+
+function installHtml(){
+  var inst=isInstalled(),k=SEL||DET;if(k==="desktop")k=SEL||null;
+  var h='<section class="esc-card sk-inst" id="sk-inst"><p class="esc-label">Schritt 1 · Hol dir die App</p>';
+  if(inst){
+    h+='<div class="sk-ok-big">✅</div><h3 class="sk-h3" style="text-align:center">Die App ist installiert!</h3><p style="text-align:center;margin:0">Stark. Ab jetzt hast du den Kompass immer auf dem Home-Bildschirm. Weiter geht’s mit der Rallye.</p></section>';
+    return h;
+  }
+  h+='<h3 class="sk-h3">Erst installieren, dann geht’s los</h3><p style="margin:0 0 12px">Die App ist kostenlos und kommt ohne App Store aus. Wähle, womit du gerade unterwegs bist. Wir zeigen dir jeden Tipp.</p>'+
+    '<div class="sk-bro" role="radiogroup" aria-label="Dein Gerät und Browser">'+BROWSERS.map(function(b){var on=b.k===k;
+      return '<button role="radio" aria-checked="'+on+'" class="sk-b'+(on?' on':'')+'" data-a="bro" data-k="'+b.k+'"><span class="ic">'+b.ic+'</span><span><b>'+b.t+'</b>'+(b.s?'<small>'+b.s+'</small>':'')+'</span>'+(b.k===DET?'<em>Erkannt</em>':'')+'</button>';}).join("")+'</div>';
+  if(DET==="desktop"&&!SEL)h+='<p class="sk-desk">💻 Du bist gerade am Computer. Öffne <b>www.deinschiffskompass.de</b> auf deinem Handy, oder wähle oben dein Handy aus, um dir die Schritte anzusehen.</p>';
+  if(k==="other")h+='<div class="sk-other"><b>Tipp:</b> Am zuverlässigsten klappt die Installation auf dem iPhone mit <b>Safari</b> und auf Android mit <b>Chrome</b> oder <b>Samsung Internet</b>. Öffne www.deinschiffskompass.de in einem dieser Browser und wähle ihn oben aus.<button class="esc-btn line" data-a="copyurl" style="margin-top:10px">🔗 Adresse kopieren</button></div>';
+  else if(k&&SIM[k]){var st=SIM[k].steps,s=st[Math.min(STEP,st.length-1)],shot=(SHOTS[k]||[])[STEP];
+    h+='<div class="sk-simwrap"><div class="sk-stepdots">'+st.map(function(x,n){return '<i class="'+(n<STEP?'d':n===STEP?'c':'')+'"></i>';}).join("")+'</div>'+
+      '<p class="sk-cap" id="sk-cap"><b>Schritt '+(STEP+1)+' von '+st.length+'</b>'+s.cap+'</p>'+
+      '<div class="sw-phone'+(k==="android"||k==="samsung"?' and':'')+'" id="sk-sim" aria-label="Nachbau des Browsers. Tippe auf das leuchtende Feld.">'+(shot?'<img src="'+shot+'" alt="'+e(s.cap)+'">':s.scr())+'<div class="sw-toast" id="sk-toast">Tippe auf das leuchtende Feld 👆</div></div>'+
+      '<div class="sk-simnav"><button class="esc-btn line esc-mini" data-a="sim-prev"'+(STEP?'':' disabled')+'>‹ Zurück</button><button class="esc-btn line esc-mini" data-a="sim-next"'+(s.end?' disabled':'')+'>Weiter ›</button></div></div>';
+    h+='<div class="sk-real"><p class="esc-label" style="margin:0 0 6px">Jetzt du, in echt</p>';
+    if(DEFERRED&&(k==="android"||k==="samsung"))h+='<p style="margin:0 0 10px">Dein Browser kann die App direkt installieren:</p><button class="esc-btn gold" data-a="native">📲 Jetzt installieren</button>';
+    else h+='<p style="margin:0">Mach die Schritte jetzt in deinem echten Browser. Danach öffnest du <b>DEIN SchiffsKompass</b> über das neue Symbol auf dem '+(k==="android"||k==="samsung"?"Startbildschirm":"Home-Bildschirm")+'. Dort geht die Rallye automatisch weiter.</p>';
+    h+='</div>';}
+  if(TESTMODE)h+='<button class="esc-btn line" data-a="testinst" style="margin-top:12px">🧪 Testmodus: ohne Installation weiter</button>';
+  return h+'</section>';
+}
+function drawInstall(){var el=document.getElementById("sk-inst");if(!el)return;var t=document.createElement("div");t.innerHTML=installHtml();el.replaceWith(t.firstChild);
+  var d=root.querySelector('.esc-dock [data-a="start"]');if(d){d.disabled=!isInstalled();d.textContent=isInstalled()?"Rallye starten 🧭":"🔒 Erst die App installieren";}}
+function installSegs(){var k=SEL||DET;if(!SIM[k])return [{w:"K",t:"Wähle zuerst dein Handy und deinen Browser aus."}];
+  return SIM[k].steps.map(function(s,n){return {w:"K",t:"Schritt "+(n+1)+". "+s.cap};});}
+function simTap(ev){
+  var sim=ev.target.closest("#sk-sim");if(!sim)return false;
+  var k=SEL||DET,st=SIM[k].steps;
+  if(ev.target.closest("[data-hot]")){if(STEP<st.length-1){STEP++;drawInstall();}return true;}
+  var t=document.getElementById("sk-toast");if(t){t.classList.remove("show");void t.offsetWidth;t.classList.add("show");}
+  return true;
+}
+
+
+/* ---------- Lotsin Lina ---------- */
+var LINA={n:"Lotsin Lina",c:"#1f6fe0",i:"LL"};
+function say(t,id){id=id||"esc-seg-"+SEGS.length;SEGS.push({w:"K",t:t,id:id});
+  return '<div class="esc-msg" id="'+id+'"><div class="esc-av" style="background:'+LINA.c+'" aria-hidden="true">'+LINA.i+'</div><div class="esc-bub"><b>'+LINA.n+'</b>'+t+'</div></div>';}
+function screen(title,inner){return '<div class="sk-phone"><div class="sk-ph-bar"><span>🧭 DEIN SchiffsKompass</span><small>'+title+'</small></div><div class="sk-ph-body">'+inner+'</div></div>';}
+function chip(st){var m={Hafen:"h",Seetag:"s",Wechsel:"w",Werft:"a",Ausfall:"a"};return '<span class="esc-st '+(m[st]||"s")+'">'+e(st)+'</span>';}
+function lvl(l){var m={"Starke Indizien":"l1","Erste Indizien":"l2","Nur Hinweise":"l3","Noch offen":"l4"};return '<span class="sk-lvl '+(m[l]||"l4")+'">'+e(l)+'</span>';}
+
+/* ---------- Stationen ---------- */
+var ST=[
+{id:"install",t:"App installieren",emo:"📲",mod:"App installieren",link:"install",
+ build:function(){return {intro:[],screen:"",tasks:[],done:"Ab jetzt hast du den Kompass auf dem Home-Bildschirm."};}},
+{id:"flotte",t:"Die Flotte heute",emo:"🌍",mod:"Die Flotte heute",link:"flotte",
+ build:function(r){
+  var fl=D.fleet||[];var inPort=fl.filter(function(f){return f.status==="Hafen";});
+  var task;
+  if(inPort.length){var tg=pickOne(r,inPort);task={type:"mc",q:"Welches Schiff liegt gerade in "+e(tg.port)+"?",ans:tg.ship,opts:opts(r,tg.ship,fl.map(function(f){return f.ship;})),
+    hints:["Schau in die Liste: Tippe die Schiffe an, dann siehst du ihren Hafen.","Gesucht ist ein Schiff mit dem Status „Hafen“ in "+e(tg.port)+".","Es ist die "+e(tg.ship)+"."]};}
+  else if(fl.length){var sd=pickOne(r,fl);task={type:"mc",q:"Welchen Status hat die "+e(sd.ship)+" gerade?",ans:sd.status,opts:opts(r,sd.status,["Hafen","Seetag","Wechsel","Werft"]),hints:["Der Status steht als Chip rechts neben dem Schiff.","Es gibt Hafen, Seetag, Wechsel und Werft.","Gerade: "+e(sd.status)+"."]};}
+  var list=fl.map(function(f,n){return '<button class="sk-row" data-x="ship" data-n="'+n+'"><span class="sk-ship">🚢</span><span><b>'+e(f.ship)+'</b><br><small class="sk-hide" id="sk-d'+n+'">📍 '+e(f.port)+' · nächster Hafen '+e(f.nextPort)+'<br>🧑‍✈️ '+e(f.captain)+'</small></span>'+chip(f.status)+'</button>';}).join("");
+  return {intro:["Das Herzstück der App: Hier siehst du, wo die ganze Mein-Schiff-Flotte gerade unterwegs ist. In der App ist das ein Globus, du kannst zoomen und die Schiffe antippen.","Die Legende zeigt vier Status: Hafen, Seetag, Wechsel und Ausfall/Werft. Tipp unten ein Schiff an, dann öffnet sich seine Kachel."],
+   screen:screen("Die Flotte heute",'<div class="sk-legend">'+["Hafen","Seetag","Wechsel","Werft"].map(chip).join(" ")+'</div>'+list),
+   bind:function(el){el.addEventListener("click",function(ev){var b=ev.target.closest('[data-x="ship"]');if(!b)return;var d=document.getElementById("sk-d"+b.dataset.n);if(d)d.classList.toggle("sk-hide");});},
+   tasks:task?[task]:[],done:"Mit dem Button „Position“ kommst du in der App direkt zur Live-Position."};}},
+{id:"crew",t:"Kapitäne & Crew",emo:"🧑‍✈️",mod:"Kapitäne & Crew",link:"crew",
+ build:function(r){
+  var fl=(D.fleet||[]).filter(function(f){return f.captain;});var tg=fl.length?pickOne(r,fl):null;
+  var tiles=fl.map(function(f,n){return '<button class="sk-tile" data-x="cap" data-n="'+n+'"><b>'+e(f.ship.replace("Mein Schiff ","MS "))+'</b><small class="sk-hide" id="sk-c'+n+'">Kapitän:in<br><strong>'+e(f.captain)+'</strong><br>Kreuzfahrtdir.<br><strong>'+e(f.cd||"–")+'</strong></small><small class="sk-tap" id="sk-t'+n+'">antippen</small></button>';}).join("");
+  return {intro:["Wer steht auf welcher Brücke? Unter Kapitäne & Crew siehst du für jedes Schiff die Kapitänin oder den Kapitän und die Kreuzfahrtdirektion. Wechsel tragen wir laufend nach."],
+   screen:screen("Kapitäne & Crew",'<div class="sk-tiles">'+tiles+'</div>'),
+   bind:function(el){el.addEventListener("click",function(ev){var b=ev.target.closest('[data-x="cap"]');if(!b)return;var n=b.dataset.n;document.getElementById("sk-c"+n).classList.remove("sk-hide");var t=document.getElementById("sk-t"+n);if(t)t.remove();});},
+   tasks:tg?[{type:"mc",q:"Wer ist aktuell Kapitän:in auf der "+e(tg.ship)+"?",ans:tg.captain,opts:opts(r,tg.captain,fl.map(function(f){return f.captain;})),
+     hints:["Tipp die Kachel der "+e(tg.ship)+" an.","Die oberste Zeile in der Kachel ist die Kapitänin oder der Kapitän.",e(tg.captain)+"."]}]:[],
+   done:"So weißt du schon vor der Reise, wer dich an Bord begrüßt."};}},
+{id:"alarm",t:"Crew-Alarm",emo:"🔔",mod:"Crew-Alarm",link:"alarm",gate:true,
+ build:function(r){
+  var ch=(D.crewChanges||[]).slice(0,4),tg=ch.filter(function(c){return c.to;})[0];
+  var people=[];(D.fleet||[]).forEach(function(f){people.push(f.captain,f.cd);});people=people.filter(Boolean);
+  var feed=ch.map(function(c){return '<div class="esc-push"><div class="ic">🔔</div><div><b>Crew-Alarm · '+e(c.ship)+'</b><p>'+e(c.text)+'</p></div><time>'+e(c.dshort)+'</time></div>';}).join("");
+  return {intro:["Du willst sofort wissen, wenn auf deinem Schiff Kapitän oder Kreuzfahrtdirektor wechseln? Dafür gibt es den Crew-Alarm. Er schickt dir eine Push-Nachricht aufs Handy.","Schalte den Crew-Alarm im Nachbau ein. Dann siehst du die letzten Meldungen, so wie sie in der App ankommen."],
+   screen:screen("Crew-Alarm",'<div class="esc-toggle" style="border:0;padding:4px 0 10px"><span><b>Crew-Alarm</b><br><span class="esc-small">Push bei Kapitäns- und Direktorenwechsel</span></span><button class="esc-sw" role="switch" aria-checked="false" aria-label="Crew-Alarm einschalten" data-x="alarm"></button></div><div id="sk-feed" class="sk-hide">'+feed+'</div>'),
+   bind:function(el,api){el.addEventListener("click",function(ev){var b=ev.target.closest('[data-x="alarm"]');if(!b)return;b.setAttribute("aria-checked","true");document.getElementById("sk-feed").classList.remove("sk-hide");api.unlock();});},
+   gateText:"Schalte zuerst den Crew-Alarm ein.",
+   tasks:tg?[{type:"mc",q:"Laut der Meldung vom "+e(tg.dshort)+": Wer ist neu als "+e(tg.role)+" auf der "+e(tg.ship)+"?",ans:tg.to,opts:opts(r,tg.to,people),
+     hints:["Die passende Meldung steht im Nachbau. Achte auf Datum und Schiff.","Gesucht ist, wer übernimmt, nicht wer geht.",e(tg.to)+"."]}]:[],
+   done:"Den echten Crew-Alarm schaltest du auf der Startseite ein."};}},
+{id:"countdown",t:"Reise-Countdown",emo:"⏳",mod:"Reise-Countdown",link:"countdown",
+ build:function(r){
+  var T=D.trips||[],tr=T.length?pickOne(r,T):null,ships=D.shipNames||[];
+  if(!tr){var d0=new Date();d0.setDate(d0.getDate()+60);tr={ship:ships[0]||"Mein Schiff 1",date:iso(d0),name:"deine nächste Reise",nights:7};}
+  return {intro:["Vorfreude ist die schönste Freude. Im Reise-Countdown trägst du deine Mein Schiff Reisen ein, und oben auf der Startseite siehst du jeden Tag, wie lange es noch bis zum Ablegen dauert."],
+   screen:screen("Reise-Countdown",'<label class="sk-lab">Schiff<select id="sk-cs"><option value="">Schiff wählen …</option>'+ships.map(function(s){return '<option>'+e(s)+'</option>';}).join("")+'</select></label><label class="sk-lab">Abfahrt<input type="date" id="sk-cd"></label><div class="sk-count" id="sk-cnt">⏳ Noch keine Reise eingetragen</div>'),
+   tasks:[{type:"form",q:"Trag diese Reise ein: <b>"+e(tr.ship)+"</b>, „"+e(tr.name)+"“ ("+tr.nights+" Nächte), Abfahrt am <b>"+fmtDate(tr.date)+"</b>.",ship:tr.ship,date:tr.date,
+     hints:["Wähle zuerst das Schiff, dann das Datum.","Das Datum steht in der Aufgabe, im Kalender auswählen.","Schiff: "+e(tr.ship)+", Datum: "+fmtDate(tr.date)+"."]}],
+   done:"In der App kannst du mehrere Reisen eintragen."};}},
+{id:"kabinen",t:"Kabinen-Finder",emo:"🛏️",mod:"Kabinen-Finder",link:"kabinen",gate:true,
+ build:function(r){
+  return {intro:["Balkon oder Veranda, vorne oder mittschiffs? Der Kabinen-Finder hilft dir mit ein paar kurzen Fragen, von Seekrankheit bis Meerblick, für die ganze Flotte.","Probier es aus: Deine Tante Inge wird schnell seekrank, möchte aber unbedingt einen Balkon."],
+   screen:screen("Kabinen-Finder",'<div id="sk-kf"></div>'),
+   bind:function(el,api){var qs=[["Wirst du schnell seekrank?",["Ja, schnell","Nein, nie"]],["Was ist dir am wichtigsten?",["Eigener Balkon","Meerblick reicht","Kleinster Preis"]],["Wie viele reisen in der Kabine?",["2 Personen","3–4 Personen"]]],a=[],box=el.querySelector("#sk-kf");
+     function draw(){if(a.length<qs.length){var q=qs[a.length];box.innerHTML='<p class="sk-step">Frage '+(a.length+1)+' von '+qs.length+'</p><p style="font-weight:700;margin:0 0 8px">'+q[0]+'</p>'+q[1].map(function(o){return '<button class="esc-btn line sk-opt" data-x="kf">'+o+'</button>';}).join("");return;}
+       var sick=a[0].indexOf("Ja")===0,want=a[1];
+       box.innerHTML='<div class="sk-result"><b>Unsere Empfehlung</b><p>'+(sick?"Mittschiffs auf einem unteren Kabinendeck, dort schaukelt es am wenigsten.":"Freie Wahl: Ganz vorne oder achtern gibt es oft die schönsten Ausblicke.")+'</p><p>'+(want==="Eigener Balkon"?"Kabinentyp: Balkon- oder Verandakabine.":want==="Meerblick reicht"?"Kabinentyp: Außenkabine mit Fenster.":"Kabinentyp: Innenkabine.")+'</p><button class="esc-btn line sk-opt" data-x="kfr">Nochmal</button></div>';
+       if(sick&&want==="Eigener Balkon")api.unlock();else api.fb("Passt das zu Tante Inge? Sie wird schnell seekrank und möchte einen Balkon.",false);}
+     box.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;if(b.dataset.x==="kf"){a.push(b.textContent);draw();}else if(b.dataset.x==="kfr"){a=[];draw();}});draw();},
+   gateText:"Beantworte zuerst die Fragen im Kabinen-Finder für Tante Inge.",
+   tasks:[{type:"mc",q:"Welche Lage empfiehlt der Kabinen-Finder für Tante Inge?",ans:"Mittschiffs, unteres Kabinendeck",opts:opts(r,"Mittschiffs, unteres Kabinendeck",["Ganz vorne, oberstes Deck","Achtern, oberstes Deck","Ganz vorne, unteres Deck"]),
+     hints:["Bei Seekrankheit zählt, wo sich das Schiff am wenigsten bewegt.","In der Mitte und weit unten schaukelt es am wenigsten.","Mittschiffs auf einem unteren Kabinendeck."]}],
+   done:"Den ganzen Kabinen-Finder mit allen Fragen gibt es in der App."};}},
+{id:"packliste",t:"Packliste",emo:"🧳",mod:"Packliste",link:"packliste",
+ build:function(r){
+  var P=D.packliste||{kategorien:[
+    {name:"📄 Dokumente",items:["Reisepass oder Personalausweis","Reiseunterlagen und Kofferanhänger","Krankenversicherungskarte"]},
+    {name:"👕 Kleidung",items:["Outfit für den Abend","Bequeme Schuhe für Landgänge","Leichte Jacke für Deck"]},
+    {name:"🚢 An Bord",items:["Badesachen","Sonnencreme","Ladekabel"]}]};
+  var all=0;P.kategorien.forEach(function(k){all+=k.items.length;});
+  var right=["Reisepass oder Ausweis","Reiseunterlagen","Medikamente","Badesachen"],wrong=["Abendgarderobe","Wanderschuhe","Bügeleisen"];
+  var why={"Abendgarderobe":"Das Outfit für den Abend darf im Koffer bleiben, der ist bis zum Abend in der Kabine.","Wanderschuhe":"Die brauchst du erst beim Landgang.","Bügeleisen":"Bügeleisen sind an Bord aus Brandschutzgründen in der Regel nicht erlaubt."};
+  var list=P.kategorien.map(function(k,ki){return '<p class="sk-pk-cat">'+e(k.name)+'</p>'+k.items.map(function(it,ii){return '<label class="sk-pk"><input type="checkbox" data-x="pk"><span>'+e(it)+'</span></label>';}).join("");}).join("");
+  return {intro:["Nichts vergessen: In der Packliste hakst du ab, was schon im Koffer ist, sortiert nach Kategorien. Dein Stand bleibt gespeichert, auch wenn du die App schließt.","Ein Profi-Tipp gleich dazu: Deinen Koffer gibst du am Terminal ab. Er kommt oft erst am Nachmittag oder Abend in deine Kabine."],
+   screen:screen("Packliste",'<div class="sk-pk-bar"><span id="sk-pkc">0 von '+all+' gepackt</span><i><b id="sk-pkb" style="width:0%"></b></i></div>'+list),
+   bind:function(el){el.addEventListener("change",function(ev){if(!ev.target.matches('[data-x="pk"]'))return;var n=el.querySelectorAll('[data-x="pk"]:checked').length;el.querySelector("#sk-pkc").textContent=n+" von "+all+" gepackt";el.querySelector("#sk-pkb").style.width=Math.round(n/all*100)+"%";});},
+   tasks:[{type:"multi",q:"Dein Koffer kommt erst später in die Kabine. Was gehört deshalb ins Handgepäck? Wähle alles Passende aus.",opts:shuffle(r,right.concat(wrong)),ans:right,why:why,
+     hints:["Denk an alles, was du bis zum Abend brauchst oder was nicht verloren gehen darf.","Vier Dinge sind richtig: Papiere, etwas für die Gesundheit und etwas für den Pool.","Reisepass oder Ausweis, Reiseunterlagen, Medikamente und Badesachen."]}],
+   done:"In der App kannst du die Packliste jederzeit weiterführen."};}},
+{id:"radar",t:"Routen-Radar",emo:"📡",mod:"Routen-Radar",link:"radar",
+ build:function(r){
+  var P=(D.radar||[]).filter(function(p){return p.ships.length;}),pairs=[];
+  P.forEach(function(p,pi){p.ships.forEach(function(s){if(LEVELS.indexOf(s.level)>-1)pairs.push({p:pi,season:p.season,ship:s.ship,level:s.level});});});
+  var tg=pairs.length?pickOne(r,pairs):null;
+  var tabs=P.map(function(p,i){return '<button type="button" class="sk-seg'+(i?'':' on')+'" data-x="rs" data-i="'+i+'">'+e(p.season)+'</button>';}).join("");
+  var lists=P.map(function(p,i){return '<ul class="esc-route sk-rl'+(i?' sk-hide':'')+'" data-i="'+i+'">'+p.ships.map(function(s){return '<li style="grid-template-columns:1fr auto"><span><b>'+e(s.ship)+'</b><br><small class="esc-small">'+e(s.region)+'</small></span>'+lvl(s.level)+'</li>';}).join("")+'</ul>';}).join("");
+  return {intro:["Wohin fährt die Flotte, lange bevor die neuen Logbücher erscheinen? Das Routen-Radar vergleicht Hafenregister mit den bisherigen Fahrplänen und ordnet jedes Schiff in Stufen ein: Starke Indizien, Erste Indizien, Nur Hinweise und Noch offen.","Unter „Schiff für Schiff“ siehst du für jede Saison das mögliche Fahrtgebiet. Alles ist eine Vorschau und ohne Gewähr."],
+   screen:screen("Routen-Radar",'<div class="sk-segs">'+tabs+'</div>'+lists+'<div class="sk-legend" style="margin-top:10px">'+LEVELS.map(lvl).join(" ")+'</div>'),
+   bind:function(el){el.addEventListener("click",function(ev){var b=ev.target.closest('[data-x="rs"]');if(!b)return;el.querySelectorAll(".sk-seg").forEach(function(x){x.classList.toggle("on",x===b);});el.querySelectorAll(".sk-rl").forEach(function(l){l.classList.toggle("sk-hide",l.dataset.i!==b.dataset.i);});});},
+   tasks:tg?[{type:"mc",q:"Wie stuft das Routen-Radar die "+e(tg.ship)+" für den "+e(tg.season)+" ein?",ans:tg.level,opts:LEVELS.slice(),
+     hints:["Wähle oben die Saison "+e(tg.season)+".","Such in der Liste die "+e(tg.ship)+". Rechts steht die Stufe.",e(tg.level)+"."]}]:[],
+   done:"Im echten Routen-Radar gibt es dazu den Hafen-Check für über 150 Häfen."};}},
+{id:"news",t:"News & Tipps",emo:"📰",mod:"Wissenswert",link:"news",
+ build:function(r){
+  var nw=(D.news||[]).slice(),t=[];
+  if(nw.length>1)t.push({type:"mc",q:"Wie heißt der neueste Beitrag im News-Karussell?",ans:nw[0].title,opts:opts(r,nw[0].title,nw.map(function(n){return n.title;})),
+    hints:["Blättere mit ‹ und › durch das Karussell.","Der neueste Beitrag steht ganz vorne.",e(nw[0].title)+"."]});
+  var car=nw.map(function(n,i){return '<div class="sk-slide'+(i?' sk-hide':'')+'" data-i="'+i+'">'+(n.tag?'<span class="sk-tag">'+e(n.tag)+'</span>':'')+'<b>'+e(n.title)+'</b>'+(n.dateText?'<small>'+e(n.dateText)+'</small>':'')+'</div>';}).join("");
+  return {intro:["Auf der Startseite findest du im News-Karussell unsere neuesten Tipps und Reels rund um die Mein Schiff Flotte. Alle weiteren stehen unter Wissenswert, jeweils kurz erklärt."],
+   screen:screen("News",'<div class="sk-car">'+car+'<div class="sk-carnav"><button data-x="prev" aria-label="Vorheriger Beitrag">‹</button><span id="sk-ci">1 / '+nw.length+'</span><button data-x="next" aria-label="Nächster Beitrag">›</button></div></div>'),
+   bind:function(el){var i=0,sl=el.querySelectorAll(".sk-slide");if(!sl.length)return;el.addEventListener("click",function(ev){var b=ev.target.closest("[data-x]");if(!b||(b.dataset.x!=="prev"&&b.dataset.x!=="next"))return;sl[i].classList.add("sk-hide");i=(i+(b.dataset.x==="next"?1:-1)+sl.length)%sl.length;sl[i].classList.remove("sk-hide");el.querySelector("#sk-ci").textContent=(i+1)+" / "+sl.length;});},
+   tasks:t,done:"Unter Wissenswert findest du alle Tipps und Reels."};}},
+{id:"fragen",t:"Frag den Kompass",emo:"💬",mod:"Frag den Kompass",link:"fragen",gate:true,
+ build:function(r){
+  var inPort=(D.fleet||[]).filter(function(f){return f.status==="Hafen"&&f.port;}),tg=inPort.length?pickOne(r,inPort.slice().reverse()):null;
+  var CHIPS=[tg?"Wo ist die "+tg.ship+" heute?":"Wo ist die Mein Schiff 4 heute?","Wer ist Kapitän auf der Mein Schiff 1?","Wann ist die Mein Schiff 6 in Kiel?"];
+  function answer(q){if(typeof window.KKanswer==="function")return Promise.resolve().then(function(){return window.KKanswer(q);}).then(function(x){return x&&x.h?x.h:String(x||"");});
+    return Promise.resolve("<p>Frag mich in der App, ich antworte aus den Daten des Kompass.</p>");}
+  return {intro:["Du hast eine Frage zu Schiff, Hafen, Crew oder Kabine? Dann frag den Kompass. Er antwortet ausschließlich aus den Daten dieser App, sofort und direkt auf deinem Handy.","Stell jetzt deine erste Frage. Tipp einfach etwas ein oder nimm einen Vorschlag."],
+   screen:screen("Frag den Kompass",'<div class="sk-chat" id="sk-chat"><div class="sk-bot">Ahoi! Ich bin der Kompass. Was möchtest du wissen? 🧭</div></div>'+
+     '<div class="sk-chips">'+CHIPS.map(function(c){return '<button class="sk-chipq" data-x="ask" data-q="'+e(c)+'">'+e(c)+'</button>';}).join("")+'</div>'+
+     '<form class="sk-ask" id="sk-askf"><label class="esc-sr" for="sk-askin">Deine Frage</label><input id="sk-askin" placeholder="Frag den Kompass …" autocomplete="off"><button aria-label="Senden">➤</button></form>'),
+   bind:function(el,api){var chat=el.querySelector("#sk-chat");
+     function send(q){q=String(q||"").trim();if(!q)return;chat.insertAdjacentHTML("beforeend",'<div class="sk-me">'+e(q)+'</div><div class="sk-bot sk-typing">…</div>');chat.scrollTop=chat.scrollHeight;
+       answer(q).then(function(a){var t=chat.querySelector(".sk-typing");if(t){t.classList.remove("sk-typing");t.innerHTML=a;t.querySelectorAll("a,button").forEach(function(x){x.setAttribute("tabindex","-1");x.addEventListener("click",function(ev){ev.preventDefault();});});}chat.scrollTop=chat.scrollHeight;api.unlock();})
+       .catch(function(){var t=chat.querySelector(".sk-typing");if(t){t.classList.remove("sk-typing");t.textContent="Da ist gerade etwas schiefgelaufen. Versuch es noch einmal.";}});}
+     el.addEventListener("click",function(ev){var b=ev.target.closest('[data-x="ask"]');if(b)send(b.dataset.q);});
+     el.querySelector("#sk-askf").addEventListener("submit",function(ev){ev.preventDefault();var i=el.querySelector("#sk-askin");send(i.value);i.value="";});},
+   gateText:"Stell dem Kompass zuerst eine Frage.",
+   tasks:tg?[{type:"mc",q:"Frag den Kompass: In welchem Hafen liegt die "+e(tg.ship)+" heute?",ans:tg.port,opts:opts(r,tg.port,(D.fleet||[]).map(function(f){return f.port;}).filter(function(p){return p&&p!=="auf See";}).concat(["Kiel","Palma","Hamburg","Funchal"])),
+     hints:["Der erste Vorschlag im Chat passt genau.","Tippe auf „"+e(CHIPS[0])+"“ und lies die Antwort.",e(tg.port)+"."]}]
+     :[{type:"mc",q:"Ab wann zeigt die App die Daten für den nächsten Tag?",ans:"Ab 20 Uhr am Vorabend",opts:opts(r,"Ab 20 Uhr am Vorabend",["Ab 12 Uhr mittags","Ab Mitternacht","Erst am Morgen um 8 Uhr"]),hints:["Es steht oben auf der Startseite.","Es ist am Abend vorher.","Ab 20 Uhr am Vorabend."]}],
+   done:"Den Kompass erreichst du jederzeit über den blauen Knopf unten rechts."};}},
+{id:"buchen",t:"Kreuzfahrt buchen",emo:"🛳️",mod:"Buchen",link:"buchen",
+ build:function(r){
+  var b=D.booking||{meinSchiff:"51090",aida:"32175"};
+  return {intro:["Lust bekommen? Über unseren Partner kannst du deine Kreuzfahrt buchen und dabei uns unterstützen. Nenn bei der Buchung einfach unsere Agenturnummer, oder schreib uns per WhatsApp."],
+   screen:screen("Kreuzfahrt buchen",'<div class="sk-book"><div><small>Agenturnummer Mein Schiff</small><strong>'+e(b.meinSchiff)+'</strong></div><div><small>Agenturnummer AIDA</small><strong>'+e(b.aida)+'</strong></div></div><button class="esc-btn line" style="margin-top:10px" disabled>💬 Per WhatsApp anfragen</button>'),
+   tasks:[{type:"mc",q:"Welche Agenturnummer nennst du, wenn du eine Mein-Schiff-Reise über DEIN SchiffsKompass buchst?",ans:b.meinSchiff,opts:opts(r,b.meinSchiff,[b.aida,"15090","50190","51009"]),
+     hints:["Es gibt zwei Nummern, eine pro Reederei.","Die obere gehört zu Mein Schiff.",e(b.meinSchiff)+"."]}],
+   done:"Damit ist dein Seepass voll."};}}
+];
+var BUILT=[];
+function idx(id){for(var i=0;i<ST.length;i++)if(ST[i].id===id)return i;return 0;}
+function build(){BUILT=ST.map(function(s,i){return s.build(rng(S.seed+i*7919));});}
+
+/* ---------- Layout ---------- */
+function bar(sub,active){
+  var h='<header class="esc-bar"><div class="esc-bar-in"><div class="esc-brand"><small>'+sub+'</small><strong>Kompass-Rallye</strong></div>'+
+    (S.started?'<span class="esc-chip" aria-label="Seemeilen">⚓ '+total()+' sm</span>':'')+'<button class="esc-ib" data-a="menu" aria-label="Übersicht">☰</button></div>';
+  if(S.started){h+='<div class="esc-prog" style="grid-template-columns:repeat('+ST.length+',1fr)" aria-hidden="true">';for(var i=0;i<ST.length;i++)h+='<i class="'+(isSolved(i)?'d':(i===active?'c':''))+'"></i>';h+='</div>';}
+  return h+'</header>';
+}
+function demoBanner(){return LIVE?'':'<div class="sk-demo">🧪 Demo-Daten. In der App stehen hier eure Live-Daten (Flotte, Crew, News, Radar).</div>';}
+function appCard(i){var s=ST[i];return '<a class="esc-app" href="'+LINKS[s.link]+'" data-rl-go="'+s.link+'"><div class="esc-emo">'+s.emo+'</div><div><strong>Jetzt in der App: '+s.mod+'</strong><span>Zur echten Rubrik</span></div><em>›</em></a>';}
+function rlGo(k){closeSheet();TTS.stop();
+  function to(h,after){if(location.hash==="#"+h)window.dispatchEvent(new HashChangeEvent("hashchange"));else location.hash="#"+h;if(after)setTimeout(after,350);}
+  function scrollTo2(el){if(!el)return;var hd=document.querySelector("header.nav"),off=(hd?hd.getBoundingClientRect().bottom:0)+12;window.scrollTo({top:Math.max(0,window.pageYOffset+el.getBoundingClientRect().top-off),behavior:"smooth"});}
+  if(k==="fragen"){to("start",function(){if(window.KKopen)window.KKopen();});return;}
+  if(k==="alarm"){to("start",function(){var t=document.querySelector(".pushtile");scrollTo2(t);});return;}
+  if(k==="install"){to("start",function(){scrollTo2(document.getElementById("appsec"));});return;}
+  if(k==="crew"){to("flotte",function(){scrollTo2(document.getElementById("fleetupd"));});return;}
+  to(LINKS[k].slice(1));}
+function render(){if(!S.started)return intro();if(S.done&&S.view==null)return cert();station(cur());}
+
+function intro(){
+  TTS.stop();
+  var h=bar("DEIN SchiffsKompass",S.started?0:-1)+'<main class="esc-wrap"><section class="esc-hero"><div class="esc-kicker">Spielerisch die App entdecken</div><h1>Kompass-Rallye</h1>'+
+   '<p id="esc-intro">Moin, Kreuzfahrtfans! In 11 Stationen lernst du DEIN SchiffsKompass kennen und sammelst Stempel für deinen Seepass. Station 1: Hol dir die App auf dein Handy.</p>'+ttsBtn()+
+   '<div class="sk-pass-mini">'+ST.map(function(s,i){return '<span'+(isSolved(i)?' class="ok"':'')+'>'+s.emo+'</span>';}).join("")+'</div></section>'+
+   installHtml()+demoBanner()+
+   '<p class="esc-legal">Alle Angaben ohne Gewähr.</p>'+
+   '<div class="esc-dock"><div>'+(S.started?'<button class="esc-btn" data-a="go" data-i="'+(S.done?1:S.cur)+'">Weiter zur Rallye ›</button>':
+     '<button class="esc-btn gold" data-a="start"'+(isInstalled()?'':' disabled')+'>'+(isInstalled()?'Rallye starten 🧭':'🔒 Erst die App installieren')+'</button>')+'</div></div>';
+  root.innerHTML=h;
+  SEGS=[{w:"N",t:"Kompass-Rallye. Moin, Kreuzfahrtfans! In 11 Stationen lernst du DEIN SchiffsKompass kennen. Station 1: Hol dir die App auf dein Handy.",id:"esc-intro"}].concat(isInstalled()?[]:installSegs());
+  rlTop();
+}
+var API;
+function station(i){
+  if(i===0){S.view=null;return intro();}
+  TTS.stop();var s=ST[i],B=BUILT[i],done=isSolved(i);SEGS=[{w:"N",t:"Station "+(i+1)+". "+s.t+".",id:"esc-head"}];
+  var sub=S.sub[i]||0,unlocked=done||!B.gate||S["u"+i];
+  var h=bar("Station "+(i+1)+" von "+ST.length,i)+'<main class="esc-wrap"><div class="esc-h" id="esc-head"><div class="esc-emo" aria-hidden="true">'+s.emo+'</div><div><small>Rubrik · '+s.mod+'</small><h2>'+s.t+'</h2></div></div>'+ttsBtn()+demoBanner()+
+    '<div class="esc-story">'+B.intro.map(function(t){return say(t);}).join("")+'</div><div id="sk-screen">'+B.screen+'</div>';
+  if(!B.tasks.length){h+='<div class="esc-card"><p style="margin:0">Für diese Station fehlen gerade Daten. Sie zählt trotzdem.</p><button class="esc-btn" data-a="skip" style="margin-top:10px">Weiter</button></div>';}
+  else if(done){h+='<div class="esc-card"><p class="esc-label">✅ Gelöst · '+S.pts[i]+' von 100 sm</p><p style="margin:0">'+B.done+'</p></div>'+appCard(i);}
+  else{var T=B.tasks[sub];if(B.tasks.length>1)h+='<p class="esc-small" style="margin:14px 2px 0">Frage '+(sub+1)+' von '+B.tasks.length+'</p>';
+    h+='<section class="esc-card" id="esc-puz"><p class="esc-q" id="esc-q">'+T.q+'</p><div id="esc-body"'+(unlocked?'':' class="sk-locked"')+'></div><div class="esc-fb" id="esc-fb" role="status" aria-live="polite">'+(unlocked?'':'🔒 '+B.gateText)+'</div></section>';
+    SEGS.push({w:"Q",t:T.q,id:"esc-q"});}
+  h+='</main><div class="esc-dock"><div>';
+  if(done)h+=(i<ST.length-1?((isSolved(i+1)||S.cur===i+1)?'<button class="esc-btn" data-a="go" data-i="'+(i+1)+'">Weiter zu Station '+(i+2)+' ›</button>':''):'<button class="esc-btn gold" data-a="cert">Zum Seepass 🏅</button>');
+  else if(B.tasks.length)h+='<button class="esc-btn line" data-a="hint">🛟 Tipp'+(S.hints[i]?' · '+S.hints[i]+'/3 genutzt':'')+'</button>';
+  h+='</div></div>';root.innerHTML=h;
+  API={unlock:function(){if(S["u"+i])return;S["u"+i]=1;save();var bd=document.getElementById("esc-body");if(bd)bd.classList.remove("sk-locked");fb("🔓 Super, jetzt die Frage!",true);},fb:fb};
+  if(B.bind)B.bind(document.getElementById("sk-screen"),API);
+  if(!done&&B.tasks.length)mountTask(document.getElementById("esc-body"),B.tasks[sub],i);
+  rlTop();autoSpeak();
+}
+function fb(t,ok){var f=document.getElementById("esc-fb");if(!f)return;f.className="esc-fb "+(ok?"ok":"bad");f.textContent=t;
+  if(!ok){var p=document.getElementById("esc-puz");if(p){p.classList.remove("esc-shake");void p.offsetWidth;p.classList.add("esc-shake");}}}
+function locked(){var b=document.getElementById("esc-body");if(b&&b.classList.contains("sk-locked")){fb("🔒 "+BUILT[cur()].gateText,false);return true;}return false;}
+
+function mountTask(el,T,i){
+  if(T.type==="mc"){
+    el.innerHTML='<div class="sk-opts">'+T.opts.map(function(o){return '<button class="sk-mc" data-o="'+e(o)+'">'+e(o)+'</button>';}).join("")+'</div>';
+    el.addEventListener("click",function(ev){var b=ev.target.closest(".sk-mc");if(!b||b.disabled||locked())return;
+      if(b.dataset.o===T.ans){b.classList.add("hit");el.querySelectorAll(".sk-mc").forEach(function(x){x.disabled=true;});fb("Richtig!",true);next(i);}
+      else{b.classList.add("miss");b.disabled=true;fb("Nicht ganz. Schau nochmal in den Nachbau oben.",false);}});
+  }else if(T.type==="multi"){
+    var sel=[];
+    el.innerHTML='<div class="sk-opts">'+T.opts.map(function(o){return '<button class="sk-mc sk-multi" aria-pressed="false" data-o="'+e(o)+'"><span class="sk-box"></span>'+e(o)+'</button>';}).join("")+'</div><button class="esc-btn" data-x="check" style="margin-top:12px">Prüfen</button>';
+    el.addEventListener("click",function(ev){if(locked())return;var b=ev.target.closest(".sk-multi");
+      if(b&&!b.disabled){var o=b.dataset.o,k=sel.indexOf(o);if(k<0)sel.push(o);else sel.splice(k,1);b.classList.toggle("on",k<0);b.setAttribute("aria-pressed",String(k<0));return;}
+      if(ev.target.closest('[data-x="check"]')){var wrongSel=sel.filter(function(o){return T.ans.indexOf(o)<0;}),missing=T.ans.filter(function(o){return sel.indexOf(o)<0;});
+        if(!wrongSel.length&&!missing.length){el.querySelectorAll(".sk-multi").forEach(function(x){x.disabled=true;if(T.ans.indexOf(x.dataset.o)>-1)x.classList.add("hit");});el.querySelector('[data-x="check"]').remove();fb("Perfekt gepackt!",true);next(i);}
+        else if(wrongSel.length)fb(T.why&&T.why[wrongSel[0]]?T.why[wrongSel[0]]:wrongSel[0]+" gehört nicht ins Handgepäck.",false);
+        else fb("Fast! Es fehlt noch "+(missing.length===1?"ein Teil":missing.length+" Teile")+".",false);}});
+  }else if(T.type==="order"){
+    var r=rng(S.seed+99),order=shuffle(r,T.steps),got=[];
+    function draw(){el.innerHTML='<ol class="sk-ord">'+got.map(function(g){return '<li>'+e(g)+'</li>';}).join("")+'</ol><div class="sk-opts">'+order.filter(function(o){return got.indexOf(o)<0;}).map(function(o){return '<button class="sk-mc" data-o="'+e(o)+'">'+e(o)+'</button>';}).join("")+'</div>';}
+    draw();el.addEventListener("click",function(ev){var b=ev.target.closest(".sk-mc");if(!b)return;var o=b.dataset.o;
+      if(o===T.steps[got.length]){got.push(o);draw();if(got.length===T.steps.length){fb("Perfekt, so geht’s!",true);next(i);}else fb("Richtig, weiter …",true);}
+      else{fb("Das kommt später.",false);}});
+  }else if(T.type==="form"){
+    el.innerHTML='<p class="esc-small" style="margin:0">Nutze den Nachbau oben. Wenn Schiff und Datum stimmen, läuft der Countdown.</p>';
+    var sc=document.getElementById("sk-screen"),s=sc.querySelector("#sk-cs"),d=sc.querySelector("#sk-cd"),c=sc.querySelector("#sk-cnt");
+    function chk(){if(!s.value||!d.value)return;var t=new Date(d.value+"T12:00:00"),n=new Date();n.setHours(12,0,0,0);var days=Math.round((t-n)/864e5);
+      c.innerHTML='⏳ <b>'+e(s.value)+'</b><br><span class="sk-big">'+days+'</span> Tage bis zum Ablegen';
+      if(s.value===T.ship&&d.value===T.date){fb("Eingetragen! Noch "+days+" Tage Vorfreude.",true);next(i);}
+      else fb(s.value!==T.ship?"Schiff passt noch nicht.":"Das Datum stimmt noch nicht.",false);}
+    s.addEventListener("change",chk);d.addEventListener("change",chk);
+  }
+}
+function next(i){
+  var B=BUILT[i],sub=(S.sub[i]||0)+1;
+  if(sub<B.tasks.length){S.sub[i]=sub;save();setTimeout(function(){station(i);},700);return;}
+  solve(i);
+}
+function solve(i){
+  if(isSolved(i))return;S.solved.push(i);S.pts[i]=Math.max(0,100-spent(i));if(i<ST.length-1)S.cur=i+1;save();
+  var chipEl=root.querySelector(".esc-chip");if(chipEl)chipEl.textContent="⚓ "+total()+" sm";
+  setTimeout(function(){
+    if(i===ST.length-1){S.done=true;S.view=null;save();}
+    var B=BUILT[i];
+    sheet('<div class="sk-stamp-big">'+ST[i].emo+'</div><h3 style="text-align:center">Stempel '+(i+1)+' von '+ST.length+'</h3><p style="text-align:center;margin:0 0 4px">'+B.done+'</p><p class="esc-small" style="text-align:center">+'+S.pts[i]+' Seemeilen</p>'+appCard(i)+
+      (i<ST.length-1?'<button class="esc-btn" data-a="go" data-i="'+(i+1)+'">Weiter zu Station '+(i+2)+' ›</button>':'<button class="esc-btn gold" data-a="cert">Zum Seepass 🏅</button>'));
+    if(TTS.ok&&TTS.auto)speak([{w:"N",t:"Stempel "+(i+1)+"! "+B.done}]);
+  },600);
+}
+
+/* ---------- Tipps, Sheet, Menü ---------- */
+function hintSheet(){
+  var i=cur(),T=BUILT[i].tasks[S.sub[i]||0],n=S.hints[i]||0,lab=["Schubs","Hinweis","Lösung"];
+  var h='<h3>🛟 Lina hilft</h3><p class="esc-small" style="margin-top:0">Noch '+Math.max(0,100-spent(i))+' von 100 sm an dieser Station.</p>';
+  for(var k=0;k<n;k++)h+='<div class="esc-hint"><b>Tipp '+(k+1)+' · '+lab[k]+'</b>'+T.hints[k]+'</div>';
+  if(n&&TTS.ok)h+='<button class="esc-tts" data-a="sayhint">🔊 Letzten Tipp vorlesen</button>';
+  if(n<3)h+='<button class="esc-btn" data-a="buy" style="margin-top:10px">Tipp '+(n+1)+' öffnen · '+lab[n]+' (−'+COST[n]+' sm)</button>';
+  h+='<button class="esc-btn line" data-a="close" style="margin-top:10px">Zurück</button>';sheet(h);
+}
+function sheet(inner){closeSheet();var d=document.createElement("div");d.className="esc-sheet";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+  d.innerHTML='<div>'+inner+'</div>';d.addEventListener("click",function(ev){if(ev.target===d)closeSheet();});root.appendChild(d);var f=d.querySelector("button");if(f)f.focus({preventScroll:true});}
+function closeSheet(){var s=root.querySelector(".esc-sheet");if(s)s.remove();}
+function menu(){
+  var h='<h3>Dein Seepass</h3><ul class="esc-list">'+ST.map(function(s,i){var ok=isSolved(i),open=S.started&&(ok||i===S.cur);
+    return '<li><div class="esc-emo" style="flex:0 0 40px;height:40px;font-size:20px;'+(ok?'':'filter:grayscale(1);opacity:.5')+'">'+s.emo+'</div><span><b>'+(i+1)+'. '+s.t+'</b><br><span class="esc-small">'+(ok?'✅ '+S.pts[i]+' sm':open?'Aktuell':'🔒 Noch gesperrt')+'</span></span>'+
+      (open?'<button class="esc-btn line esc-mini" data-a="go" data-i="'+i+'">'+(ok?'Ansehen':'Los')+'</button>':'')+'</li>';}).join("")+'</ul>'+
+    (TTS.ok?'<div class="esc-toggle"><span><b>🔊 Automatisch vorlesen</b><br><span class="esc-small">Lina liest jede Station beim Öffnen vor.</span></span><button class="esc-sw" role="switch" aria-checked="'+TTS.auto+'" aria-label="Automatisch vorlesen" data-a="autoread"></button></div>':'')+
+    '<p class="esc-small">Gesamt: '+total()+' von '+(ST.length*100)+' Seemeilen</p>'+(S.done?'<button class="esc-btn gold" data-a="cert">Seepass ansehen 🏅</button>':'')+
+    '<button class="esc-btn line" data-a="reset" style="margin-top:10px">Neu starten</button>';sheet(h);
+}
+function rank(p){var m=ST.length*100;return p>=m*.9?"Kompass-Kapitän:in":p>=m*.7?"Kompass-Offizier:in":p>=m*.4?"Kompass-Navigator:in":"Kompass-Leichtmatros:e";}
+function cert(){
+  TTS.stop();SEGS=[];var p=total(),hn=S.hints.reduce(function(a,b){return a+(b||0);},0);
+  root.innerHTML=bar("Rallye geschafft",-1)+'<main class="esc-wrap"><div class="esc-cert"><div class="top"><small>SEEPASS</small><h3>Kompass-Kenner:in</h3></div>'+
+    '<div class="sk-pass">'+ST.map(function(s,i){return '<div class="'+(isSolved(i)?'ok':'')+'"><span>'+s.emo+'</span><small>'+s.t+'</small></div>';}).join("")+'</div>'+
+    '<div class="rank">🏅 '+rank(p)+'</div><div class="stats"><div><strong>'+p+'</strong><span class="esc-small">von '+(ST.length*100)+' sm</span></div><div><strong>'+hn+'</strong><span class="esc-small">Tipps</span></div></div></div>'+
+    '<p class="esc-label" style="margin-top:20px">Jetzt richtig loslegen</p>'+appCard(idx("alarm"))+appCard(idx("packliste"))+appCard(idx("fragen"))+
+    '<p class="esc-legal">Alle Angaben ohne Gewähr.</p>'+
+    '<div class="esc-dock"><div><button class="esc-btn line" data-a="reset">Nochmal</button><button class="esc-btn gold" data-a="share">Teilen</button></div></div>';
+  rlTop();
+}
+function share(){var t="🧭 Ich bin jetzt "+rank(total())+"! "+total()+"/"+(ST.length*100)+" Seemeilen in der Kompass-Rallye von DEIN SchiffsKompass: www.deinschiffskompass.de";
+  if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){sheet('<h3>Kopiert ✅</h3><p>'+e(t)+'</p><button class="esc-btn" data-a="close">OK</button>');});}
+
+/* ---------- Events ---------- */
+root.addEventListener("click",function(ev){
+  if(simTap(ev))return;
+  var g=ev.target.closest("[data-rl-go]");if(g){ev.preventDefault();rlGo(g.dataset.rlGo);return;}
+  var b=ev.target.closest("[data-a]");if(!b)return;var a=b.dataset.a;
+  if(a==="start"){if(!isInstalled())return;S.started=true;S.view=null;if(!isSolved(0)){S.solved.push(0);S.pts[0]=100;S.cur=1;}save();render();}
+  else if(a==="bro"){SEL=b.dataset.k;STEP=0;drawInstall();if(TTS.playing()){TTS.stop();ttsUi(false);}SEGS=SEGS.slice(0,1).concat(installSegs());}
+  else if(a==="sim-next"){var st=SIM[SEL||DET].steps;if(STEP<st.length-1){STEP++;drawInstall();}}
+  else if(a==="sim-prev"){if(STEP>0){STEP--;drawInstall();}}
+  else if(a==="native"){if(DEFERRED){var dp=DEFERRED;DEFERRED=null;dp.prompt();dp.userChoice.then(function(c){if(c&&c.outcome==="accepted")markInstalled();else drawInstall();});}}
+  else if(a==="testinst"){markInstalled();}
+  else if(a==="copyurl"){if(navigator.clipboard)navigator.clipboard.writeText("https://www.deinschiffskompass.de").then(function(){b.textContent="✅ Adresse kopiert";});}
+  else if(a==="menu")menu();
+  else if(a==="close")closeSheet();
+  else if(a==="hint")hintSheet();
+  else if(a==="say"){if(TTS.playing()){TTS.stop();ttsUi(false);}else speak(SEGS);}
+  else if(a==="sayhint"){var ci=cur();speak([{w:"N",t:BUILT[ci].tasks[S.sub[ci]||0].hints[(S.hints[ci]||1)-1]}]);}
+  else if(a==="autoread"){TTS.setAuto(!TTS.auto);b.setAttribute("aria-checked",String(TTS.auto));if(!TTS.auto){TTS.stop();ttsUi(false);}}
+  else if(a==="buy"){var i=cur();S.hints[i]=Math.min(3,(S.hints[i]||0)+1);save();hintSheet();var hb=root.querySelector('[data-a="hint"]');if(hb)hb.textContent="🛟 Tipp · "+S.hints[i]+"/3 genutzt";}
+  else if(a==="go"){closeSheet();var n=+b.dataset.i;S.view=(n===S.cur&&!S.done)?null:n;save();station(n);}
+  else if(a==="skip"){solve(cur());}
+  else if(a==="cert"){closeSheet();S.view=null;save();cert();}
+  else if(a==="share")share();
+  else if(a==="reset"){closeSheet();TTS.stop();S=fresh();save();build();render();}
+});
+
+/* ---------- Hinweise außerhalb der Rallye: Startseite, erste Eingabe, erster App-Start ---------- */
+var TZK="skRallyeHint.v1",TZ=(function(){try{return JSON.parse(localStorage.getItem(TZK))||{};}catch(x){return {};}})();
+function tzSave(){try{localStorage.setItem(TZK,JSON.stringify(TZ));}catch(x){}}
+function rlOpen(){if(location.hash==="#rallye")window.dispatchEvent(new HashChangeEvent("hashchange"));else location.hash="#rallye";}
+function stampsHtml(n){var h="";for(var i=0;i<ST.length;i++)h+='<i class="'+(i<n?'on':'')+'"></i>';return h;}
+function teaser(){
+  var old=document.getElementById("rl-teaser");if(old)old.remove();
+  var pill=document.getElementById("rl-pill");if(pill)pill.remove();
+  var home=document.getElementById("v-start");if(!home)return;
+  var n=S.solved.length;if(S.done||n>=ST.length)return;
+  if(TZ.snooze&&Date.now()<TZ.snooze){
+    var p=document.createElement("a");p.id="rl-pill";p.href="#rallye";p.setAttribute("aria-label","Kompass-Rallye, "+n+" von "+ST.length+" Stempeln");p.innerHTML='🧭 Rallye <b>'+n+'/'+ST.length+'</b>';document.body.appendChild(p);return;}
+  var b=document.createElement("section");b.id="rl-teaser";b.setAttribute("aria-label","Kompass-Rallye");
+  b.innerHTML='<div class="wrap"><div class="rlt-card"><button type="button" class="rlt-x" data-rlt="later" aria-label="Hinweis ausblenden">×</button>'+
+    (S.started&&n>0?'<span class="rlt-badge">🧭 Deine Rallye</span><h2>Weiter geht’s: '+n+' von '+ST.length+' Stempeln</h2><p>Lina wartet schon an der nächsten Station.</p>'
+                   :'<span class="rlt-badge">Neu · Kompass-Rallye</span><h2>Lerne die App spielerisch kennen</h2><p>In rund 12 Minuten durch Flotte, Crew-Alarm, Routen-Radar, Packliste und Frag den Kompass. Mit Seepass und Urkunde.</p>')+
+    '<div class="rlt-stamps" aria-hidden="true">'+stampsHtml(n)+'</div><div class="rlt-row"><a class="rlt-go" href="#rallye">'+(S.started&&n>0?'Weiterspielen →':'Rallye starten 🧭')+'</a><button type="button" class="rlt-later" data-rlt="later">Später</button></div></div></div>';
+  home.insertBefore(b,home.firstChild);
+}
+function tzSheet(inner){var o=document.getElementById("rl-welcome");if(o)o.remove();var bg=document.createElement("div");bg.id="rl-welcome";bg.setAttribute("role","dialog");bg.setAttribute("aria-modal","true");bg.setAttribute("aria-label","Willkommen");
+  bg.innerHTML='<div class="rlw">'+inner+'</div>';bg.addEventListener("click",function(ev){if(ev.target===bg){TZ.welcome=Date.now();tzSave();bg.remove();}});document.body.appendChild(bg);var f=bg.querySelector("a,button");if(f)f.focus();}
+function welcome(){if(document.getElementById("rl-welcome"))return;
+  tzSheet('<div class="rlw-big">🎉</div><h2>Willkommen an Bord!</h2><p>Die App ist installiert. Damit hast du Station 1 der Kompass-Rallye schon geschafft.</p>'+
+    '<div class="rlw-lina"><span>LL</span><p><b>Lina, deine Lotsin:</b> In 10 weiteren Stationen zeige ich dir alles, was der Kompass kann. Los geht’s?</p></div>'+
+    '<a class="rlt-go" href="#rallye" data-rlt="close">Rallye starten 🧭</a><button type="button" class="rlw-later" data-rlt="close">Erst mal umschauen</button>');}
+function inputHint(){if(TZ.hint||S.started)return;TZ.hint=Date.now();tzSave();
+  var o=document.getElementById("rl-toast");if(o)o.remove();var t=document.createElement("div");t.id="rl-toast";t.setAttribute("role","status");
+  t.innerHTML='<span aria-hidden="true">🧭</span><p><b>Psst!</b> In der Kompass-Rallye zeigt dir Lina in 12 Minuten alle Funktionen der App.</p><a class="rlt-go" href="#rallye" data-rlt="close-toast">Zur Rallye</a><button type="button" class="rlt-x" data-rlt="close-toast" aria-label="Schließen">×</button>';
+  document.body.appendChild(t);setTimeout(function(){if(t.isConnected)t.remove();},12000);}
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("[data-rlt]");if(!a)return;var k=a.dataset.rlt;
+  if(k==="later"){ev.preventDefault();TZ.snooze=Date.now()+3*864e5;tzSave();teaser();}
+  else if(k==="close"){TZ.welcome=Date.now();tzSave();var w=document.getElementById("rl-welcome");if(w)w.remove();}
+  else if(k==="close-toast"){var t=document.getElementById("rl-toast");if(t)t.remove();}});
+document.addEventListener("focusin",function(ev){var x=ev.target;if(!x||!x.matches||!x.matches("input,textarea")||x.closest("#v-rallye,#uc,#rl-welcome"))return;inputHint();});
+function maybeWelcome(){if(TZ.welcome||S.done||S.solved.length>1||!standalone())return;
+  (function wait(k){if(document.documentElement.classList.contains("uclock")||document.getElementById("uc")){if(k<400)setTimeout(function(){wait(k+1);},1500);return;}setTimeout(welcome,800);})(0);}
+
+/* ---------- Start ---------- */
+function start(){D=appData();LIVE=true;build();render();teaser();maybeWelcome();}
+function onRoute(){var on=location.hash==="#rallye";document.documentElement.classList.toggle("rl-on",on);
+  if(on){var vd=document.getElementById("v-rallye");if(vd&&!vd.hidden){D=appData();build();render();}}else{TTS.stop();closeSheet();}
+  if(!location.hash||location.hash==="#start")teaser();}
+window.addEventListener("hashchange",function(){setTimeout(onRoute,0);});
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){start();onRoute();},0);});else setTimeout(function(){start();onRoute();},0);
+})();
+
+</script>
 </body></html>
