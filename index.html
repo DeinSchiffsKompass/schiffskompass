@@ -1703,7 +1703,7 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-04f"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-04g"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
@@ -3784,15 +3784,34 @@ window.KKopen=open;window.KKanswer=answer;
 .esc-rank b{font-weight:800;color:var(--gold)}
 .esc-rank span{font-weight:500;opacity:.8;font-size:12.5px}
 .sk-rankup{display:flex;align-items:center;gap:12px;margin:10px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#F2A30F,#FFD36B);color:#3a2600}
-.sk-rankup>span{font-size:34px;line-height:1}
 .sk-rankup small{display:block;font:800 11px var(--fb);letter-spacing:.08em;text-transform:uppercase;opacity:.8}
 .sk-rankup b{font:800 17px var(--fb)}
 .esc-ranks{list-style:none;margin:6px 0 12px;padding:0;display:flex;flex-direction:column;gap:5px}
 .esc-ranks li{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;background:rgba(127,127,127,.08);opacity:.55}
-.esc-ranks li span{font-size:20px;text-align:center}
 .esc-ranks li em{font:600 12px var(--fb);font-style:normal;opacity:.8}
 .esc-ranks li.ok{opacity:.85}
 .esc-ranks li.cur{opacity:1;outline:2px solid var(--gold)}
+.rkic{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:10px;background:#0B2470;color:#FFD43B}
+.rkic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.rkic path{stroke-dasharray:1;stroke-dashoffset:0}
+.rkic.sm{width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.14);align-self:center}
+.rkic.sm svg{width:16px;height:16px}
+.esc-ranks li.ok .rkic{background:#1F8A4C;color:#fff}
+.esc-ranks li:not(.ok):not(.cur) .rkic{background:rgba(127,127,127,.25);color:inherit}
+.rkic.live{background:#0B2470;color:#FFD43B;box-shadow:0 0 0 0 rgba(255,212,59,.6);animation:rkpulse 2.2s ease-out infinite}
+.rkic.big{width:56px;height:56px;border-radius:18px;background:#0B2470;color:#FFD43B;animation:rkpop .7s cubic-bezier(.2,1.6,.4,1) both;position:relative;overflow:hidden}
+.rkic.big svg{width:36px;height:36px}
+.rkic.big::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-100%);animation:rkshine 1.6s .6s ease-in-out 2}
+.rkic.big path,.rkic.cert path,.rkic.sm path{stroke-dashoffset:1;animation:rkdraw .9s ease forwards;animation-delay:calc(.25s + var(--d))}
+.rkic.cert{width:44px;height:44px;border-radius:14px;margin-right:10px;vertical-align:middle;animation:rkfloat 3s ease-in-out infinite}
+.rkic.cert svg{width:28px;height:28px}
+.rkic.live svg{animation:rkfloat 3s ease-in-out infinite}
+@keyframes rkdraw{to{stroke-dashoffset:0}}
+@keyframes rkpop{0%{transform:scale(.3) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes rkshine{to{transform:translateX(100%)}}
+@keyframes rkpulse{0%{box-shadow:0 0 0 0 rgba(255,212,59,.6)}70%,100%{box-shadow:0 0 0 9px rgba(255,212,59,0)}}
+@keyframes rkfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.rkic,.rkic svg,.rkic path,.rkic.big::after{animation:none!important;stroke-dashoffset:0!important}}
 /* Hero */
 .esc-hero{background:linear-gradient(170deg,var(--navy) 0%,var(--navy2) 70%,#1d5bb0 100%);color:#fff;border-radius:0 0 28px 28px;margin:0 -16px;padding:22px 20px 26px;overflow:hidden;position:relative}
 .esc-hero svg{display:block;width:100%;height:auto;margin:6px 0 10px}
@@ -4677,7 +4696,7 @@ function solve(i){
   setTimeout(function(){
     if(i===ST.length-1){S.done=true;S.view=null;save();}
     var B=BUILT[i];
-    sheet('<div class="sk-stamp-big">'+ST[i].emo+'</div><h3 style="text-align:center">Stempel '+(i+1)+' von '+ST.length+'</h3><p style="text-align:center;margin:0 0 4px">'+B.done+'</p><p class="esc-small" style="text-align:center">+'+S.pts[i]+' Seemeilen</p>'+(up?'<div class="sk-rankup"><span>'+up[1]+'</span><div><small>Befördert!</small><b>Neuer Rang: '+up[0]+'</b></div></div>':'')+appCard(i)+
+    sheet('<div class="sk-stamp-big">'+ST[i].emo+'</div><h3 style="text-align:center">Stempel '+(i+1)+' von '+ST.length+'</h3><p style="text-align:center;margin:0 0 4px">'+B.done+'</p><p class="esc-small" style="text-align:center">+'+S.pts[i]+' Seemeilen</p>'+(up?'<div class="sk-rankup">'+ricon(up,'big')+'<div><small>Befördert!</small><b>Neuer Rang: '+up[0]+'</b></div></div>':'')+appCard(i)+
       (i<ST.length-1?'<button class="esc-btn" data-a="go" data-i="'+(i+1)+'">Weiter zu Station '+(i+2)+' ›</button>':'<button class="esc-btn gold" data-a="cert">Zum Seepass 🏅</button>'));
     if(TTS.ok&&TTS.auto)speak([{w:"N",t:"Stempel "+(i+1)+"! "+B.done+(up?" Du wurdest befördert: neuer Rang "+up[0].replace(":in","")+".":"")}]);
   },600);
@@ -4700,29 +4719,42 @@ function menu(){
     return '<li><div class="esc-emo" style="flex:0 0 40px;height:40px;font-size:20px;'+(ok?'':'filter:grayscale(1);opacity:.5')+'">'+s.emo+'</div><span><b>'+(i+1)+'. '+s.t+'</b><br><span class="esc-small">'+(ok?'✅ '+S.pts[i]+' sm':open?'Aktuell':'🔒 Noch gesperrt')+'</span></span>'+
       (open?'<button class="esc-btn line esc-mini" data-a="go" data-i="'+i+'">'+(ok?'Ansehen':'Los')+'</button>':'')+'</li>';}).join("")+'</ul>'+
     (TTS.ok?'<div class="esc-toggle"><span><b>🔊 Automatisch vorlesen</b><br><span class="esc-small">Lina liest jede Station beim Öffnen vor.</span></span><button class="esc-sw" role="switch" aria-checked="'+TTS.auto+'" aria-label="Automatisch vorlesen" data-a="autoread"></button></div>':'')+
-    '<p class="esc-label" style="margin-top:16px">Deine Ränge · alle 100 Seemeilen eine Beförderung</p><ul class="esc-ranks">'+RANKS.map(function(r,j){var k=rankIdx(total());return '<li class="'+(j<k?'ok':j===k?'cur':'')+'"><span>'+r[1]+'</span><b>'+r[0]+'</b><em>'+r[2]+' sm</em></li>';}).join('')+'</ul>'+
+    '<p class="esc-label" style="margin-top:16px">Deine Ränge · alle 100 Seemeilen eine Beförderung</p><ul class="esc-ranks">'+RANKS.map(function(r,j){var k=rankIdx(total());return '<li class="'+(j<k?'ok':j===k?'cur':'')+'">'+ricon(r,j===k?'live':'')+'<b>'+r[0]+'</b><em>'+r[2]+' sm</em></li>';}).join('')+'</ul>'+
     '<p class="esc-small">Gesamt: '+total()+' von '+(ST.length*100)+' Seemeilen</p>'+(S.done?'<button class="esc-btn gold" data-a="cert">Seepass ansehen 🏅</button>':'')+
     '<button class="esc-btn line" data-a="reset" style="margin-top:10px">Neu starten</button>';sheet(h);
 }
-var RANKS=[["Moses","🧽",100],["Leichtmatros:in","🪢",200],["Matros:in","⚓",300],["Vollmatros:in","🛟",400],["Bootsmaat","🪝",500],["Rudergänger:in","☸️",600],["Navigator:in","🧭",700],["Dritte:r Offizier:in","🎖️",800],["Zweite:r Offizier:in","🏅",900],["Erste:r Offizier:in","⭐",1000],["Kapitän:in","🧑‍✈️",1100]];
-var R0=["Landratte","🏖️",0];
+var RANKS=[["Moses","bucket",100],["Leichtmatros:in","rope",200],["Matros:in","anchor",300],["Vollmatros:in","buoy",400],["Bootsmaat","pipe",500],["Rudergänger:in","helm",600],["Navigator:in","compass",700],["Dritte:r Offizier:in","bar1",800],["Zweite:r Offizier:in","bar2",900],["Erste:r Offizier:in","bar3",1000],["Kapitän:in","cap",1100]];
+var R0=["Landratte","palm",0];
+var RIC={palm:"M4 20h16 M12 20c0-5 .5-8 2-11 M14 9c-2-2-5-2-7 0 M14 9c1-3 4-4 6-3 M14 9c3-1 5 1 5 4 M14 9c-3 0-5 2-5 5",
+ bucket:"M5 9h14l-1.6 11H6.6z M5 9c0-3 3.1-5 7-5s7 2 7 5 M9 13h6",
+ rope:"M12 4a8 8 0 1 1-8 8 M12 7a5 5 0 1 1-5 5 M12 10a2 2 0 1 1-2 2 M4 12c0-3 1-5 3-6.5 M7 5.5L4.5 3",
+ anchor:"M12 3.5a2 2 0 1 1 0 4a2 2 0 1 1 0-4 M12 7.5V21 M8 11h8 M4 14a8 7 0 0 0 16 0 M4 14l-1.5 2.5 M20 14l1.5 2.5",
+ buoy:"M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18 M12 8a4 4 0 1 1 0 8a4 4 0 1 1 0-8 M5.6 5.6l3.6 3.6 M18.4 5.6l-3.6 3.6 M5.6 18.4l3.6-3.6 M18.4 18.4l-3.6-3.6",
+ pipe:"M12 3v2 M9.5 5h5 M7 17v-5.5a5 5 0 0 1 10 0V17 M5 17h14 M12 17v2.5 M12 21h.01",
+ helm:"M12 6a6 6 0 1 1 0 12a6 6 0 1 1 0-12 M12 10a2 2 0 1 1 0 4a2 2 0 1 1 0-4 M12 2v4 M12 18v4 M2 12h4 M18 12h4 M4.9 4.9l2.9 2.9 M16.2 16.2l2.9 2.9 M4.9 19.1l2.9-2.9 M16.2 7.8l2.9-2.9",
+ compass:"M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18 M15.5 8.5l-2 5-5 2 2-5z M12 3v2 M12 19v2 M3 12h2 M19 12h2",
+ bar1:"M4 8h13l3 3v5H4z M4 13h16 M7 10.5h.01",
+ bar2:"M4 7h13l3 3v7H4z M4 12h16 M4 14.8h16 M7 9.5h.01",
+ bar3:"M4 6h13l3 3v9H4z M4 11h16 M4 13.5h16 M4 16h16 M7 8.5h.01",
+ cap:"M3 11.5c0-4.2 4-7 9-7s9 2.8 9 7z M3.5 11.5h17v3h-17z M6 14.5c1.5 3.2 10.5 3.2 12 0 M12 6.6l.9 1.6 1.8.3-1.3 1.2.3 1.8-1.7-.9-1.7.9.3-1.8-1.3-1.2 1.8-.3z"};
+function ricon(r,cls){return '<span class="rkic'+(cls?' '+cls:'')+'" aria-hidden="true"><svg viewBox="0 0 24 24">'+RIC[r[1]].split(" M").map(function(d,i){return '<path pathLength="1" style="--d:'+(i*0.12)+'s" d="'+(i?"M":"")+d+'"/>';}).join("")+'</svg></span>';}
 function rankIdx(p){var k=-1;for(var j=0;j<RANKS.length;j++)if(p>=RANKS[j][2])k=j;return k;}
 function rk(k){return k<0?R0:RANKS[k];}
-function rank(p){var r=rk(rankIdx(p));return r[1]+" "+r[0];}
+function rank(p){return rk(rankIdx(p))[0];}
 function rankLine(){var p=total(),k=rankIdx(p),r=rk(k),n=RANKS[k+1],rest;
   if(!n)rest="Höchster Rang erreicht!";else rest="noch "+(n[2]-p)+" sm bis "+n[0];
-  return '<div class="esc-rank" aria-label="Dein Rang">'+r[1]+' Rang: <b>'+r[0]+'</b><span>'+rest+'</span></div>';}
+  return '<div class="esc-rank" aria-label="Dein Rang">'+ricon(r,'sm')+'Rang: <b>'+r[0]+'</b><span>'+rest+'</span></div>';}
 function cert(){
   TTS.stop();SEGS=[];var p=total(),hn=S.hints.reduce(function(a,b){return a+(b||0);},0);
   root.innerHTML=bar("Rallye geschafft",-1)+'<main class="esc-wrap"><div class="esc-cert"><div class="top"><small>SEEPASS</small><h3>Kompass-Kenner:in</h3></div>'+
     '<div class="sk-pass">'+ST.map(function(s,i){return '<div class="'+(isSolved(i)?'ok':'')+'"><span>'+s.emo+'</span><small>'+s.t+'</small></div>';}).join("")+'</div>'+
-    '<div class="rank">'+rank(p)+'</div><div class="stats"><div><strong>'+p+'</strong><span class="esc-small">von '+(ST.length*100)+' sm</span></div><div><strong>'+hn+'</strong><span class="esc-small">Tipps</span></div></div></div>'+
+    '<div class="rank">'+ricon(rk(rankIdx(p)),'cert')+rank(p)+'</div><div class="stats"><div><strong>'+p+'</strong><span class="esc-small">von '+(ST.length*100)+' sm</span></div><div><strong>'+hn+'</strong><span class="esc-small">Tipps</span></div></div></div>'+
     '<p class="esc-label" style="margin-top:20px">Jetzt richtig loslegen</p>'+appCard(idx("alarm"))+appCard(idx("packliste"))+appCard(idx("fragen"))+
     '<p class="esc-legal">Alle Angaben ohne Gewähr.</p>'+
     '<div class="esc-dock"><div><button class="esc-btn line" data-a="reset">Nochmal</button><button class="esc-btn gold" data-a="share">Teilen</button></div></div>';
   rlTop();
 }
-function share(){var t="🧭 Ich bin jetzt "+rank(total())+"! "+total()+"/"+(ST.length*100)+" Seemeilen in der Kompass-Rallye von DEIN SchiffsKompass: www.deinschiffskompass.de";
+function share(){var t="Ich bin jetzt "+rank(total())+"! "+total()+"/"+(ST.length*100)+" Seemeilen in der Kompass-Rallye von DEIN SchiffsKompass: www.deinschiffskompass.de";
   if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){sheet('<h3>Kopiert ✅</h3><p>'+e(t)+'</p><button class="esc-btn" data-a="close">OK</button>');});}
 
 /* ---------- Events ---------- */
