@@ -187,6 +187,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .book .bord{background:linear-gradient(135deg,var(--sea-bg),var(--surface));border-color:var(--sea-line)}
 .book .bord .bhd{margin:0 0 6px;font:800 20px/1.3 var(--display);color:var(--ink)}
 .book .bord p{margin:0 0 12px}
+.ar .arnav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.ar .arnav button{font-family:inherit;cursor:pointer;font-size:14px;font-weight:700;text-decoration:none;color:var(--accent);border:1.5px solid var(--line);border-radius:999px;padding:7px 13px;background:var(--surface)}
+.ar h2{font-size:22px;margin:0 0 12px}.ar h3{font-size:17px;margin:18px 0 8px}
+.ar .card{scroll-margin-top:80px}
+.artw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+.art{border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}
+.art th{background:var(--sea-bg);text-align:left;padding:9px 10px;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+.art td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+.art td small{color:var(--muted)}.art.bus{font-size:14px}.art.bus th{text-transform:none;letter-spacing:0;padding:9px 6px;hyphens:manual}.art.bus td{white-space:nowrap;padding:9px 6px}.art tr.hl td{background:rgba(240,180,40,.12)}
+.arwarn{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--sea-bg);border:1px solid var(--sea-line);font-size:16px;line-height:1.5}
 .book .agn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
 .book .agn div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:center}
 .book .agn span{display:block;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
@@ -689,6 +699,127 @@ if(!red&&C.length>1)setInterval(function(){if(document.hidden||!vis||Date.now()<
   </div>
 </div></div>
 <div id="v-rallye" class="view" hidden><div class="esc" id="esc-root"></div></div>
+<div id="v-anreise" class="view" hidden><div class="wrap book ar">
+  <p class="eyebrow">Meine Reise · Vor deiner Reise</p>
+  <h1>An- und Abreise</h1>
+  <p>Flug, Bahn, Bus oder Auto: Hier findest du, was beim Anreisepaket von Mein Schiff dabei ist, worauf du bei der eigenen Anreise achten solltest – und wie viel Gepäck in den Flieger darf.</p>
+  <nav class="arnav" aria-label="Inhalt" onclick="var t=event.target.closest('[data-t]');if(t){var e=document.getElementById(t.dataset.t);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}"><button type="button" data-t="ar-paket">Anreisepaket</button><button type="button" data-t="ar-eigen">Eigene Anreise</button><button type="button" data-t="ar-gepaeck">Gepäck im Flug</button><button type="button" data-t="ar-bahn">Bahn</button><button type="button" data-t="ar-bus">Bus</button><button type="button" data-t="ar-auto">Auto &amp; Parken</button><button type="button" data-t="ar-tage">An- &amp; Abreisetag</button></nav>
+
+  <div class="card" id="ar-paket">
+    <h2>Das An- und Abreisepaket von Mein Schiff</h2>
+    <p>Buchst du den Flug über TUI Cruises dazu, ist die Anreise Teil deiner Pauschalreise. Dann ist der Veranstalter dafür verantwortlich, dass du und dein Gepäck wie vereinbart zum Schiff kommen.</p>
+    <ul class="pts bk2">
+      <li><b>Transfer inklusive:</b> vom Flughafen zum Schiff und zurück.</li>
+      <li><b>Betreuung am Flughafen,</b> überwiegend auf Deutsch, durch Mein Schiff oder Partneragenturen vor Ort.</li>
+      <li><b>Zug zum Flug:</b> in den Tarifen PRO und PLUS kostenlos in der 2. Klasse zu den deutschen Abflughäfen (auch Basel), im Tarif PUR gegen Aufpreis. Die 1. Klasse kostet extra, für Business-Class-Gäste ist sie dabei.</li>
+      <li><b>Wenn etwas schiefgeht:</b> Bei Verspätungen kümmert sich TUI Cruises. Kommt ein Koffer verspätet an, lässt TUI Cruises ihn vom Flughafen aufs Schiff bringen – in einigen Fällen hat das Schiff sogar mit dem Ablegen gewartet.</li>
+      <li><b>Einschiffen ohne Zeitfenster:</b> Gäste mit Flug- oder Buspaket checken direkt nach Ankunft am Hafen ein. Early Check-in ist für sie kostenlos.</li>
+      <li><b>Abreisetag entspannt:</b> Wer die Abreise über TUI Cruises gebucht hat, darf die Zeit bis zum Transfer an Bord verbringen.</li>
+    </ul>
+    <div class="arwarn"><b>Gut zu wissen:</b> Flugzeiten und Airline erfährst du oft erst einige Wochen vor der Reise – Abflüge sehr früh am Morgen oder späte Rückflüge sind bei Charterflügen keine Seltenheit. Premium Economy und Business gibt es nur auf ausgewählten Strecken (Karibik und Mittelamerika ab Buchungsstart, Asien, Afrika, Orient und Nordamerika nach und nach).</div>
+  </div>
+
+  <div class="card" id="ar-eigen">
+    <h2>Eigene Anreise</h2>
+    <p>Du kannst natürlich auch selbst anreisen – mit eigenem Flug, Bahn oder Auto. Dann gilt:</p>
+    <ul class="pts bk2">
+      <li><b>Reise am Vortag an,</b> vor allem bei Flügen. Verpasst du das Schiff wegen einer Verspätung, musst du selbst dafür sorgen, im nächsten Hafen an Bord zu kommen – auf eigene Kosten. Bei getrennt gebuchtem Flug haftet die Airline für den Schaden, nicht die Reederei.</li>
+      <li><b>Check-in-Zeitfenster buchen:</b> Bei eigener Anreise wählst du vorab ein Zeitfenster – ab deutschen Häfen zwischen 13 und 16 Uhr, in allen anderen Häfen zwischen 15 und 18 Uhr. Suiten-, Junior-Suiten- und VIP-Gäste haben kein festes Fenster.</li>
+      <li><b>Transfer selbst organisieren:</b> Taxi, Shuttle oder Bahn vom Flughafen zum Terminal sind nicht inklusive.</li>
+      <li><b>Online-Check-in nicht vergessen</b> (siehe An- und Abreisetag).</li>
+      <li><b>Mehr Flexibilität:</b> eigene Flugzeiten, Wunsch-Airline, Vor- oder Nachprogramm in der Hafenstadt.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="ar-gepaeck">
+    <h2>Gepäck im Flug</h2>
+    <p>Für das Schiff selbst gibt es <b>keine Gepäckgrenze</b>. Bei Flügen über Mein Schiff gilt das Freigepäck der jeweiligen Airline – und welche Airline du bekommst, hängt vom Fahrtgebiet und deinem Abflughafen ab. Hier die Werte für Erwachsene in der Economy Class:</p>
+    <h3>Mittelstrecke: Kanaren, Mallorca, Mittelmeer</h3>
+    <div class="artw"><table class="art">
+      <thead><tr><th>Airline</th><th>Koffer</th><th>Handgepäck</th></tr></thead>
+      <tbody>
+        <tr><td>Condor (auch „operated by Marabu“)</td><td>20 kg<br><small>Baby 10 kg</small></td><td>8 kg<br><small>55 × 40 × 23 cm</small></td></tr>
+        <tr class="hl"><td>TUIfly</td><td>20 kg</td><td><b>6 kg</b><br><small><b>nur 40 × 30 × 20 cm</b></small></td></tr>
+        <tr><td>Sundair</td><td>20 kg</td><td>6 kg<br><small>55 × 40 × 20 cm</small></td></tr>
+        <tr><td>Discover Airlines, Eurowings, Lufthansa, Austrian, SWISS, Edelweiss, Brussels, Luxair</td><td>23 kg</td><td>8 kg<br><small>meist 55 × 40 × 23 cm</small></td></tr>
+        <tr><td>Iberia</td><td>23 kg</td><td>10 kg</td></tr>
+        <tr><td>Smartwings</td><td>23 kg</td><td>5 kg</td></tr>
+      </tbody></table></div>
+    <h3>Langstrecke</h3>
+    <div class="artw"><table class="art">
+      <thead><tr><th>Fahrtgebiet</th><th>Airline</th><th>Koffer</th><th>Handgepäck</th></tr></thead>
+      <tbody>
+        <tr><td>Karibik &amp; Mittelamerika</td><td>Condor</td><td>20 kg<br><small>Baby 10 kg</small></td><td>8 kg</td></tr>
+        <tr><td></td><td>Discover Airlines</td><td>23 kg</td><td>8 kg</td></tr>
+        <tr><td>Kapstadt</td><td>Condor</td><td>20 kg</td><td>8 kg</td></tr>
+        <tr><td></td><td>Emirates, Qatar Airways</td><td>2 × 23 kg</td><td>laut Airline</td></tr>
+        <tr><td>Asien</td><td>Linienflug, je nach Route</td><td>23–30 kg<br><small>je nach Airline</small></td><td>laut Airline</td></tr>
+      </tbody></table></div>
+    <ul class="pts bk2" style="margin-top:14px">
+      <li><b>Premium Economy:</b> mindestens 25 kg Freigepäck pro Person. <b>Business Class:</b> mindestens 30 kg, dazu ein eigener Check-in.</li>
+      <li><b>Kinder:</b> Babys (unter 2) haben keinen eigenen Sitzplatz; wird ein Kind während der Reise 2 Jahre alt, braucht es für Hin- und Rückflug einen eigenen Platz.</li>
+      <li><b>Sport- und Übergepäck</b> kostet extra und muss vorher bei der Airline angemeldet werden.</li>
+      <li><b>Tipp:</b> Medikamente, Dokumente und Badesachen ins Handgepäck – die Koffer kommen erst im Laufe des Nachmittags an die Kabine. Bei TUIfly passt oft nur ein kleiner Rucksack als Handgepäck.</li>
+    </ul>
+    <div class="bkbtns"><a class="cta" href="#packliste">Zur Packliste</a></div>
+  </div>
+
+  <div class="card" id="ar-bahn">
+    <h2>Mit der Bahn</h2>
+    <ul class="pts bk2">
+      <li><b>Zug zum Flug (Rail&amp;Fly):</b> siehe Anreisepaket – in PRO und PLUS inklusive. Gültig am Tag vor dem Abflug, am Abflugtag, am Rückflugtag und am Tag danach.</li>
+      <li><b>Zug zum Schiff (Rail&amp;Cruise):</b> von jedem deutschen Bahnhof nach Bremerhaven, Hamburg (nicht HafenCity), Kiel und Warnemünde – der Shuttle vom Bahnhof zum Schiff ist inklusive.</li>
+      <li><b>Tickets</b> gibt es im Portal „Meine Reise“, gedruckt oder digital – auch für die DB-Navigator-App. Sitzplätze reservierst du bei der Bahn.</li>
+      <li><b>Plane großzügig:</b> Mein Schiff empfiehlt, am Flughafen bzw. am Schiff mindestens 3 Stunden vor Abflug bzw. Ablegen zu sein.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="ar-bus">
+    <h2>Mit dem Bus von Mein Schiff</h2>
+    <p>Busse fahren aus vielen Städten direkt zu den deutschen Häfen. Preise pro Person und Strecke (Sommer 2026):</p>
+    <div class="artw"><table class="art bus">
+      <thead><tr><th>ab</th><th>Bremer&shy;haven</th><th>Kiel</th><th>Warne&shy;münde</th><th>Ham&shy;burg</th></tr></thead>
+      <tbody>
+        <tr><td>Bremen</td><td>39 €</td><td>49 €</td><td>–</td><td>–</td></tr>
+        <tr><td>Hamburg</td><td>49 €</td><td>49 €</td><td>65 €</td><td>–</td></tr>
+        <tr><td>Berlin</td><td>89 €</td><td>79 €</td><td>69 €</td><td>79 €</td></tr>
+        <tr><td>Hannover</td><td>79 €</td><td>–</td><td>89 €</td><td>89 €</td></tr>
+        <tr><td>Köln</td><td>89 €</td><td>99 €</td><td>–</td><td>89 €</td></tr>
+        <tr><td>Düsseldorf</td><td>89 €</td><td>99 €</td><td>99 €</td><td>99 €</td></tr>
+        <tr><td>Leipzig</td><td>99 €</td><td>99 €</td><td>89 €</td><td>89 €</td></tr>
+        <tr><td>Magdeburg</td><td>99 €</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>Dresden</td><td>–</td><td>–</td><td>89 €</td><td>–</td></tr>
+      </tbody></table></div>
+    <ul class="pts bk2" style="margin-top:14px">
+      <li><b>Gepäck:</b> 1 Koffer bis 23 kg und 1 Handgepäck pro Person.</li>
+      <li><b>Kinder</b> von 2 bis 14 Jahren zahlen die Hälfte, Kleinkinder fahren kostenlos, brauchen aber einen eigenen Platz und einen Kindersitz.</li>
+      <li>Buchbar bis 8 Tage vor der Reise. Haltestellen und Abfahrtszeiten stehen in deinen Reiseunterlagen.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="ar-auto">
+    <h2>Mit dem Auto, Parken &amp; Gepäckservice</h2>
+    <ul class="pts bk2">
+      <li><b>Parken in Kiel:</b> über den Hafen (Port of Kiel) oder über „Parken &amp; Meer“.</li>
+      <li><b>Bremerhaven, Hamburg, Warnemünde:</b> Parken über „Parken &amp; Meer“, buchbar in „Meine Reisen“. Starten und enden die Reisen in verschiedenen deutschen Häfen, wird dein Auto auf Wunsch überführt.</li>
+      <li><b>Triest:</b> Parkplatz am Kreuzfahrtterminal für 119 € pro Woche bzw. 238 € für zwei Wochen, mit Shuttle zum Terminal (eingezäunt, nicht überdacht, nicht versichert).</li>
+      <li><b>Mietwagen:</b> über den Mein-Schiff-Partner Sixt buchbar.</li>
+      <li><b>Gepäckservice (TEFRA):</b> holt deine Koffer zu Hause ab und bringt sie direkt aufs Schiff – für Bremerhaven, Hamburg, Kiel und Warnemünde sowie Las Palmas, Santa Cruz de Tenerife und Palma. Buchbar bis 4 Werktage vorher. Haus-Flughafen-Service für Berlin, Frankfurt und München bis 5 Werktage vorher.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="ar-tage">
+    <h2>Anreise- und Abreisetag</h2>
+    <ul class="pts bk2">
+      <li><b>Online-Check-in ist Pflicht</b> für alle Gäste – im Portal „Meine Reisen“ ab 21 Tagen vor der Reise bis 0 Uhr am Anreisetag.</li>
+      <li><b>Kabinen</b> sind am Anreisetag in der Regel ab 15 Uhr bezugsfertig – pack dir für die ersten Stunden alles Nötige ins Handgepäck.</li>
+      <li><b>Early Check-in:</b> früher an Bord und die öffentlichen Bereiche nutzen – kostenpflichtig ab 14 Jahren, kostenlos u. a. für Kinder bis 13, Suiten- und VIP-Gäste sowie Gäste mit Flug- oder Buspaket. Buchbar ab 4 Monaten vor der Reise.</li>
+      <li><b>Abreisetag:</b> Die Kabine bitte bis 9 Uhr räumen. Das offizielle Reiseende ist um 11 Uhr; die öffentlichen Bereiche kannst du bis zum Verlassen des Schiffs nutzen.</li>
+    </ul>
+    <p class="hint">Stand Dezember 2026, Angaben ohne Gewähr. Verbindlich sind die Angaben in deinen Reiseunterlagen, im Portal „Meine Reisen“ und auf meinschiff.com – Airlines, Gepäckregeln und Preise können sich ändern.</p>
+    <div class="bkbtns"><a class="cta wa" href="https://wa.me/4915126978714?text=Moin%21%20Ich%20habe%20eine%20Frage%20zur%20An-%20und%20Abreise%3A%20" target="_blank" rel="noopener">Frage per WhatsApp</a><a class="cta" href="#buchen">Kreuzfahrt buchen</a></div>
+  </div>
+</div></div>
 <div id="v-packliste" class="view" hidden><div class="wrap book">
   <p class="eyebrow">Meine Reise</p>
   <h1>Deine Kreuzfahrt-Packliste</h1>
@@ -1223,7 +1354,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==und
   if(use!==k)$("sthl").textContent+=" Für "+(T.tom?"morgen":"heute")+" ist noch nichts recherchiert, das ist der letzte Stand.";
 })();
 (function router(){
-  var V=["start","flotte","tipps","buchen","countdown","packliste","rallye","kabinen","allein","zuzweit","kinder","bestalter","jung","queer","barrierefrei","internet","radar","impressum","datenschutz"];
+  var V=["start","flotte","tipps","buchen","countdown","anreise","packliste","rallye","kabinen","allein","zuzweit","kinder","bestalter","jung","queer","barrierefrei","internet","radar","impressum","datenschutz"];
   function show(){var h=(location.hash||"").replace("#","");if(V.indexOf(h)<0)h="start";
     V.forEach(function(v){$("v-"+v).hidden=v!==h});
     Array.prototype.forEach.call(document.querySelectorAll(".nav .links a"),function(a){if(a.getAttribute("data-v")===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -1713,7 +1844,7 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-04w"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-04x"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
@@ -2844,6 +2975,7 @@ var dt=E("details","kfov"),sm=E("summary",null,"📖 Alle Kabinenlagen im Überb
 var ou=E("ul");O.forEach(function(x){var li=E("li");var d=E("div");var bb=E("b",null,x[0]);bb.style.display="block";d.appendChild(bb);d.appendChild(document.createTextNode(x[1]));li.appendChild(d);ou.appendChild(li)});dt.appendChild(ou);pan.appendChild(dt);
 var ag=E("button","kfagain","↺ Noch einmal starten");ag.onclick=function(){A={};step=0;render()};pan.appendChild(ag);pan.scrollTop=0}}
 var KI={
+plane:"M2.5 13.5 10 11V5.5a2 2 0 0 1 4 0V11l7.5 2.5v2.2L14 14v4l2.5 2v1.5L12 20.3 7.5 21.5V20L10 18v-4l-7.5 1.7z",
 alarm:"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z M10 20.5a2 2 0 0 0 4 0 M12 3v2 M3.5 8.5a9 9 0 0 1 2.2-3.8 M20.5 8.5a9 9 0 0 0-2.2-3.8",
 cap:"M2.5 9.5C2.5 6.5 7 4.5 12 4.5s9.5 2 9.5 5c0 1.6-2 2.6-3.5 3H6c-1.5-.4-3.5-1.4-3.5-3z M6 12.5v3h12v-3 M6 15.5c1.5 2.5 3.6 3.6 6 3.6s4.5-1.1 6-3.6 M12 6.4v3.6 M10.2 8.2h3.6",
 radar:"M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18 M12 7.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 1 1 0-9 M12 12l6.4-6.4 M12 12h.01",chat:"M4 5h16v11H10l-6 4z M8 10h.01 M12 10h.01 M16 10h.01",suit:"M4 8h16v12H4z M9 8V5h6v3 M8 12v4 M16 12v4",doc:"M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6",shirt:"M8 4L3 7l2 4 3-1.5V20h8V9.5l3 1.5 2-4-5-3c-.6 1.4-2 2.3-4 2.3S8.6 5.4 8 4z",medkit:"M4 8h16v12H4z M9 8V5h6v3 M12 11v6 M9 14h6",plug:"M9 3v5 M15 3v5 M6 8h12v3a6 6 0 0 1-12 0z M12 17v4",bath:"M9 10h6v11H9z M12 10V6 M10 4h5 M10 14h4",
@@ -3339,7 +3471,7 @@ function go(h){if(location.hash==="#"+h)window.dispatchEvent(new HashChangeEvent
 function series(){var S=[];[].forEach.call(document.querySelectorAll("#v-tipps .treihe"),function(x){var n=x.textContent.replace(/\s*\(.*\)$/,"");if(S.indexOf(n)<0)S.push(n)});return S}
 var M={
  flotte:function(){return[["Alle Schiffe heute",function(){go("flotte")},"globe"],["Kapitäne & Crew",function(){go("flotte");jump("fleetupd")},"cap"],["Routen-Radar",function(){go("radar")},"radar","NEU"],["Crew-Alarm",function(){go("start");setTimeout(function(){tile(".pushtile")},60)},"alarm"]]},
- reise:function(){return[["Vor deiner Reise",null],["Kabinen-Finder",function(){go("kabinen")},"bed"],["Reise-Countdown",function(){go("countdown")},"clock"],["Packliste",function(){go("packliste")},"suit","NEU"],["Gut zu wissen an Bord",null],["Internet an Bord",function(){go("internet")},"wifi"],["Deine Reiseart",null],["Allein reisen",function(){go("allein")},"person"],["Queer reisen (LGBTQIA+)",function(){go("queer")},"rainbow"],["Junge Leute (18–25)",function(){go("jung")},"young"],["Zu zweit",function(){go("zuzweit")},"couple"],["Mit Kindern",function(){go("kinder")},"fam4"],["Reisen im besten Alter",function(){go("bestalter")},"sun"],["Barrierefrei reisen",function(){go("barrierefrei")},"access"]]},
+ reise:function(){return[["Vor deiner Reise",null],["Kabinen-Finder",function(){go("kabinen")},"bed"],["Reise-Countdown",function(){go("countdown")},"clock"],["Packliste",function(){go("packliste")},"suit","NEU"],["An- und Abreise",function(){go("anreise")},"plane","NEU"],["Gut zu wissen an Bord",null],["Internet an Bord",function(){go("internet")},"wifi"],["Deine Reiseart",null],["Allein reisen",function(){go("allein")},"person"],["Queer reisen (LGBTQIA+)",function(){go("queer")},"rainbow"],["Junge Leute (18–25)",function(){go("jung")},"young"],["Zu zweit",function(){go("zuzweit")},"couple"],["Mit Kindern",function(){go("kinder")},"fam4"],["Reisen im besten Alter",function(){go("bestalter")},"sun"],["Barrierefrei reisen",function(){go("barrierefrei")},"access"]]},
  tipps:function(){return[["Frag den Kompass",function(){if(window.KKopen)window.KKopen()},"chat","NEU"],["Kompass-Rallye",function(){go("rallye")},"map","NEU"],["Tipps & Reels",null],["Alle Tipps & Reels",function(){go("tipps")}]].concat(series().map(function(n){return[n.replace(/,.*$/,""),function(){go("tipps");jump(null,n)}]}))},
  buchen:function(){return[["Kreuzfahrt buchen",function(){go("buchen")}],["Beratung per WhatsApp",WA],["E-Mail an uns","mailto:mail@deinschiffskompass.de"]]}};
 var dd=document.createElement("div");dd.className="navdd";dd.setAttribute("role","menu");document.body.appendChild(dd);var cur=null,curA=null;
@@ -3356,7 +3488,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 window.addEventListener("resize",place);window.addEventListener("scroll",function(){if(cur)place()},{passive:true});window.addEventListener("hashchange",close);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-open]");if(!b)return;e.preventDefault();var w=b.getAttribute("data-open");
  if(w==="kabinen"){var pr=null;try{pr=JSON.parse(b.getAttribute("data-preset")||"null")}catch(x){}if(window.KFopen)window.KFopen(pr);else tile(".kftile")}else if(w==="countdown")tile(".cdtile")});
-["flotte","tipps","buchen","countdown","packliste","rallye","kabinen","allein","zuzweit","kinder","bestalter","jung","queer","barrierefrei","internet","radar","impressum","datenschutz"].forEach(function(v){var el=document.getElementById("v-"+v);if(!el||el.querySelector(".bhwrap"))return;var w=document.createElement("div");w.className="wrap bhwrap";var a=document.createElement("a");a.href="#start";a.className="backhome";a.textContent="Zurück zur Startseite";w.appendChild(a);el.insertBefore(w,el.firstChild)});
+["flotte","tipps","buchen","countdown","anreise","packliste","rallye","kabinen","allein","zuzweit","kinder","bestalter","jung","queer","barrierefrei","internet","radar","impressum","datenschutz"].forEach(function(v){var el=document.getElementById("v-"+v);if(!el||el.querySelector(".bhwrap"))return;var w=document.createElement("div");w.className="wrap bhwrap";var a=document.createElement("a");a.href="#start";a.className="backhome";a.textContent="Zurück zur Startseite";w.appendChild(a);el.insertBefore(w,el.firstChild)});
 var img=hd.querySelector("img");function home(){close();go("start")}
 if(img){img.setAttribute("role","link");img.setAttribute("aria-label","Zur Startseite");img.tabIndex=0;img.addEventListener("click",home);img.addEventListener("keydown",function(e){if(e.key==="Enter")home()})}
 var t=hd.querySelector("b");if(t)t.addEventListener("click",home);
@@ -3782,7 +3914,7 @@ function ansCab(i,no){return loadCab(i).then(function(J){var K=J[String(no)];CTX
  return A('<p>Kabine <b>'+no+'</b> auf der <b>'+esc(SH[i])+'</b>:</p><p>'+L.join("<br>")+'</p><p><small>Fahrtrichtung beim Schlafen, Lärmcheck und Tipps zeigt dir der komplette Kabinen-Check.</small></p>',[["Kompletten Kabinen-Check öffnen",function(){kf({mode:"cab",hascab:"1",ship:SH[i],cabno:String(no)})}]])}).catch(function(){return A('<p>Die Deckplandaten konnte ich gerade nicht laden. Bitte versuch es gleich noch einmal.</p>')})}
 
 /* ---------- Wissenssuche über die Seiten der App ---------- */
-var VW=[["packliste","Packliste"],["tipps","Wissenswert"],["internet","Internet an Bord"],["barrierefrei","Barrierefrei reisen"],["allein","Allein reisen"],["zuzweit","Zu zweit reisen"],["kinder","Mit Kindern"],["bestalter","Reisen im besten Alter"],["jung","Junge Leute"],["queer","Queer reisen"],["radar","Routen-Radar"],["buchen","Kreuzfahrt buchen"],["countdown","Reise-Countdown"],["kabinen","Kabinen"],["flotte","Flotte"],["start","Start"],["impressum","Impressum"],["datenschutz","Datenschutz"]];
+var VW=[["packliste","Packliste"],["anreise","An- und Abreise"],["tipps","Wissenswert"],["internet","Internet an Bord"],["barrierefrei","Barrierefrei reisen"],["allein","Allein reisen"],["zuzweit","Zu zweit reisen"],["kinder","Mit Kindern"],["bestalter","Reisen im besten Alter"],["jung","Junge Leute"],["queer","Queer reisen"],["radar","Routen-Radar"],["buchen","Kreuzfahrt buchen"],["countdown","Reise-Countdown"],["kabinen","Kabinen"],["flotte","Flotte"],["start","Start"],["impressum","Impressum"],["datenschutz","Datenschutz"]];
 var STOP={};"aber alle alles als also am an auch auf aus bei bin bis bitte da damit dann das dass dein deine dem den denn der des die dies diese doch dort du ein eine einem einen einer es fur gibt gut habe haben hat hier ich ihr im in ist ja jetzt kann kannst konnen man mal mein meine mich mir mit muss nach nicht noch nur ob oder ohne schon sehr sich sie sind so soll uber um und uns unser viel vom von vor wann war was weil welche welcher welches wenn wer wie wieviel wird wo wir zu zum zur sagen weisst frage fragen eigentlich gerne geht gehen wichtig".split(" ").forEach(function(w){STOP[w]=1});
 function stem(w){w=N(w);if(w.length>5)w=w.replace(/(ungen|ung|heit|keit|lich|isch|ern|en|er|es|em|e|n|s)$/,"");return w}
 function terms(s){return N(s).split(/[^a-z0-9]+/).filter(function(w){return w.length>=3&&!STOP[w]}).map(stem).filter(function(w){return w.length>=3})}
@@ -3808,6 +3940,7 @@ function answer(raw){var q=N(raw).replace(/[?!]/g," ").trim();if(!q)return Promi
  if(/wetter|wellen|seegang|wind\b|regen|temperatur/.test(q))return Promise.resolve(A('<p>Wetter und Wellen genau am Liegeplatz oder im Seegebiet zeigt dir die <b>Flotten-Übersicht</b>: Bei jedem Schiff gibt es die Buttons „Wellen“ und „Wetter“ mit der aktuellen Vorhersage.</p>'+(S.length===1?'<p>'+(function(){var x=shipNow(S[0]);return x&&x.ort?"Die <b>"+esc(SH[S[0]])+"</b> ist heute: "+esc(x.ort)+".":""})()+'</p>':""),[["Zur Flotten-Übersicht",function(){goV("flotte")}]]));
  if(!/dinner|gala|anzieh|kleidung|dresscode|outfit/.test(q)&&/kapit|captain|kreuzfahrtdirekt|\bcd\b|crew|besatzung|wer (ist|fahrt|steuert)/.test(q))return Promise.resolve(ansCrew(S));
  if(/seekrank|ubelkeit|schaukel|bewegung/.test(q))return Promise.resolve(A('<p>Wenn du empfindlich auf Schiffsbewegungen reagierst, kommt es vor allem auf die <b>Lage der Kabine</b> an: <b>mittschiffs</b> spürst du am wenigsten, ganz vorne und am <b>Heck</b> sind Bewegungen und leichte Vibrationen deutlicher. Der Kabinen-Finder fragt das ab und berücksichtigt es bei der Empfehlung.</p>',[["Kabinen-Finder starten",function(){kf(S.length===1?{ship:SH[S[0]]}:{})}]]));
+ if(/anreise|abreise|anreisepaket|flug|flieger|airline|fluggesellschaft|condor|tuifly|discover|eurowings|freigepack|gepackgrenze|kilo|\bkg\b|rail|zug zum|bahn|bus|parken|parkplatz|parkservice|mietwagen|transfer|check-in|checkin|einschiff|ausschiff|gepackservice|tefra/.test(q)&&!/kaffeemaschine|bademantel|dresscode|ausflug|rutsch|joggingbahn|laufbahn/.test(q)){if(/gepack|kilo|\bkg\b|freigepack|koffer|handgepack/.test(q)&&!/gepackservice|tefra|bus/.test(q))return Promise.resolve(A('<p><b>Freigepäck im Flug (Economy):</b></p><p>Condor und TUIfly 20 kg, Discover, Eurowings, Lufthansa &amp; Co. 23 kg. Handgepäck meist 8 kg – bei TUIfly nur 6 kg und 40 × 30 × 20 cm. Premium Economy mindestens 25 kg, Business mindestens 30 kg. Kapstadt mit Emirates oder Qatar: 2 × 23 kg.</p><p>An Bord selbst gibt es keine Gepäckgrenze. Mit dem Mein-Schiff-Bus: 1 Koffer bis 23 kg plus Handgepäck.</p>',[["Alle Airlines im Überblick",function(){goV("anreise",document.getElementById("ar-gepaeck"))}]]));var ka=ansKnow(raw,"anreise");return Promise.resolve(A(ka?ka.h:'<p>Alles zu Flugpaket, Freigepäck je Airline, eigener Anreise, Bahn, Bus, Parken und Check-in findest du unter <b>An- und Abreise</b>.</p>',[["Zu An- und Abreise",function(){goV("anreise")}]]))}
  if(/pack|koffer|mitnehmen|mitbring|einpacken|vergessen|handgepack|adapter|stecker|steckdose|kaffeemaschine|bademantel|badeschlappen|dresscode|fohn|handtuch/.test(q)){var ps=window.SKpackStatus&&window.SKpackStatus(),kp=ansKnow(raw,"packliste");return Promise.resolve(A((kp&&terms(q).filter(function(w){return!/^(pack|einpack|packen|einpacken|mitnehm|mitnehmen|koff|koffer|muss|soll|sollt|packlist|packliste|vergess|vergessen|brauch|brauche|nehm|nehme|liste|alles)$/.test(w)}).length?kp.h:'<p>Dafür gibt es die <b>Packliste</b>: rund 120 Punkte in 9 Bereichen – passend zu Reiseziel, Kindern und Reisen außerhalb der EU. Abhaken, eigene Punkte ergänzen, drucken oder als PDF herunterladen.</p>')+(ps?'<p>Dein Stand: <b>'+ps.d+' von '+ps.t+'</b> gepackt.</p>':""),[["Zur Packliste",function(){goV("packliste")}]]))}
  if(/countdown|wie lange noch|wie viele tage|tage bis/.test(q))return Promise.resolve(A('<p>Deinen persönlichen <b>Reise-Countdown</b> legst du hier an – mit deiner Reise aus dem Logbuch.</p>',[["Zum Reise-Countdown",function(){goV("countdown")}]]));
  if(/radar|2029|28\s*\/\s*29|2028\s*\/\s*29|winter 28|sommer 29|kunftig|zukunft|neue hafen/.test(q)&&!/2027|2026/.test(q)){var k2=ansKnow(raw,"radar");return Promise.resolve(k2?(k2.a.unshift(["Zum Routen-Radar",function(){goV("radar")}]),k2):A('<p>Was für <b>Winter 2028/29</b> und <b>Sommer 2029</b> bekannt ist, sammeln wir im <b>Routen-Radar</b> – mit Hafen-Check und Hinweisen aus der Community.</p>',[["Zum Routen-Radar",function(){goV("radar")}]]))}
@@ -4988,7 +5121,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 
 </script>
-<script id="baulog-js">window.SKLOG=[["22.11.2026", [["11:26", "n", "Reise-Countdown auf der Startseite: mehrere Reisen, Kabinennummer, Reise-Code zum Teilen und Kalendereintrag"], ["12:28", "n", "Reise-Countdown: Story-Bild für WhatsApp, Instagram und Facebook"], ["12:36", "n", "Flotte: Schiffs-Steckbriefe mit Fakten, Taufe, Taufcocktails und nächsten Abfahrten"], ["13:09", "a", "Impressum und Datenschutz an die neuen Funktionen angepasst"]]], ["23.11.2026", [["15:41", "n", "Crew-Alarm: Push-Nachricht, wenn Kapitän oder Kreuzfahrtdirektor wechseln (nur nach deiner Einwilligung)"], ["17:37", "n", "Kabinen-Finder: Vor- und Nachteile der Kabinenlagen, Decks, Suiten und Balkon-Kategorien je Schiff"], ["18:21", "a", "Kabinen-Finder: eigene Icons statt Emojis"], ["19:52", "d", "Flotte: Wetterangaben in den Schiffskarten entfernt – Wetter, Wind und Wellen jetzt über die Windy-Buttons"], ["20:03", "n", "Flotte: „Mitlieger im Hafen“ zeigt, welche anderen Schiffe mit im Hafen liegen"]]], ["24.11.2026", [["08:08", "d", "Kabinen-Finder: Hinweise zu einzelnen Kabinen und Quellenangaben entfernt"], ["09:36", "a", "Navigation neu aufgebaut: Flotte, Meine Reise, Wissenswert und Buchen"], ["09:55", "n", "Kabinen-Finder: Empfehlung als PDF"], ["10:01", "a", "Startseite: Kacheln als Slider"], ["11:33", "n", "Rubrik „Reisen mit …“: allein, zu zweit, mit Kindern, im besten Alter und barrierefrei"], ["12:54", "n", "Kabinen-Check für deine Kabinennummer: Deck, Seite, Lage, Lärm, Sicht, Sonne und Bett"], ["14:40", "n", "Startseite: News mit den neuesten Tipps & Reels"], ["18:42", "a", "Kabinen-Finder: Fahrtgebiet zuerst, danach nur passende Schiffe laut Fahrplan"], ["18:51", "a", "Kabinen-Check: was direkt über, unter und neben der Kabine liegt – aus den Deckplänen aller 9 Schiffe"]]], ["25.11.2026", [["00:12", "a", "Kabinen-Check: Kategorie, Bettposition, Sichtbehinderung, Ausstattung und Nichtraucherbalkone aus den Deckplänen"], ["01:03", "n", "Rubrik „Junge Leute (18–25)“"], ["01:12", "n", "Rubrik „Queer reisen (LGBTQIA+)“"], ["10:33", "n", "Seite „Internet an Bord“: WLAN, Starlink, Tarife, Roaming und eSIM"], ["10:55", "n", "Startseite: Hinweis „Wir bauen noch für dich“ mit Feedback per WhatsApp"], ["13:51", "a", "Kabinen-Check: Weg zum Aufzug, Bett, Couch und Schlafrichtung"], ["13:54", "n", "Kabinen-Finder: Einstieg über deine konkrete Reise (alle Reisen bis Oktober 2028)"]]], ["29.11.2026", [["10:03", "n", "Rubrik Routen-Radar: was für Winter 2028/29 und Sommer 2029 schon bekannt ist, mit Hafen-Check"], ["16:49", "a", "Menü Flotte mit eigenen Icons"]]], ["03.12.2026", [["12:28", "a", "Flotte: Der Reiseverlauf jeder Reise kommt automatisch aus den Logbüchern – endet eine Reise, steht sofort die nächste drin"], ["14:14", "a", "Routen-Radar: Hinweise auf Gibraltar-Passagen der Mein Schiff 4 im Sommer 2029"], ["21:04", "n", "Frag den Kompass – dein Assistent, der aus den Daten der App antwortet"]]], ["04.12.2026", [["09:05", "n", "Packliste zum Abhaken in der App und als A4-PDF zum Ausdrucken"], ["09:16", "a", "Flotte: Mitlieger im Hafen jetzt auch mit Fähren und Hurtigruten, Abfrage zuerst bei den Hafenbehörden"], ["11:26", "n", "Kompass-Rallye – spielerische Tour durch die App"], ["14:51", "n", "Kompass-Rallye: 11 Ränge bis Kapitän:in mit eigenen animierten Icons"], ["14:59", "n", "Kompass-Rallye: Zertifikat zum Teilen"], ["15:07", "n", "Dieses Logbuch mit allen Neuerungen"], ["15:08", "a", "Logbuch mit Uhrzeit zu jeder Neuerung"], ["15:11", "a", "Startseite scrollt flüssiger: Globen pausieren beim Scrollen und außerhalb des Bildschirms"], ["15:11", "a", "Logbuch: neueste Änderungen stehen oben"], ["15:12", "a", "Logbuch: Neues grün, Änderungen gelb, Entferntes rot"], ["15:14", "a", "Logbuch scrollt flüssig: ganz normal mit der Seite statt in einem eigenen Kasten; Animationen pausieren beim Scrollen"], ["15:19", "a", "Menü: Frag den Kompass und Kompass-Rallye jetzt unter Wissenswert"], ["15:21", "a", "Menü Meine Reise: Überschrift „Vor deiner Reise“"], ["15:45", "n", "Frag den Kompass: Fragen per Mikrofon stellen und Antworten vorlesen lassen"], ["15:45", "a", "Datenschutz: Abschnitt zu Frag den Kompass, Packliste, Kompass-Rallye und Spracheingabe"], ["15:46", "d", "Frag den Kompass: Vorlesen der Antworten entfernt"], ["15:51", "a", "Frag den Kompass: unsere Kompass-Assistentin heißt jetzt Maren"], ["16:06", "n", "Startseite passt sich Jahreszeiten und Feiertagen an: Advent mit Kerzen, Weihnachten, Silvester, Ostern und mehr"], ["16:08", "a", "Feiertagsgrüße nur noch genau am jeweiligen Tag, sonst die Jahreszeit"]]]];(function(){var b=document.getElementById("bauLogB"),box=document.getElementById("bauLog");if(!b||!box||!window.SKLOG)return;var L=window.SKLOG,last=L[L.length-1][0];
+<script id="baulog-js">window.SKLOG=[["22.11.2026", [["11:26", "n", "Reise-Countdown auf der Startseite: mehrere Reisen, Kabinennummer, Reise-Code zum Teilen und Kalendereintrag"], ["12:28", "n", "Reise-Countdown: Story-Bild für WhatsApp, Instagram und Facebook"], ["12:36", "n", "Flotte: Schiffs-Steckbriefe mit Fakten, Taufe, Taufcocktails und nächsten Abfahrten"], ["13:09", "a", "Impressum und Datenschutz an die neuen Funktionen angepasst"]]], ["23.11.2026", [["15:41", "n", "Crew-Alarm: Push-Nachricht, wenn Kapitän oder Kreuzfahrtdirektor wechseln (nur nach deiner Einwilligung)"], ["17:37", "n", "Kabinen-Finder: Vor- und Nachteile der Kabinenlagen, Decks, Suiten und Balkon-Kategorien je Schiff"], ["18:21", "a", "Kabinen-Finder: eigene Icons statt Emojis"], ["19:52", "d", "Flotte: Wetterangaben in den Schiffskarten entfernt – Wetter, Wind und Wellen jetzt über die Windy-Buttons"], ["20:03", "n", "Flotte: „Mitlieger im Hafen“ zeigt, welche anderen Schiffe mit im Hafen liegen"]]], ["24.11.2026", [["08:08", "d", "Kabinen-Finder: Hinweise zu einzelnen Kabinen und Quellenangaben entfernt"], ["09:36", "a", "Navigation neu aufgebaut: Flotte, Meine Reise, Wissenswert und Buchen"], ["09:55", "n", "Kabinen-Finder: Empfehlung als PDF"], ["10:01", "a", "Startseite: Kacheln als Slider"], ["11:33", "n", "Rubrik „Reisen mit …“: allein, zu zweit, mit Kindern, im besten Alter und barrierefrei"], ["12:54", "n", "Kabinen-Check für deine Kabinennummer: Deck, Seite, Lage, Lärm, Sicht, Sonne und Bett"], ["14:40", "n", "Startseite: News mit den neuesten Tipps & Reels"], ["18:42", "a", "Kabinen-Finder: Fahrtgebiet zuerst, danach nur passende Schiffe laut Fahrplan"], ["18:51", "a", "Kabinen-Check: was direkt über, unter und neben der Kabine liegt – aus den Deckplänen aller 9 Schiffe"]]], ["25.11.2026", [["00:12", "a", "Kabinen-Check: Kategorie, Bettposition, Sichtbehinderung, Ausstattung und Nichtraucherbalkone aus den Deckplänen"], ["01:03", "n", "Rubrik „Junge Leute (18–25)“"], ["01:12", "n", "Rubrik „Queer reisen (LGBTQIA+)“"], ["10:33", "n", "Seite „Internet an Bord“: WLAN, Starlink, Tarife, Roaming und eSIM"], ["10:55", "n", "Startseite: Hinweis „Wir bauen noch für dich“ mit Feedback per WhatsApp"], ["13:51", "a", "Kabinen-Check: Weg zum Aufzug, Bett, Couch und Schlafrichtung"], ["13:54", "n", "Kabinen-Finder: Einstieg über deine konkrete Reise (alle Reisen bis Oktober 2028)"]]], ["29.11.2026", [["10:03", "n", "Rubrik Routen-Radar: was für Winter 2028/29 und Sommer 2029 schon bekannt ist, mit Hafen-Check"], ["16:49", "a", "Menü Flotte mit eigenen Icons"]]], ["03.12.2026", [["12:28", "a", "Flotte: Der Reiseverlauf jeder Reise kommt automatisch aus den Logbüchern – endet eine Reise, steht sofort die nächste drin"], ["14:14", "a", "Routen-Radar: Hinweise auf Gibraltar-Passagen der Mein Schiff 4 im Sommer 2029"], ["21:04", "n", "Frag den Kompass – dein Assistent, der aus den Daten der App antwortet"]]], ["04.12.2026", [["09:05", "n", "Packliste zum Abhaken in der App und als A4-PDF zum Ausdrucken"], ["09:16", "a", "Flotte: Mitlieger im Hafen jetzt auch mit Fähren und Hurtigruten, Abfrage zuerst bei den Hafenbehörden"], ["11:26", "n", "Kompass-Rallye – spielerische Tour durch die App"], ["14:51", "n", "Kompass-Rallye: 11 Ränge bis Kapitän:in mit eigenen animierten Icons"], ["14:59", "n", "Kompass-Rallye: Zertifikat zum Teilen"], ["15:07", "n", "Dieses Logbuch mit allen Neuerungen"], ["15:08", "a", "Logbuch mit Uhrzeit zu jeder Neuerung"], ["15:11", "a", "Startseite scrollt flüssiger: Globen pausieren beim Scrollen und außerhalb des Bildschirms"], ["15:11", "a", "Logbuch: neueste Änderungen stehen oben"], ["15:12", "a", "Logbuch: Neues grün, Änderungen gelb, Entferntes rot"], ["15:14", "a", "Logbuch scrollt flüssig: ganz normal mit der Seite statt in einem eigenen Kasten; Animationen pausieren beim Scrollen"], ["15:19", "a", "Menü: Frag den Kompass und Kompass-Rallye jetzt unter Wissenswert"], ["15:21", "a", "Menü Meine Reise: Überschrift „Vor deiner Reise“"], ["15:45", "n", "Frag den Kompass: Fragen per Mikrofon stellen und Antworten vorlesen lassen"], ["15:45", "a", "Datenschutz: Abschnitt zu Frag den Kompass, Packliste, Kompass-Rallye und Spracheingabe"], ["15:46", "d", "Frag den Kompass: Vorlesen der Antworten entfernt"], ["15:51", "a", "Frag den Kompass: unsere Kompass-Assistentin heißt jetzt Maren"], ["16:06", "n", "Startseite passt sich Jahreszeiten und Feiertagen an: Advent mit Kerzen, Weihnachten, Silvester, Ostern und mehr"], ["16:08", "a", "Feiertagsgrüße nur noch genau am jeweiligen Tag, sonst die Jahreszeit"]], ["16:27", "n", "Neue Rubrik „An- und Abreise“ unter Meine Reise: Anreisepaket, eigene Anreise, Freigepäck je Airline, Bahn, Bus, Parken, Gepäckservice und Check-in"]]];(function(){var b=document.getElementById("bauLogB"),box=document.getElementById("bauLog");if(!b||!box||!window.SKLOG)return;var L=window.SKLOG,last=L[L.length-1][0];
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 box.innerHTML='<p class="lgi">Chronologisch – die neuesten Änderungen stehen oben.</p><p class="lgleg"><span class="lgt tyn">Neu</span><span class="lgt tya">Geändert</span><span class="lgt tyd">Entfernt</span></p>'+L.slice().reverse().map(function(d){var n=d[0]===last;return '<div class="lgd'+(n?' neu':'')+'"><b>'+esc(d[0])+(n?'<em>NEU</em>':'')+'</b><ul>'+d[1].slice().reverse().map(function(t){if(typeof t==="string")return '<li>'+esc(t)+'</li>';var k=t.length>2?t[1]:"a",tx=t.length>2?t[2]:t[1],TG={n:"Neu",a:"Geändert",d:"Entfernt"};return '<li class="ty'+k+'"><span class="lgt">'+TG[k]+'</span><time>'+esc(t[0])+' Uhr</time>'+esc(tx)+'</li>'}).join("")+'</ul></div>'}).join("")+'<button type="button" class="bauLogX">Logbuch schließen ▲</button>';
 box.addEventListener("click",function(e){if(e.target.closest(".bauLogX")){box.hidden=true;b.setAttribute("aria-expanded","false");b.scrollIntoView({block:"center",behavior:"smooth"})}});
