@@ -685,7 +685,19 @@ if(!red&&C.length>1)setInterval(function(){if(document.hidden||!vis||Date.now()<
   <figure class="cdbsp"><img src="img/countdown-beispiel.webp" width="740" height="311" alt="Beispiel: Countdown für die Reise „Norwegens Fjordwelten“ mit der Mein Schiff Relax – 193 Tage, 13 Stunden, 13 Minuten, Kabine 9123" loading="lazy"><figcaption>So sieht dein Countdown oben auf der Startseite aus (Beispiel)</figcaption></figure>
   <div class="card">
     <ul class="pts bk2"><li><b>So einfach geht’s:</b> Schiff und Abreisedatum auswählen – Reisename und Dauer sind schon hinterlegt.</li><li><b>Mehrere Reisen:</b> Du kannst mehrere Reisen eintragen und auf Wunsch deine Kabinennummer dazuschreiben.</li><li><b>Teilen und merken:</b> Deine Reise per WhatsApp teilen, als Story-Bild speichern oder in deinen Kalender übernehmen.</li><li><b>Immer oben auf der Startseite:</b> Dein Countdown steht bei jedem Öffnen ganz oben, mehrere Reisen kannst du dort durchblättern. Während der Reise steht dort „Gute Reise!“, danach „Willkommen zurück!“ – über das Menü (⋮) kannst du eine Reise jederzeit bearbeiten oder löschen.</li><li><b>Deine Daten bleiben bei dir:</b> Deine Reisen werden nur auf deinem Gerät gespeichert, nicht bei uns und in keinem Konto. Sie erscheinen deshalb nur in dem Browser bzw. der App, in der du sie eingetragen hast – auf dem iPhone sind Safari und die App vom Home-Bildschirm getrennt. Wenn du die Website-Daten löschst, ist der Countdown weg. Tipp: Per „Reise teilen“ kannst du ihn auf ein anderes Gerät übertragen.</li></ul>
-    <div class="bkbtns"><a class="cta ctapulse" href="#" data-open="countdown">Countdown starten <span class="g3arr" aria-hidden="true">→</span></a></div>
+    <div class="bkbtns"><a class="cta ctapulse" href="#" data-open="countdown">Countdown starten <span class="g3arr" aria-hidden="true">→</span></a><a class="cta" href="#packliste" style="background:var(--surface);color:var(--accent);border:2px solid var(--accent)">Zur Packliste</a></div>
+  </div>
+</div></div>
+<div id="v-packliste" class="view" hidden><div class="wrap book">
+  <p class="eyebrow">Meine Reise</p>
+  <h1>Deine Kreuzfahrt-Packliste</h1>
+  <p>Für deine erste – und jede weitere Kreuzfahrt: Abhaken direkt auf dem Handy, eigene Punkte ergänzen, und dein Stand bleibt gespeichert, bis du ihn zurücksetzt.</p>
+  <div id="pk"></div>
+  <div class="card">
+    <h2 style="font:800 20px var(--display);color:var(--ink);margin:0 0 6px">Lieber auf Papier?</h2>
+    <p style="font-size:16px;margin:0">Die komplette Packliste als A4-PDF – zum Ausdrucken und Abhaken mit dem Stift.</p>
+    <div class="bkbtns"><a class="cta" href="downloads/packliste-dein-schiffskompass.pdf" download="Packliste-DEIN-SchiffsKompass.pdf">Packliste als PDF herunterladen</a></div>
+    <p class="hint">Gemeinsam mit unserer Community entwickelt. Angaben ohne Gewähr – was an Bord erlaubt ist, steht in den Reiseinformationen von TUI Cruises.</p>
   </div>
 </div></div>
 <div id="v-kabinen" class="view" hidden><div class="wrap book">
@@ -1203,7 +1215,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==und
   if(use!==k)$("sthl").textContent+=" Für "+(T.tom?"morgen":"heute")+" ist noch nichts recherchiert, das ist der letzte Stand.";
 })();
 (function router(){
-  var V=["start","flotte","tipps","buchen","countdown","kabinen","allein","zuzweit","kinder","bestalter","jung","queer","barrierefrei","internet","radar","impressum","datenschutz"];
+  var V=["start","flotte","tipps","buchen","countdown","packliste","kabinen","allein","zuzweit","kinder","bestalter","jung","queer","barrierefrei","internet","radar","impressum","datenschutz"];
   function show(){var h=(location.hash||"").replace("#","");if(V.indexOf(h)<0)h="start";
     V.forEach(function(v){$("v-"+v).hidden=v!==h});
     Array.prototype.forEach.call(document.querySelectorAll(".nav .links a"),function(a){if(a.getAttribute("data-v")===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -1690,7 +1702,7 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-03d"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-04a"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
@@ -2823,7 +2835,7 @@ var ag=E("button","kfagain","↺ Noch einmal starten");ag.onclick=function(){A={
 var KI={
 alarm:"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z M10 20.5a2 2 0 0 0 4 0 M12 3v2 M3.5 8.5a9 9 0 0 1 2.2-3.8 M20.5 8.5a9 9 0 0 0-2.2-3.8",
 cap:"M2.5 9.5C2.5 6.5 7 4.5 12 4.5s9.5 2 9.5 5c0 1.6-2 2.6-3.5 3H6c-1.5-.4-3.5-1.4-3.5-3z M6 12.5v3h12v-3 M6 15.5c1.5 2.5 3.6 3.6 6 3.6s4.5-1.1 6-3.6 M12 6.4v3.6 M10.2 8.2h3.6",
-radar:"M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18 M12 7.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 1 1 0-9 M12 12l6.4-6.4 M12 12h.01",chat:"M4 5h16v11H10l-6 4z M8 10h.01 M12 10h.01 M16 10h.01",
+radar:"M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18 M12 7.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 1 1 0-9 M12 12l6.4-6.4 M12 12h.01",chat:"M4 5h16v11H10l-6 4z M8 10h.01 M12 10h.01 M16 10h.01",suit:"M4 8h16v12H4z M9 8V5h6v3 M8 12v4 M16 12v4",doc:"M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6",shirt:"M8 4L3 7l2 4 3-1.5V20h8V9.5l3 1.5 2-4-5-3c-.6 1.4-2 2.3-4 2.3S8.6 5.4 8 4z",medkit:"M4 8h16v12H4z M9 8V5h6v3 M12 11v6 M9 14h6",plug:"M9 3v5 M15 3v5 M6 8h12v3a6 6 0 0 1-12 0z M12 17v4",bath:"M9 10h6v11H9z M12 10V6 M10 4h5 M10 14h4",
 cal:"M4 6.5a1.5 1.5 0 0 1 1.5-1.5h13A1.5 1.5 0 0 1 20 6.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5z M4 10h16 M8 3v4 M16 3v4 M8 14h.01 M12 14h.01 M16 14h.01 M8 17.5h.01 M12 17.5h.01",
 rnor:"M2 19.5 7.5 5.5 12 15 M11 13l4.5-6.5 6.5 13 M2 21.5c1.7 0 1.7-1 3.3-1s1.7 1 3.4 1 1.6-1 3.3-1 1.7 1 3.3 1 1.7-1 3.4-1 1.6 1 3.3 1",
 risl:"M3 21h18 M7 21c0-2.3 2.2-3.5 5-3.5s5 1.2 5 3.5 M12 17.5V6 M12 9C10.5 6.5 8.5 5.5 6 5.5 M12 9c1.5-2.5 3.5-3.5 6-3.5 M12 11.5c-1.5-1.5-3-2-5-2 M12 11.5c1.5-1.5 3-2 5-2 M12 3v.01 M8.5 2.8v.01 M15.5 2.8v.01 M5 9.5v.01 M19 9.5v.01",
@@ -3316,7 +3328,7 @@ function go(h){if(location.hash==="#"+h)window.dispatchEvent(new HashChangeEvent
 function series(){var S=[];[].forEach.call(document.querySelectorAll("#v-tipps .treihe"),function(x){var n=x.textContent.replace(/\s*\(.*\)$/,"");if(S.indexOf(n)<0)S.push(n)});return S}
 var M={
  flotte:function(){return[["Alle Schiffe heute",function(){go("flotte")},"globe"],["Kapitäne & Crew",function(){go("flotte");jump("fleetupd")},"cap"],["Routen-Radar",function(){go("radar")},"radar","NEU"],["Crew-Alarm",function(){go("start");setTimeout(function(){tile(".pushtile")},60)},"alarm"]]},
- reise:function(){return[["Frag den Kompass",function(){if(window.KKopen)window.KKopen()},"chat","NEU"],["Kabinen-Finder",function(){go("kabinen")},"bed"],["Reise-Countdown",function(){go("countdown")},"clock"],["Gut zu wissen an Bord",null],["Internet an Bord",function(){go("internet")},"wifi"],["Deine Reiseart",null],["Allein reisen",function(){go("allein")},"person"],["Queer reisen (LGBTQIA+)",function(){go("queer")},"rainbow"],["Junge Leute (18–25)",function(){go("jung")},"young"],["Zu zweit",function(){go("zuzweit")},"couple"],["Mit Kindern",function(){go("kinder")},"fam4"],["Reisen im besten Alter",function(){go("bestalter")},"sun"],["Barrierefrei reisen",function(){go("barrierefrei")},"access"]]},
+ reise:function(){return[["Frag den Kompass",function(){if(window.KKopen)window.KKopen()},"chat","NEU"],["Kabinen-Finder",function(){go("kabinen")},"bed"],["Reise-Countdown",function(){go("countdown")},"clock"],["Packliste",function(){go("packliste")},"suit","NEU"],["Gut zu wissen an Bord",null],["Internet an Bord",function(){go("internet")},"wifi"],["Deine Reiseart",null],["Allein reisen",function(){go("allein")},"person"],["Queer reisen (LGBTQIA+)",function(){go("queer")},"rainbow"],["Junge Leute (18–25)",function(){go("jung")},"young"],["Zu zweit",function(){go("zuzweit")},"couple"],["Mit Kindern",function(){go("kinder")},"fam4"],["Reisen im besten Alter",function(){go("bestalter")},"sun"],["Barrierefrei reisen",function(){go("barrierefrei")},"access"]]},
  tipps:function(){return[["Alle Tipps & Reels",function(){go("tipps")}]].concat(series().map(function(n){return[n.replace(/,.*$/,""),function(){go("tipps");jump(null,n)}]}))},
  buchen:function(){return[["Kreuzfahrt buchen",function(){go("buchen")}],["Beratung per WhatsApp",WA],["E-Mail an uns","mailto:mail@deinschiffskompass.de"]]}};
 var dd=document.createElement("div");dd.className="navdd";dd.setAttribute("role","menu");document.body.appendChild(dd);var cur=null,curA=null;
@@ -3333,7 +3345,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 window.addEventListener("resize",place);window.addEventListener("scroll",function(){if(cur)place()},{passive:true});window.addEventListener("hashchange",close);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-open]");if(!b)return;e.preventDefault();var w=b.getAttribute("data-open");
  if(w==="kabinen"){var pr=null;try{pr=JSON.parse(b.getAttribute("data-preset")||"null")}catch(x){}if(window.KFopen)window.KFopen(pr);else tile(".kftile")}else if(w==="countdown")tile(".cdtile")});
-["flotte","tipps","buchen","countdown","kabinen","allein","zuzweit","kinder","bestalter","jung","queer","barrierefrei","internet","radar","impressum","datenschutz"].forEach(function(v){var el=document.getElementById("v-"+v);if(!el||el.querySelector(".bhwrap"))return;var w=document.createElement("div");w.className="wrap bhwrap";var a=document.createElement("a");a.href="#start";a.className="backhome";a.textContent="Zurück zur Startseite";w.appendChild(a);el.insertBefore(w,el.firstChild)});
+["flotte","tipps","buchen","countdown","packliste","kabinen","allein","zuzweit","kinder","bestalter","jung","queer","barrierefrei","internet","radar","impressum","datenschutz"].forEach(function(v){var el=document.getElementById("v-"+v);if(!el||el.querySelector(".bhwrap"))return;var w=document.createElement("div");w.className="wrap bhwrap";var a=document.createElement("a");a.href="#start";a.className="backhome";a.textContent="Zurück zur Startseite";w.appendChild(a);el.insertBefore(w,el.firstChild)});
 var img=hd.querySelector("img");function home(){close();go("start")}
 if(img){img.setAttribute("role","link");img.setAttribute("aria-label","Zur Startseite");img.tabIndex=0;img.addEventListener("click",home);img.addEventListener("keydown",function(e){if(e.key==="Enter")home()})}
 var t=hd.querySelector("b");if(t)t.addEventListener("click",home);
@@ -3346,6 +3358,186 @@ var D=P.filter(function(p){return W?p[3]!=="-":(p[2]!=="0000"||p[5]!=="n")}).map
 function draw(){var qq=(q.value||"").toLowerCase().trim();var R=D.filter(function(p){return qq?p.n.toLowerCase().indexOf(qq)>=0:(f==="all"||p.st!=="n")});el.innerHTML="";var show=qq?R:R.slice(0,lim);show.forEach(function(p){var d=document.createElement("div");d.className="rrpo";var nm=document.createElement("div");nm.className="nm";var b=document.createElement("b");b.textContent=p.n+(p.c?" · "+p.c+(p.c===1?" Eintrag":" Einträge"):"");nm.appendChild(b);if(p.t){var sm=document.createElement("small");sm.textContent=p.t;nm.appendChild(sm)}var dt=document.createElement("div");dt.className="rrdots";var YL=W?["Winter 24/25","Winter 25/26","Winter 26/27","Winter 27/28"]:["Sommer 2025","Sommer 2026","Sommer 2027","Sommer 2028"];for(var i=0;i<4;i++){var x=document.createElement("i");if(p.y[i]==="1")x.className="y";x.title=YL[i]+(p.y[i]==="1"?": im Programm":": nicht im Programm");dt.appendChild(x)}nm.appendChild(dt);d.appendChild(nm);var st=document.createElement("span");st.className="rrb "+L[p.st][1];st.textContent=L[p.st][0];d.appendChild(st);el.appendChild(d)});if(!R.length){var e=document.createElement("p");e.className="rrsm";e.textContent=W?"Dieser Hafen war in den Winterprogrammen 2024/25 bis 2027/28 nicht dabei.":"Dieser Hafen war in den Sommerprogrammen 2025 bis 2028 nicht dabei.";el.appendChild(e)}if(!qq&&R.length>show.length){var m=document.createElement("button");m.type="button";m.className="more";m.textContent="Alle "+R.length+" Häfen anzeigen";m.onclick=function(){lim=999;draw()};el.appendChild(m)}}
 q.addEventListener("input",draw);box.querySelectorAll(".rrpf button").forEach(function(b){b.addEventListener("click",function(){f=b.getAttribute("data-f");lim=40;box.querySelectorAll(".rrpf button").forEach(function(x){x.classList.toggle("on",x===b)});draw()})});draw()}
 function init(){var v=document.getElementById("v-radar");if(!v||v.dataset.pc)return;v.dataset.pc=1;v.querySelectorAll(".rrpc[data-k]").forEach(setup)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();</script>
+<script>window.SKPACK={
+/* Flags: w/m/k = nur bei warmem/gemäßigtem/kühlem Reiseziel, K = nur mit Kindern, E = nur bei Reisen außerhalb der EU */
+S:[
+ {k:"doc",t:"Wichtige Dokumente",ic:"doc",c:"#23448A",i:[["Schiffsmanifest"],["Personalausweis"],["Reisepass (bei Reisen außerhalb der EU)","E"],["Reiseunterlagen / Mein Schiff Buchung"],["Schlüsselband für die Bordkarte / Kofferanhänger"],["Kreditkarte / EC-Karte"],["Bargeld / Fremdwährung (ggf.)"],["Auslandskrankenversicherung"],["Krankenversicherungskarte"],["Impfpass (digital oder in Papierform)"],["Allergiepass / Lebensmittelunverträglichkeiten"],["Führerschein (bei Mietwagen)"],["Notfallkontakte (digital oder auf Papier)"],["Kopien aller wichtigen Dokumente (digital & getrennt vom Original)"],["Einverständniserklärung bei Reisen mit Minderjährigen (z. B. für Großeltern mit Enkeln oder geschiedene Partner)","K"]]},
+ {k:"kl",t:"Kleidung & Schuhe",ic:"shirt",c:"#0A6FD8",g:[
+   ["Für alle Fahrtgebiete","",[["T-Shirts / Tops"],["Unterwäsche"],["Socken"],["Schlafsachen"],["Badebekleidung"],["Cap oder Sonnenhut"],["Halstuch / leichter Schal"],["Sneaker oder bequeme Alltagsschuhe"],["Badeschuhe / Flip-Flops"]]],
+   ["Warme Reiseziele","w",[["Shorts"],["Leichte Hosen"],["Kleider / Röcke"],["Dünner Pullover / Cardigan"],["Dünne Jacke für den Abend"]]],
+   ["Gemäßigte Reiseziele","m",[["Langarmshirts"],["Pullover"],["Übergangsjacke"]]],
+   ["Kühle Reiseziele","k",[["Warme Jacke"],["Fleece / Hoodie"],["Langarmshirts","",1],["Thermounterwäsche"],["Mütze / Schal"],["Handschuhe"],["Regenjacke"]]],
+   ["Abends & Restaurants","",[["Lange Hose"],["Hemd, Poloshirt oder Bluse"],["Kleid oder Sakko (optional)"],["Schuhe für die Abendgarderobe"],["Halstuch (für klimatisierte Bereiche oder kühlere Abende)"]]]],
+  n:"Auf Mein Schiff gibt es keinen festen Dresscode. Für die Restaurants empfiehlt sich dennoch gepflegte Kleidung."},
+ {k:"sun",t:"Sonnenschutz",ic:"sun",c:"#E08A00",i:[["Sonnencreme (riffreundlich, je nach Reiseziel empfohlen)"],["After Sun"],["Sonnenbrille"],["Lippenbalsam mit LSF"],["UV-Schutzkleidung (z. B. Rashguard)"]]},
+ {k:"bad",t:"Bad & Pflege",ic:"bath",c:"#1497A6",i:[["Zahnbürste / Zahnpasta"],["Deo"],["Shampoo / Conditioner (bei Bedarf)"],["Duschgel (bei Bedarf)"],["Rasierer"],["Haarbürste / Kamm"],["Taschentücher"],["Kontaktlinsen / Kontaktlinsenmittel"],["Ersatzbrille"],["Damenhygiene (bei Bedarf)"],["Kosmetik / Make-up (bei Bedarf)"]],n:"In jeder Kabine vorhanden: Bademantel und Badeschlappen."},
+ {k:"med",t:"Reiseapotheke",ic:"medkit",c:"#D63B3B",i:[["Persönliche Medikamente"],["Aktueller Medikamentenplan (falls erforderlich)"],["Wichtige Arztkontakte (falls erforderlich)"],["Schmerzmittel"],["Medikamente gegen Reisekrankheit"],["Medikamente gegen Magen-Darm-Beschwerden (Durchfall, Übelkeit, Erbrechen)"],["Halsschmerztabletten / Hustenmittel"],["Pflaster / Blasenpflaster"],["Wund- & Desinfektionsmittel"],["Mittel gegen Insektenstiche"],["Mückenschutz (je nach Reiseziel)"],["Fieberthermometer"],["Vitaminpräparate (optional, nach Bedarf)"],["Mittel gegen den „Urlaubskater“ 😉"]]},
+ {k:"tec",t:"Technik",ic:"plug",c:"#7A4BC2",i:[["Smartphone"],["Ladekabel"],["Powerbank"],["Universal-Reiseadapter (für Reisen außerhalb Europas)","E"],["Smartwatch-Ladekabel"],["Kamera"],["Kopfhörer"],["Mehrfach-USB-Ladegerät"],["eSIM / SIM-Karte (für das Reiseland oder mobiles Internet an Bord)"]]},
+ {k:"brd",t:"Praktisch an Bord",ic:"suit",c:"#1B4E9B",i:[["Tagesrucksack / faltbare Tasche"],["Trinkflasche (Wasserspender)"],["Buch / E-Book"],["Fernglas"],["Magnethaken"],["Wasserdichte Handyhülle"],["Brillenputztuch"],["Fleckenstift oder Fleckentücher"],["Zip-Beutel (für nasse Kleidung oder Flüssigkeiten im Handgepäck)"]],n:"In jeder Kabine vorhanden: Nespresso-Kaffeemaschine."},
+ {k:"land",t:"Für Landgänge",ic:"map",c:"#1F8A4C",i:[["Regenjacke","",1],["Kleiner Regenschirm"],["Wasserflasche"],["Offline-Karten herunterladen"],["Reiseführer (digital oder analog)"],["Schuhe für Ausflüge (bequem oder fest)"],["Ausweiskopie"]]},
+ {k:"kid",t:"Reisen mit Kindern",ic:"fam4",c:"#F07D1A",f:"K",i:[["Kuscheltier"],["Kinderreisepass / Ausweis (falls erforderlich)"],["Windeln / Feuchttücher"],["Schnuller"],["Fläschchen / Babyzubehör"],["Wechselkleidung"],["Lieblingssnacks"],["Sonnencreme für Kinder"],["Schwimmhilfen"],["Beschäftigung (Bücher, Spiele, Tablet)"],["Medikamente für Kinder"]]}
+],
+TIPS:["Handgepäck für den ersten Urlaubstag packen (Kabinen meist ab 15 Uhr).","Medikamente & Dokumente ins Handgepäck.","Powerbank mitnehmen.","Schiffsinformationen im Smartphone speichern.","Handy oder Kamera bei Ausflügen nicht unbeaufsichtigt liegen lassen.","Bad- & Hygieneartikel in Reisegrößen sparen Platz und Gewicht.","Zigaretten an Bord sind für Raucher deutlich günstiger als an Land.","Wetbag für nasse Kleidung einpacken."],
+REC:["App vor Reisebeginn einrichten.","Ausflüge möglichst ab Buchungsstart in der App buchen.","Internet- & Gourmetpakete vorab buchen.","Platz für Souvenirs lassen.","Bordbuchung lohnt sich: Vergesst nicht, die Agenturnummer eures Reisebüros anzugeben.","White Party? Weiße Kleidung einpacken (optional).","Vor Reisebeginn auf der Mein Schiff Homepage informieren, welche elektronischen Geräte an Bord erlaubt sind."]
+};
+</script>
+<style id="pack-css">
+#pk{margin-top:18px}
+#pk .pkset{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 20px}
+#pk .pkset h2{font:800 22px var(--display);color:var(--ink);margin:0 0 4px}
+#pk .pkq{margin:18px 0 0}
+#pk .pkq b{display:block;font:700 16px var(--body);color:var(--ink);margin-bottom:8px}
+#pk .pkq small{display:block;font:500 13.5px var(--body);color:var(--muted);margin:-4px 0 8px}
+#pk .pkch{display:flex;flex-wrap:wrap;gap:8px}
+#pk .pkch button{border:1.5px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:10px 16px;font:700 15px var(--body);cursor:pointer;min-height:44px}
+#pk .pkch button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
+#pk .pkgo{margin-top:20px;border:none;background:var(--accent);color:#fff;font:800 17px var(--body);padding:14px 24px;border-radius:14px;cursor:pointer}
+#pk .pktrip{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;font:600 15px var(--body)}
+#pk .pktrip b{color:var(--ink)}
+#pk .pkbar{position:sticky;z-index:5;background:var(--bg);padding:10px 0 12px;margin:0 0 6px}
+#pk .pkbar .t{display:flex;justify-content:space-between;align-items:baseline;font:700 15px var(--body);color:var(--ink);margin-bottom:6px}
+#pk .pkbar .t span{font-weight:600;color:var(--muted);font-size:14px}
+#pk .pkpb{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+#pk .pkpb i{display:block;height:100%;background:linear-gradient(90deg,#0A6FD8,#1FA855);border-radius:99px;transition:width .35s}
+#pk .pktools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#pk .pktools button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 13px;font:700 13.5px var(--body);cursor:pointer;min-height:38px}
+#pk .pktools button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+#pk .pksec{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sc);border-radius:16px;margin:12px 0;overflow:hidden}
+#pk .pksec>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 14px;cursor:pointer}
+#pk .pksec>summary::-webkit-details-marker{display:none}
+#pk .pkic{width:40px;height:40px;border-radius:12px;background:var(--sc);display:grid;place-items:center;flex:none}
+#pk .pkic svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#pk .pksec h2{font:800 18px var(--display);color:var(--ink);margin:0;flex:1}
+#pk .pksec .cnt{font:700 13.5px var(--body);color:var(--muted);white-space:nowrap}
+#pk .pksec.done .cnt{color:#1F8A4C}
+#pk .pksec .chev{width:18px;height:18px;flex:none;transition:transform .2s;stroke:var(--muted);fill:none;stroke-width:2}
+#pk .pksec[open] .chev{transform:rotate(180deg)}
+#pk .pkbody{padding:0 14px 14px}
+#pk .pkg{font:800 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--sc);margin:12px 0 4px}
+#pk ul.pkl{list-style:none;margin:0;padding:0}
+#pk .pkl li{display:flex;align-items:flex-start;gap:4px;border-bottom:1px solid var(--line)}
+#pk .pkl li:last-child{border-bottom:none}
+#pk .pkl label{flex:1;display:flex;gap:12px;align-items:flex-start;padding:11px 2px;cursor:pointer;font:500 16px/1.4 var(--body);color:var(--text)}
+#pk .pkl input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid var(--muted);border-radius:7px;display:grid;place-items:center;cursor:pointer;background:var(--surface)}
+#pk .pkl input:checked{background:#1F8A4C;border-color:#1F8A4C}
+#pk .pkl input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+#pk .pkl input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#pk .pkl input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
+#pk .pkl .own{font-size:11px;font-weight:800;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:0 5px;margin-left:6px;text-decoration:none;display:inline-block}
+#pk .pkx{border:none;background:none;color:var(--muted);font:700 22px var(--body);width:40px;height:44px;cursor:pointer;flex:none}
+#pk.pkopen .pkl li.dn{display:none}
+#pk .pkalld{display:none;font:600 15px var(--body);color:#1F8A4C;padding:10px 2px}
+#pk.pkopen .pksec.done .pkalld{display:block}
+#pk .pkadd{display:flex;gap:8px;margin-top:10px}
+#pk .pkadd input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:10px 12px;font:500 16px var(--body)}
+#pk .pkadd button,#pk .pkrest{border:none;background:var(--accent);color:#fff;border-radius:10px;padding:0 14px;font:700 14px var(--body);cursor:pointer}
+#pk .pkrest{background:none;color:var(--accent);padding:8px 0;margin-top:6px;text-decoration:underline}
+#pk .pkinfo{display:flex;gap:8px;background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:10px;font:500 14.5px/1.45 var(--body);color:var(--text)}
+#pk .pktips{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 16px 10px;margin:16px 0}
+#pk .pktips h2{font:800 18px var(--display);color:var(--ink);margin:0 0 8px}
+#pk .pktips ul{list-style:none;margin:0 0 10px;padding:0}
+#pk .pktips li{position:relative;padding:5px 0 5px 26px;font:500 15.5px/1.45 var(--body)}
+#pk .pktips li::before{content:"✓";position:absolute;left:2px;top:4px;color:#1F8A4C;font-weight:900}
+#v-packliste{padding-bottom:70px}
+#pk .pkact{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+#pk .pkact button{border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:12px;padding:12px 16px;font:800 15px var(--body);cursor:pointer}
+#pk .pkact button.warn{border-color:#D63B3B;color:#D63B3B}
+#pkprint{display:none}
+@media print{
+ html.pkprinting body>*:not(#pkprint){display:none!important}
+ html.pkprinting #pkprint{display:block;font:8.6pt/1.22 "Figtree",Arial,sans-serif;color:#000}
+ #pkprint h1{font:800 17pt "Bricolage Grotesque",Arial,sans-serif;margin:0 0 2pt;color:#0B2470}
+ #pkprint .sub{margin:0 0 10pt;color:#333}
+ #pkprint .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14pt;align-items:start}
+ #pkprint .pks{margin:0 0 7pt;padding:0;min-height:0}
+ #pkprint h2,#pkprint h3{break-after:avoid}
+ #pkprint li{break-inside:avoid}
+ #pkprint h2{font:800 11pt Arial,sans-serif;margin:0 0 3pt;padding-bottom:2pt;border-bottom:1.5pt solid #0A6FD8;color:#0B2470}
+ #pkprint h3{font:700 8.5pt Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;margin:4pt 0 1pt;color:#0A6FD8}
+ #pkprint ul{list-style:none;margin:0;padding:0}
+ #pkprint li{padding:.7pt 0 .7pt 13pt;position:relative}
+ #pkprint li::before{content:"☐";position:absolute;left:0;top:0}
+ #pkprint li.ok::before{content:"☑"}
+ #pkprint .foot{margin-top:8pt;font-size:8pt;color:#555;border-top:.5pt solid #999;padding-top:4pt}
+ @page{size:A4;margin:10mm 11mm}
+}
+</style>
+<script id="pack-js">
+(function(){try{
+var P=window.SKPACK,K="skPack",root=document.getElementById("pk");if(!P||!root)return;
+function ld(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
+var ST=ld();ST.done=ST.done||{};ST.hid=ST.hid||{};ST.own=ST.own||[];
+function sv(){try{localStorage.setItem(K,JSON.stringify(ST))}catch(e){}}
+function slug(s){return s.toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").slice(0,28)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ic(n){try{var e=window.KFicon(n);return e.querySelector("svg").outerHTML}catch(x){return""}}
+var CHEV='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+function ok(f){var c=ST.cfg||{};if(!f)return true;if(f.indexOf("K")>=0&&!c.kid)return false;if(f.indexOf("E")>=0&&c.eu==="n")return false;var cl=f.replace(/[KE]/g,"");if(cl&&c.clim&&c.clim.length&&c.clim.indexOf(cl)<0)return false;return true}
+/* aktive Punkte je Bereich: [{id,t,own,grp}] */
+function items(s){var L=[];if(!ok(s.f))return null;
+ if(s.g)s.g.forEach(function(g,gi){if(!ok(g[1]))return;g[2].forEach(function(x){if(ok(x[1]))L.push({id:s.k+gi+"-"+slug(x[0]),t:x[0],grp:g[0]})})});
+ else s.i.forEach(function(x){if(ok(x[1]))L.push({id:s.k+"-"+slug(x[0]),t:x[0]})});
+ ST.own.forEach(function(o){if(o.s===s.k)L.push({id:o.id,t:o.t,own:1,grp:s.g?"Eigene Punkte":null})});return L}
+function vis(L){return L.filter(function(x){return!ST.hid[x.id]})}
+function nextTrip(){try{var L=JSON.parse(localStorage.getItem("skCountdownList")||"[]")||[],t=new Date();t.setHours(0,0,0,0);var b=null;L.forEach(function(v){if(!v||!v.d)return;var d=new Date(v.d+"T00:00:00");if(d>=t&&(!b||d<b.dt))b={dt:d,v:v}});return b}catch(e){return null}}
+var edit=false,openOnly=false,resetArm=false;
+
+function setup(){var c=ST.cfg||{clim:[],kid:null,eu:null},tr=nextTrip();
+ var h='<div class="pkset"><h2>'+(ST.cfg?"Reise-Angaben ändern":"Kurz zu deiner Reise")+'</h2><p style="font-size:16px;margin:0;color:var(--muted)">Drei Fragen – dann zeigt dir die Liste nur, was du wirklich brauchst.'+(tr?' Deine nächste Reise: <b style="color:var(--ink)">'+esc(tr.v.name||"Kreuzfahrt")+'</b>'+(tr.v.s?" mit der "+esc(tr.v.s):"")+'.':"")+'</p>'+
+ '<div class="pkq" data-q="clim"><b>Wie ist das Wetter am Reiseziel?</b><small>Mehrfachauswahl möglich, z. B. bei Reisen durch mehrere Klimazonen</small><div class="pkch">'+[["w","☀️ Warm"],["m","🍃 Gemäßigt"],["k","❄️ Kühl"]].map(function(o){return'<button type="button" data-v="'+o[0]+'" aria-pressed="'+(c.clim.indexOf(o[0])>=0)+'">'+o[1]+'</button>'}).join("")+'</div></div>'+
+ '<div class="pkq" data-q="kid"><b>Reisen Kinder mit?</b><div class="pkch">'+[["1","Ja"],["0","Nein"]].map(function(o){return'<button type="button" data-v="'+o[0]+'" aria-pressed="'+(c.kid!==null&&String(+c.kid)===o[0])+'">'+o[1]+'</button>'}).join("")+'</div></div>'+
+ '<div class="pkq" data-q="eu"><b>Geht die Reise auch in Länder außerhalb der EU?</b><small>z. B. Großbritannien, Norwegen, Island, Türkei, Karibik, USA oder Asien</small><div class="pkch">'+[["j","Ja"],["n","Nein"],["?","Weiß ich noch nicht"]].map(function(o){return'<button type="button" data-v="'+o[0]+'" aria-pressed="'+(c.eu===o[0])+'">'+o[1]+'</button>'}).join("")+'</div></div>'+
+ '<button type="button" class="pkgo">'+(ST.cfg?"Übernehmen":"Packliste erstellen")+' →</button></div>';
+ root.innerHTML=h;
+ root.querySelectorAll(".pkq").forEach(function(q){var k=q.getAttribute("data-q");q.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(k==="clim"){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true")}else{q.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")})}})});
+ root.querySelector(".pkgo").addEventListener("click",function(){function pv(k){var b=root.querySelector('.pkq[data-q="'+k+'"] [aria-pressed="true"]');return b?b.getAttribute("data-v"):null}
+  var cl=[].map.call(root.querySelectorAll('.pkq[data-q="clim"] [aria-pressed="true"]'),function(b){return b.getAttribute("data-v")});
+  ST.cfg={clim:cl,kid:pv("kid")==="1",eu:pv("eu")||"?"};sv();render();root.scrollIntoView({behavior:"smooth",block:"start"})})}
+
+function render(){if(!ST.cfg)return setup();var tot=0,dn=0,html="",tr=nextTrip();
+ P.S.forEach(function(s){var L=items(s);if(!L)return;var V=vis(L),d=V.filter(function(x){return ST.done[x.id]}).length;tot+=V.length;dn+=d;var all=V.length&&d===V.length,hidN=L.length-V.length;
+  var body="",grp=null,ul=false;V.forEach(function(x){if(x.grp!==undefined&&x.grp!==grp){if(ul)body+="</ul>";grp=x.grp;if(grp)body+='<div class="pkg">'+esc(grp)+'</div>';body+='<ul class="pkl">';ul=true}else if(!ul){body+='<ul class="pkl">';ul=true}
+   body+='<li class="'+(ST.done[x.id]?"dn":"")+'"><label><input type="checkbox" data-id="'+x.id+'"'+(ST.done[x.id]?" checked":"")+'><span>'+esc(x.t)+(x.own?'<span class="own">eigen</span>':"")+'</span></label>'+(edit?'<button type="button" class="pkx" data-x="'+x.id+'" data-own="'+(x.own?1:0)+'" aria-label="'+(x.own?"Löschen":"Ausblenden")+': '+esc(x.t)+'">×</button>':"")+'</li>'});
+  if(ul)body+="</ul>";body+='<div class="pkalld">Alles gepackt ✓</div>';
+  if(edit)body+='<form class="pkadd" data-s="'+s.k+'"><input type="text" maxlength="80" placeholder="Eigenen Punkt hinzufügen" aria-label="Eigenen Punkt hinzufügen zu '+esc(s.t)+'"><button type="submit">Hinzufügen</button></form>';
+  if(hidN)body+='<button type="button" class="pkrest" data-s="'+s.k+'">'+hidN+(hidN===1?" ausgeblendeter Punkt":" ausgeblendete Punkte")+' – wiederherstellen</button>';
+  if(s.n)body+='<div class="pkinfo"><span aria-hidden="true">ℹ️</span><span>'+esc(s.n)+'</span></div>';
+  var wasOpen=OPEN[s.k]!==undefined?OPEN[s.k]:!all;
+  html+='<details class="pksec'+(all?" done":"")+'" data-s="'+s.k+'" style="--sc:'+s.c+'"'+(wasOpen?" open":"")+'><summary><span class="pkic">'+ic(s.ic)+'</span><h2>'+esc(s.t)+'</h2><span class="cnt">'+(all?"✓ ":"")+d+'/'+V.length+'</span>'+CHEV+'</summary><div class="pkbody">'+body+'</div></details>'});
+ var pc=tot?Math.round(dn/tot*100):0,c=ST.cfg,cl={w:"warm",m:"gemäßigt",k:"kühl"};
+ var top=(tr?'<div class="pktrip"><span aria-hidden="true" style="font-size:22px">🛳️</span><span>Für <b>'+esc(tr.v.name||"deine Reise")+'</b>'+(tr.v.s?" mit der "+esc(tr.v.s):"")+' – noch <b>'+Math.max(0,Math.round((tr.dt-new Date().setHours(0,0,0,0))/864e5))+' Tage</b></span></div>':"")+
+ '<div class="pkbar"><div class="t">'+(pc===100?"Alles gepackt – gute Reise! 🎉":dn+" von "+tot+" gepackt")+'<span>'+pc+' %</span></div><div class="pkpb" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'" aria-label="Fortschritt Packliste"><i style="width:'+pc+'%"></i></div>'+
+ '<div class="pktools"><button type="button" data-t="open" aria-pressed="'+openOnly+'">Nur offene zeigen</button><button type="button" data-t="edit" aria-pressed="'+edit+'">'+(edit?"Fertig":"Liste anpassen")+'</button><button type="button" data-t="cfg">'+((c.clim.length?c.clim.map(function(x){return cl[x]}).join(" & "):"alle Klimazonen")+(c.kid?" · mit Kindern":"")+(c.eu==="j"?" · außerhalb EU":""))+' ✎</button></div></div>';
+ var tips='<div class="pktips"><h2>💡 Unsere Tipps</h2><ul>'+P.TIPS.map(function(t){return"<li>"+esc(t)+"</li>"}).join("")+'</ul><h2>⭐ DEIN SchiffsKompass empfiehlt</h2><ul>'+P.REC.map(function(t){return"<li>"+esc(t)+"</li>"}).join("")+'</ul></div>';
+ var act='<div class="pkact"><button type="button" data-a="print">🖨️ Meine Liste drucken</button><button type="button" data-a="reset" class="'+(resetArm?"warn":"")+'">'+(resetArm?"Wirklich alle Haken entfernen?":"↺ Neue Reise: Haken zurücksetzen")+'</button></div>';
+ root.className=openOnly?"pkopen":"";root.innerHTML=top+html+tips+act;
+ var nav=document.querySelector(".nav"),bar=root.querySelector(".pkbar");if(nav&&bar)bar.style.top=nav.getBoundingClientRect().height+"px";
+ TOT={t:tot,d:dn}}
+var OPEN={},TOT={t:0,d:0};
+root.addEventListener("change",function(e){var i=e.target;if(!i.matches||!i.matches("input[type=checkbox][data-id]"))return;if(i.checked)ST.done[i.getAttribute("data-id")]=1;else delete ST.done[i.getAttribute("data-id")];sv();
+ var li=i.closest("li");li.classList.toggle("dn",i.checked);var sec=i.closest(".pksec"),boxes=sec.querySelectorAll("input[data-id]"),d=[].filter.call(boxes,function(b){return b.checked}).length,all=d===boxes.length;sec.classList.toggle("done",all);sec.querySelector(".cnt").textContent=(all?"✓ ":"")+d+"/"+boxes.length;
+ TOT.d+=i.checked?1:-1;var pc=TOT.t?Math.round(TOT.d/TOT.t*100):0,bar=root.querySelector(".pkbar");bar.querySelector(".t").innerHTML=(pc===100?"Alles gepackt – gute Reise! 🎉":TOT.d+" von "+TOT.t+" gepackt")+"<span>"+pc+" %</span>";bar.querySelector(".pkpb i").style.width=pc+"%";bar.querySelector(".pkpb").setAttribute("aria-valuenow",pc);
+ if(all&&i.checked){setTimeout(function(){OPEN[sec.getAttribute("data-s")]=false;sec.open=false},600)}});
+root.addEventListener("toggle",function(e){var d=e.target;if(d.classList&&d.classList.contains("pksec"))OPEN[d.getAttribute("data-s")]=d.open},true);
+root.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var t=b.getAttribute("data-t"),a=b.getAttribute("data-a");
+ if(t==="open"){openOnly=!openOnly;render()}else if(t==="edit"){edit=!edit;render()}else if(t==="cfg"){setup()}
+ else if(b.hasAttribute("data-x")){var id=b.getAttribute("data-x");if(b.getAttribute("data-own")==="1"){ST.own=ST.own.filter(function(o){return o.id!==id})}else ST.hid[id]=1;delete ST.done[id];sv();render()}
+ else if(b.classList.contains("pkrest")){var k=b.getAttribute("data-s");Object.keys(ST.hid).forEach(function(id){if(id.indexOf(k)===0)delete ST.hid[id]});sv();render()}
+ else if(a==="reset"){if(!resetArm){resetArm=true;render();setTimeout(function(){if(resetArm){resetArm=false;render()}},5000)}else{resetArm=false;ST.done={};OPEN={};sv();render()}}
+ else if(a==="print")printList()});
+root.addEventListener("submit",function(e){var f=e.target.closest(".pkadd");if(!f)return;e.preventDefault();var inp=f.querySelector("input"),v=inp.value.trim();if(!v)return;ST.own.push({s:f.getAttribute("data-s"),t:v,id:f.getAttribute("data-s")+"-own"+Date.now().toString(36)});sv();OPEN[f.getAttribute("data-s")]=true;render();var n=root.querySelector('.pkadd[data-s="'+f.getAttribute("data-s")+'"] input');if(n)n.focus()});
+function printList(){var pr=document.getElementById("pkprint");if(!pr){pr=document.createElement("div");pr.id="pkprint";document.body.appendChild(pr)}var tr=nextTrip(),h='<h1>Meine Kreuzfahrt-Packliste</h1><p class="sub">'+(tr?esc(tr.v.name||"")+(tr.v.s?" · "+esc(tr.v.s):"")+" · ab "+tr.dt.toLocaleDateString("de-DE"):"Für deine erste – und jede weitere Kreuzfahrt")+'</p><div class="cols">';
+ var SEC=[];P.S.forEach(function(s){var L=items(s);if(!L)return;var V=vis(L);if(!V.length)return;var x2='<div class="pks"><h2>'+esc(s.t)+'</h2>',grp=null,ul=false,w=2;V.forEach(function(x){if(x.grp&&x.grp!==grp){if(ul)x2+="</ul>";grp=x.grp;x2+='<h3>'+esc(grp)+'</h3><ul>';ul=true;w+=1}else if(!ul){x2+="<ul>";ul=true}x2+='<li'+(ST.done[x.id]?' class="ok"':"")+'>'+esc(x.t)+'</li>';w+=x.t.length>34?1.8:1});x2+="</ul></div>";SEC.push([x2,w])});
+ var tw=SEC.reduce(function(a,b){return a+b[1]},0),col=["","",""],ci=0,acc=0;SEC.forEach(function(x){if(ci<2&&acc>0&&acc+x[1]/2>tw/3*(ci+1))ci++;col[ci]+=x[0];acc+=x[1]});h+=col.map(function(c){return'<div class="col">'+c+'</div>'}).join("");
+ h+='</div><p class="foot">DEIN SchiffsKompass · www.deinschiffskompass.de · Gemeinsam mit unserer Community entwickelt</p>';pr.innerHTML=h;document.documentElement.classList.add("pkprinting");
+ function done(){document.documentElement.classList.remove("pkprinting");window.removeEventListener("afterprint",done)}window.addEventListener("afterprint",done);setTimeout(function(){window.print()},50);window.addEventListener("focus",function f(){setTimeout(done,800);window.removeEventListener("focus",f)})}
+window.SKpackStatus=function(){var t=0,d=0;if(!ST.cfg)return null;P.S.forEach(function(s){var L=items(s);if(!L)return;vis(L).forEach(function(x){t++;if(ST.done[x.id])d++})});return{t:t,d:d}};
+window.addEventListener("storage",function(e){if(e.key===K){ST=ld();ST.done=ST.done||{};ST.hid=ST.hid||{};ST.own=ST.own||[];render()}});
+window.addEventListener("hashchange",function(){if(location.hash==="#packliste"){var n=ld();ST.done=n.done||{};render()}});
+render();
+}catch(e){}})();
+</script>
+
 <style id="kompass-css">
 #kkfab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:9990;display:flex;align-items:center;gap:8px;border:none;border-radius:999px;background:#0A6FD8;color:#fff;font:800 15px var(--body);padding:12px 18px 12px 14px;box-shadow:0 8px 22px rgba(10,111,216,.35);cursor:pointer}
 #kkfab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -3504,17 +3696,17 @@ function ansCab(i,no){return loadCab(i).then(function(J){var K=J[String(no)];CTX
  return A('<p>Kabine <b>'+no+'</b> auf der <b>'+esc(SH[i])+'</b>:</p><p>'+L.join("<br>")+'</p><p><small>Fahrtrichtung beim Schlafen, Lärmcheck und Tipps zeigt dir der komplette Kabinen-Check.</small></p>',[["Kompletten Kabinen-Check öffnen",function(){kf({mode:"cab",hascab:"1",ship:SH[i],cabno:String(no)})}]])}).catch(function(){return A('<p>Die Deckplandaten konnte ich gerade nicht laden. Bitte versuch es gleich noch einmal.</p>')})}
 
 /* ---------- Wissenssuche über die Seiten der App ---------- */
-var VW=[["tipps","Wissenswert"],["internet","Internet an Bord"],["barrierefrei","Barrierefrei reisen"],["allein","Allein reisen"],["zuzweit","Zu zweit reisen"],["kinder","Mit Kindern"],["bestalter","Reisen im besten Alter"],["jung","Junge Leute"],["queer","Queer reisen"],["radar","Routen-Radar"],["buchen","Kreuzfahrt buchen"],["countdown","Reise-Countdown"],["kabinen","Kabinen"],["flotte","Flotte"],["start","Start"],["impressum","Impressum"],["datenschutz","Datenschutz"]];
+var VW=[["packliste","Packliste"],["tipps","Wissenswert"],["internet","Internet an Bord"],["barrierefrei","Barrierefrei reisen"],["allein","Allein reisen"],["zuzweit","Zu zweit reisen"],["kinder","Mit Kindern"],["bestalter","Reisen im besten Alter"],["jung","Junge Leute"],["queer","Queer reisen"],["radar","Routen-Radar"],["buchen","Kreuzfahrt buchen"],["countdown","Reise-Countdown"],["kabinen","Kabinen"],["flotte","Flotte"],["start","Start"],["impressum","Impressum"],["datenschutz","Datenschutz"]];
 var STOP={};"aber alle alles als also am an auch auf aus bei bin bis bitte da damit dann das dass dein deine dem den denn der des die dies diese doch dort du ein eine einem einen einer es fur gibt gut habe haben hat hier ich ihr im in ist ja jetzt kann kannst konnen man mal mein meine mich mir mit muss nach nicht noch nur ob oder ohne schon sehr sich sie sind so soll uber um und uns unser viel vom von vor wann war was weil welche welcher welches wenn wer wie wieviel wird wo wir zu zum zur sagen weisst frage fragen eigentlich gerne geht gehen wichtig".split(" ").forEach(function(w){STOP[w]=1});
 function stem(w){w=N(w);if(w.length>5)w=w.replace(/(ungen|ung|heit|keit|lich|isch|ern|en|er|es|em|e|n|s)$/,"");return w}
 function terms(s){return N(s).split(/[^a-z0-9]+/).filter(function(w){return w.length>=3&&!STOP[w]}).map(stem).filter(function(w){return w.length>=3})}
-var IDX=null,DF={};function build(){IDX=[];DF={};VW.forEach(function(v){var el=document.getElementById("v-"+v[0]);if(!el)return;var head=v[1];[].forEach.call(el.querySelectorAll("h1,h2,h3,h4,p,li,dd,summary,figcaption,.card"),function(x){if(x.closest("#kksheet,.bhwrap,nav,script,style"))return;var t=x.textContent.replace(/\s+/g," ").trim();if(/^H[1-4]$/.test(x.tagName)){head=t;return}if(t.length<40||t.length>900)return;if(x.querySelector("p,li,dd"))return;var tm=terms(t),set={},hs={};terms(head+" "+v[1]).forEach(function(w){hs[w]=1});tm.forEach(function(w){set[w]=(set[w]||0)+1});for(var w in set)DF[w]=(DF[w]||0)+1;IDX.push({v:v[0],vt:v[1],h:head,t:t,el:x,tm:set,hs:hs,w:/impressum|datenschutz/.test(v[0])?.5:1})})})}
+var IDX=null,DF={};function build(){IDX=[];DF={};var PK=window.SKPACK;if(PK){var add=function(h,t){var tm=terms(t),set={},hs={};terms(h+" Packliste").forEach(function(w){hs[w]=1});tm.forEach(function(w){set[w]=(set[w]||0)+1});for(var w in set)DF[w]=(DF[w]||0)+1;IDX.push({v:"packliste",vt:"Packliste",h:h,t:t,el:null,tm:set,hs:hs,w:1})};PK.S.forEach(function(x){if(x.n)add(x.t,x.n);var L=[];(x.g?x.g.reduce(function(a,g){return a.concat(g[2])},[]):x.i).forEach(function(i){L.push(i[0])});add(x.t+" – auf der Packliste",L.join(" · "))});PK.TIPS.forEach(function(t){add("Unser Tipp",t)});PK.REC.forEach(function(t){add("DEIN SchiffsKompass empfiehlt",t)})}VW.forEach(function(v){var el=document.getElementById("v-"+v[0]);if(!el||v[0]==="packliste")return;var head=v[1];[].forEach.call(el.querySelectorAll("h1,h2,h3,h4,p,li,dd,summary,figcaption,.card"),function(x){if(x.closest("#kksheet,.bhwrap,nav,script,style"))return;var t=x.textContent.replace(/\s+/g," ").trim();if(/^H[1-4]$/.test(x.tagName)){head=t;return}if(t.length<40||t.length>900)return;if(x.querySelector("p,li,dd"))return;var tm=terms(t),set={},hs={};terms(head+" "+v[1]).forEach(function(w){hs[w]=1});tm.forEach(function(w){set[w]=(set[w]||0)+1});for(var w in set)DF[w]=(DF[w]||0)+1;IDX.push({v:v[0],vt:v[1],h:head,t:t,el:x,tm:set,hs:hs,w:/impressum|datenschutz/.test(v[0])?.5:1})})})}
 function search(q,only){if(!IDX)build();var Q=terms(q),Nn=IDX.length||1,best=[];if(!Q.length)return[];IDX.forEach(function(c){if(only&&c.v!==only)return;var s=0,hit=0;Q.forEach(function(w){var f=c.tm[w];if(!f){for(var k in c.tm)if(k.length>=5&&w.length>=5&&(k.indexOf(w)===0||w.indexOf(k)===0)){f=c.tm[k]*.7;break}}if(f){hit+=(DF[w]||0)/Nn<.06?1:.4;s+=Math.log(1+Nn/(DF[w]||1))*(1+Math.log(f))}if(c.hs[w]){hit+=f?.3:.7;s+=.8*Math.log(1+Nn/(DF[w]||1))}});if(!hit)return;s*=c.w*(hit/Q.length);s*=.7+.3*Math.min(1,c.t.length/200);best.push([s,c,hit])});best.sort(function(a,b){return b[2]-a[2]||b[0]-a[0]});return best}
 function snip(t){if(t.length<=330)return t;var c=t.slice(0,330),k=Math.max(c.lastIndexOf(". "),c.lastIndexOf("! "),c.lastIndexOf("? "));return(k>150?c.slice(0,k+1):c.replace(/\s\S*$/,"")+" …")}
 function ansKnow(q,only){var B=search(q,only),Ql=terms(q).length;if(!B.length||B[0][0]<(only?0.5:2.2)||B[0][2]<Math.min(1.3,Ql*.5))return null;var a=B[0][1],acts=[["Mehr dazu: "+a.vt,function(){goV(a.v,a.el)}]];
  var h='<p><b>'+esc(a.h)+'</b></p><p>'+esc(snip(a.t))+'</p>';var b=null;for(var bi=1;bi<Math.min(B.length,6);bi++){var bc=B[bi][1];if(B[bi][2]>=B[0][2]&&B[bi][0]>B[0][0]*.75&&bc.t!==a.t&&bc.h!==a.h){b=bc;break}}if(b){h+='<p><small>Auch passend: '+esc(b.h)+(b.vt!==a.vt?" ("+esc(b.vt)+")":"")+'</small></p>';acts.push([b.h.length>28?"Weiterer Treffer":b.h,function(){goV(b.v,b.el)}])}return A(h,acts)}
 
-var EX=["Wo ist Mein Schiff 4 heute?","Reisen ab Kiel im Juli 2027","Wann ist ein Schiff in Lissabon?","Karibik im Winter 27/28","Kabine 8123 auf Mein Schiff 1","Wer ist Kapitän auf der Relax?","Wie funktioniert Internet an Bord?","Was ist für Winter 28/29 geplant?"];
+var EX=["Was muss ich einpacken?","Wo ist Mein Schiff 4 heute?","Reisen ab Kiel im Juli 2027","Wann ist ein Schiff in Lissabon?","Karibik im Winter 27/28","Kabine 8123 auf Mein Schiff 1","Wer ist Kapitän auf der Relax?","Wie funktioniert Internet an Bord?","Was ist für Winter 28/29 geplant?"];
 function help(){return A('<p>Ahoi! Ich bin <b>der Kompass</b> und kenne alles, was in dieser App steckt:</p><p>🚢 wo die Schiffe heute sind und wer an Bord das Sagen hat<br>🗓️ alle Reisen und Routen aus den Logbüchern bis Oktober 2028<br>⚓ wann welches Schiff einen Hafen anläuft<br>🛏️ Infos zu deiner Kabinennummer<br>📡 das Routen-Radar für 2028/29 und 2029<br>💡 alle Tipps aus der App</p><p>Frag einfach drauflos – zum Beispiel:</p>')}
 
 function answer(raw){var q=N(raw).replace(/[?!]/g," ").trim();if(!q)return Promise.resolve(help());
@@ -3526,10 +3718,11 @@ function answer(raw){var q=N(raw).replace(/[?!]/g," ").trim();if(!q)return Promi
  var m=/\b(\d{4,5})\b/.exec(q),isCab=m&&(/kabine|kab\.?\b|zimmer/.test(q)||(S.length&&!/^20[2-3]\d$/.test(m[1])));
  if(isCab){var no=+m[1];var si=S.length===1?S[0]:null;if(si===null){CTX.cab=no;return Promise.resolve(A('<p>Auf welchem Schiff liegt die Kabine <b>'+no+'</b>?</p>',SH.map(function(n,i){return[shortS(i),function(){say(n,null)}]})))}return ansCab(si,no)}
  CTX.cab=null;
- if(/kabine|kabinen|zimmer|balkon|suite|innenkabine|aussenkabine/.test(q)&&!/internet|wlan/.test(q)){var k=ansKnow(raw);if(/empfehl|welche|beste|ruhig|finde|finder|such|passend|rollstuhl|barriere|familie|kinder|tipp|seekrank|lage/.test(q)||!k)return Promise.resolve(A('<p>Für die passende Kabine ist der <b>Kabinen-Finder</b> da: Ein paar kurze Fragen – und du bekommst eine Empfehlung'+(S.length===1?" für die <b>"+esc(SH[S[0]])+"</b>":"")+'. Hast du schon eine Kabinennummer, nenn sie mir einfach (z. B. „Kabine 8123 auf Mein Schiff 1“).</p>',[["Kabinen-Finder starten",function(){kf(S.length===1?{ship:SH[S[0]]}:{})}]]));return Promise.resolve(k)}
+ if(/kabine|kabinen|zimmer|balkon|suite|innenkabine|aussenkabine/.test(q)&&!/internet|wlan|kaffeemaschine|bademantel|badeschlappen|fohn|handtuch|steckdose|adapter/.test(q)){var k=ansKnow(raw);if(/empfehl|welche|beste|ruhig|finde|finder|such|passend|rollstuhl|barriere|familie|kinder|tipp|seekrank|lage/.test(q)||!k)return Promise.resolve(A('<p>Für die passende Kabine ist der <b>Kabinen-Finder</b> da: Ein paar kurze Fragen – und du bekommst eine Empfehlung'+(S.length===1?" für die <b>"+esc(SH[S[0]])+"</b>":"")+'. Hast du schon eine Kabinennummer, nenn sie mir einfach (z. B. „Kabine 8123 auf Mein Schiff 1“).</p>',[["Kabinen-Finder starten",function(){kf(S.length===1?{ship:SH[S[0]]}:{})}]]));return Promise.resolve(k)}
  if(/wetter|wellen|seegang|wind\b|regen|temperatur/.test(q))return Promise.resolve(A('<p>Wetter und Wellen genau am Liegeplatz oder im Seegebiet zeigt dir die <b>Flotten-Übersicht</b>: Bei jedem Schiff gibt es die Buttons „Wellen“ und „Wetter“ mit der aktuellen Vorhersage.</p>'+(S.length===1?'<p>'+(function(){var x=shipNow(S[0]);return x&&x.ort?"Die <b>"+esc(SH[S[0]])+"</b> ist heute: "+esc(x.ort)+".":""})()+'</p>':""),[["Zur Flotten-Übersicht",function(){goV("flotte")}]]));
  if(!/dinner|gala|anzieh|kleidung|dresscode|outfit/.test(q)&&/kapit|captain|kreuzfahrtdirekt|\bcd\b|crew|besatzung|wer (ist|fahrt|steuert)/.test(q))return Promise.resolve(ansCrew(S));
  if(/seekrank|ubelkeit|schaukel|bewegung/.test(q))return Promise.resolve(A('<p>Wenn du empfindlich auf Schiffsbewegungen reagierst, kommt es vor allem auf die <b>Lage der Kabine</b> an: <b>mittschiffs</b> spürst du am wenigsten, ganz vorne und am <b>Heck</b> sind Bewegungen und leichte Vibrationen deutlicher. Der Kabinen-Finder fragt das ab und berücksichtigt es bei der Empfehlung.</p>',[["Kabinen-Finder starten",function(){kf(S.length===1?{ship:SH[S[0]]}:{})}]]));
+ if(/pack|koffer|mitnehmen|mitbring|einpacken|vergessen|handgepack|adapter|stecker|steckdose|kaffeemaschine|bademantel|badeschlappen|dresscode|fohn|handtuch/.test(q)){var ps=window.SKpackStatus&&window.SKpackStatus(),kp=ansKnow(raw,"packliste");return Promise.resolve(A((kp&&terms(q).filter(function(w){return!/^(pack|einpack|packen|einpacken|mitnehm|mitnehmen|koff|koffer|muss|soll|sollt|packlist|packliste|vergess|vergessen|brauch|brauche|nehm|nehme|liste|alles)$/.test(w)}).length?kp.h:'<p>Dafür gibt es die <b>Packliste</b>: rund 120 Punkte in 9 Bereichen – passend zu Reiseziel, Kindern und Reisen außerhalb der EU. Abhaken, eigene Punkte ergänzen, drucken oder als PDF herunterladen.</p>')+(ps?'<p>Dein Stand: <b>'+ps.d+' von '+ps.t+'</b> gepackt.</p>':""),[["Zur Packliste",function(){goV("packliste")}]]))}
  if(/countdown|wie lange noch|wie viele tage|tage bis/.test(q))return Promise.resolve(A('<p>Deinen persönlichen <b>Reise-Countdown</b> legst du hier an – mit deiner Reise aus dem Logbuch.</p>',[["Zum Reise-Countdown",function(){goV("countdown")}]]));
  if(/radar|2029|28\s*\/\s*29|2028\s*\/\s*29|winter 28|sommer 29|kunftig|zukunft|neue hafen/.test(q)&&!/2027|2026/.test(q)){var k2=ansKnow(raw,"radar");return Promise.resolve(k2?(k2.a.unshift(["Zum Routen-Radar",function(){goV("radar")}]),k2):A('<p>Was für <b>Winter 2028/29</b> und <b>Sommer 2029</b> bekannt ist, sammeln wir im <b>Routen-Radar</b> – mit Hafen-Check und Hinweisen aus der Community.</p>',[["Zum Routen-Radar",function(){goV("radar")}]]))}
  if(/buchen|buchung|angebot|preis|kosten|kostet|reisebuero|beratung|beraten/.test(q)&&!/internet|wlan|paket|roaming|handy|tarif|upgrade/.test(q))return Promise.resolve(A('<p>Preise und freie Kabinen ändern sich ständig – die nennen wir dir am liebsten persönlich. Schreib uns einfach, wir beraten dich gern und buchen für dich.</p>',[["Beratung per WhatsApp",WA],["Kreuzfahrt buchen",function(){goV("buchen")}]]));
