@@ -1703,7 +1703,7 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-04g"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-04h"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
@@ -3937,6 +3937,10 @@ window.KKopen=open;window.KKanswer=answer;
 .esc-cert .rank{font:800 28px var(--fh);color:var(--ink);margin:18px 0 4px}
 .esc-cert .stats{display:flex;justify-content:center;gap:10px;padding:0 16px 20px}
 .esc-cert .stats div{background:var(--bg);border-radius:12px;padding:8px 14px}
+.sk-certbox{background:var(--surface);border-radius:22px;box-shadow:var(--sh);padding:14px;text-align:left}
+.sk-certbox img{display:block;width:100%;height:auto;aspect-ratio:1080/1350;border-radius:14px;background:#0B2470;margin-bottom:12px}
+.sk-certbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sk-certbtns .esc-btn{margin:0}
 .esc-cert .stats strong{display:block;font:800 20px var(--fh);color:var(--ink)}
 /* Vorlesen */
 .esc-tts{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:700 14px var(--fb);cursor:pointer;margin:12px 0 2px}
@@ -4694,7 +4698,7 @@ function solve(i){
   if(isSolved(i))return;var rk0=rankIdx(total());S.solved.push(i);S.pts[i]=Math.max(0,100-spent(i));var rk1=rankIdx(total()),up=rk1>rk0?rk(rk1):null;var rl=root.querySelector(".esc-rank");if(rl)rl.outerHTML=rankLine();if(i<ST.length-1)S.cur=i+1;save();
   var chipEl=root.querySelector(".esc-chip");if(chipEl)chipEl.textContent="⚓ "+total()+" sm";
   setTimeout(function(){
-    if(i===ST.length-1){S.done=true;S.view=null;save();}
+    if(i===ST.length-1){S.done=true;S.doneAt=new Date().toISOString().slice(0,10);S.view=null;save();}
     var B=BUILT[i];
     sheet('<div class="sk-stamp-big">'+ST[i].emo+'</div><h3 style="text-align:center">Stempel '+(i+1)+' von '+ST.length+'</h3><p style="text-align:center;margin:0 0 4px">'+B.done+'</p><p class="esc-small" style="text-align:center">+'+S.pts[i]+' Seemeilen</p>'+(up?'<div class="sk-rankup">'+ricon(up,'big')+'<div><small>Befördert!</small><b>Neuer Rang: '+up[0]+'</b></div></div>':'')+appCard(i)+
       (i<ST.length-1?'<button class="esc-btn" data-a="go" data-i="'+(i+1)+'">Weiter zu Station '+(i+2)+' ›</button>':'<button class="esc-btn gold" data-a="cert">Zum Seepass 🏅</button>'));
@@ -4749,11 +4753,63 @@ function cert(){
   root.innerHTML=bar("Rallye geschafft",-1)+'<main class="esc-wrap"><div class="esc-cert"><div class="top"><small>SEEPASS</small><h3>Kompass-Kenner:in</h3></div>'+
     '<div class="sk-pass">'+ST.map(function(s,i){return '<div class="'+(isSolved(i)?'ok':'')+'"><span>'+s.emo+'</span><small>'+s.t+'</small></div>';}).join("")+'</div>'+
     '<div class="rank">'+ricon(rk(rankIdx(p)),'cert')+rank(p)+'</div><div class="stats"><div><strong>'+p+'</strong><span class="esc-small">von '+(ST.length*100)+' sm</span></div><div><strong>'+hn+'</strong><span class="esc-small">Tipps</span></div></div></div>'+
+    '<p class="esc-label" style="margin-top:22px">Dein Zertifikat</p><div class="sk-certbox"><img id="sk-certimg" alt="Dein Zertifikat der Kompass-Rallye" width="1080" height="1350"><label class="sk-lab">Dein Name auf dem Zertifikat (optional)<input id="sk-certname" type="text" maxlength="30" autocomplete="given-name" placeholder="z. B. Sabine" value="'+e(S.name||"")+'"></label><p class="esc-small" style="margin:4px 0 10px">Der Name bleibt nur auf deinem Gerät.</p><div class="sk-certbtns"><button class="esc-btn gold" data-a="certshare">Zertifikat teilen</button><button class="esc-btn line" data-a="certsave">Als Bild speichern</button></div></div>'+
     '<p class="esc-label" style="margin-top:20px">Jetzt richtig loslegen</p>'+appCard(idx("alarm"))+appCard(idx("packliste"))+appCard(idx("fragen"))+
     '<p class="esc-legal">Alle Angaben ohne Gewähr.</p>'+
-    '<div class="esc-dock"><div><button class="esc-btn line" data-a="reset">Nochmal</button><button class="esc-btn gold" data-a="share">Teilen</button></div></div>';
-  rlTop();
+    '<div class="esc-dock"><div><button class="esc-btn line" data-a="reset">Nochmal</button><button class="esc-btn gold" data-a="certshare">Zertifikat teilen</button></div></div>';
+  rlTop();certShow();var ni=root.querySelector("#sk-certname"),nt;if(ni)ni.addEventListener("input",function(){S.name=ni.value.slice(0,30);save();clearTimeout(nt);nt=setTimeout(certShow,350);});
 }
+/* ---------- Zertifikat als Bild (Canvas, 1080x1350) ---------- */
+function certData(){var p=total(),hn=S.hints.reduce(function(a,b){return a+(b||0);},0);if(!S.doneAt){S.doneAt=new Date().toISOString().slice(0,10);save();}
+  return {p:p,hn:hn,r:rk(rankIdx(p)),name:(S.name||"").trim(),date:S.doneAt.split("-").reverse().join("."),st:S.solved.length};}
+var CERTLOGO=null;function certLogo(){if(CERTLOGO)return CERTLOGO;CERTLOGO=new Promise(function(res){var im=new Image();im.onload=function(){res(im);};im.onerror=function(){res(null);};im.src="icon-512.png";});return CERTLOGO;}
+function certCanvas(){var d=certData(),W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
+  var FD='"Bricolage Grotesque","Trebuchet MS",sans-serif',FB='"Figtree",system-ui,sans-serif',GOLD="#FFD43B",G2="#E9B949";
+  var fl=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('800 60px "Bricolage Grotesque"'),document.fonts.load('600 30px "Figtree"'),document.fonts.load('700 30px "Figtree"')]).catch(function(){}):Promise.resolve();
+  return Promise.all([fl,certLogo()]).then(function(r){var logo=r[1];
+    var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#071A52");g.addColorStop(.55,"#0B2470");g.addColorStop(1,"#0A5BC0");x.fillStyle=g;x.fillRect(0,0,W,H);
+    /* Kompassrose als Wasserzeichen */
+    x.save();x.translate(W/2,H*.56);x.globalAlpha=.06;x.strokeStyle="#fff";x.lineWidth=3;
+    [430,330,230].forEach(function(rr){x.beginPath();x.arc(0,0,rr,0,Math.PI*2);x.stroke();});
+    for(var i=0;i<16;i++){x.rotate(Math.PI/8);x.beginPath();x.moveTo(0,0);x.lineTo(0,-(i%2?330:450));x.stroke();}
+    x.restore();
+    /* Rahmen */
+    x.strokeStyle=G2;x.lineWidth=6;x.strokeRect(40,40,W-80,H-80);x.lineWidth=2;x.strokeRect(58,58,W-116,H-116);
+    [[58,58],[W-58,58],[58,H-58],[W-58,H-58]].forEach(function(q){x.save();x.translate(q[0],q[1]);x.rotate(Math.PI/4);x.fillStyle=GOLD;x.fillRect(-12,-12,24,24);x.restore();});
+    /* Logo */
+    var ly=150;x.save();x.beginPath();x.arc(W/2,ly,74,0,Math.PI*2);x.fillStyle="#fff";x.fill();x.lineWidth=5;x.strokeStyle=GOLD;x.stroke();x.clip();if(logo)x.drawImage(logo,W/2-70,ly-70,140,140);x.restore();
+    x.textAlign="center";x.textBaseline="alphabetic";
+    x.fillStyle=GOLD;x.font="700 30px "+FB;spaced(x,"Z E R T I F I K A T",W/2,290);
+    x.fillStyle="#fff";x.font="800 84px "+FD;x.fillText("Kompass-Rallye",W/2,380);
+    x.fillStyle="rgba(255,255,255,.85)";x.font="500 32px "+FB;x.fillText("Hiermit bestätigen wir, dass",W/2,460);
+    var nm=d.name||"ein echter Kompass-Fan";x.fillStyle="#fff";var fs=d.name?76:60;x.font="800 "+fs+"px "+FD;while(x.measureText(nm).width>W-200&&fs>40){fs-=4;x.font="800 "+fs+"px "+FD;}x.fillText(nm,W/2,550);
+    x.strokeStyle=G2;x.lineWidth=2;x.beginPath();x.moveTo(W/2-300,578);x.lineTo(W/2+300,578);x.stroke();
+    x.fillStyle="rgba(255,255,255,.85)";x.font="500 32px "+FB;x.fillText("die Kompass-Rallye von DEIN SchiffsKompass",W/2,636);x.fillText(d.st>=ST.length?"erfolgreich abgeschlossen hat – mit dem Rang":"gemeistert hat – mit dem Rang",W/2,680);
+    /* Medaille mit Rang-Icon */
+    var my=820;x.save();x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=30;x.beginPath();x.arc(W/2,my,96,0,Math.PI*2);var mg=x.createRadialGradient(W/2-30,my-30,10,W/2,my,100);mg.addColorStop(0,"#FFE98A");mg.addColorStop(1,"#E0A21A");x.fillStyle=mg;x.fill();x.restore();
+    x.beginPath();x.arc(W/2,my,80,0,Math.PI*2);x.fillStyle="#0B2470";x.fill();
+    x.save();x.translate(W/2-54,my-54);x.scale(4.5,4.5);x.strokeStyle=GOLD;x.lineWidth=1.7;x.lineCap="round";x.lineJoin="round";try{x.stroke(new Path2D(RIC[d.r[1]]));}catch(z){}x.restore();
+    x.fillStyle=GOLD;x.font="800 70px "+FD;x.fillText(d.r[0],W/2,990);
+    /* Werte */
+    x.fillStyle="#fff";x.font="700 30px "+FB;x.fillText(d.p.toLocaleString("de-DE")+" von "+(ST.length*100).toLocaleString("de-DE")+" Seemeilen  ·  "+d.st+" von "+ST.length+" Stationen  ·  "+d.hn+(d.hn===1?" Tipp":" Tipps"),W/2,1060);
+    /* Datum, Unterschrift, Siegel */
+    x.textAlign="left";x.fillStyle="rgba(255,255,255,.75)";x.font="500 26px "+FB;x.fillText("Ausgestellt am",120,1170);x.fillStyle="#fff";x.font="700 34px "+FB;x.fillText(d.date,120,1212);
+    x.textAlign="right";x.fillStyle="rgba(255,255,255,.75)";x.font="500 26px "+FB;x.fillText("Für die Crew",W-120,1170);x.fillStyle="#fff";x.font="italic 800 32px "+FD;x.fillText("DEIN SchiffsKompass",W-120,1212);
+    seal(x,W/2,1180,64,GOLD);
+    x.textAlign="center";x.fillStyle="rgba(255,255,255,.7)";x.font="600 24px "+FB;x.fillText("www.deinschiffskompass.de",W/2,H-78);
+    return c;});
+  function spaced(x,t,cx,y){x.fillText(t,cx,y);}
+  function seal(x,cx,cy,r,col){x.save();x.translate(cx,cy);x.strokeStyle=col;x.fillStyle=col;x.lineWidth=3;x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.stroke();x.beginPath();x.arc(0,0,r-24,0,Math.PI*2);x.stroke();
+    var t="KOMPASS-RALLYE · DEIN SCHIFFSKOMPASS · ";x.font="700 11px "+FB;x.textAlign="center";var a0=-Math.PI/2,step=Math.PI*2/t.length;for(var i=0;i<t.length;i++){x.save();x.rotate(a0+i*step+Math.PI/2);x.fillText(t[i],0,-r+16);x.restore();}
+    x.beginPath();for(var k=0;k<10;k++){var rr=k%2?10:24,an=-Math.PI/2+k*Math.PI/5;x[k?"lineTo":"moveTo"](Math.cos(an)*rr,Math.sin(an)*rr);}x.closePath();x.fill();x.restore();}
+}
+function certBlob(){return certCanvas().then(function(c){return new Promise(function(res){c.toBlob(function(b){res(b);},"image/png");});});}
+function certShow(){var im=root.querySelector("#sk-certimg");if(!im)return;certCanvas().then(function(c){im.src=c.toDataURL("image/png");});}
+function certShare(){var t="Ich habe die Kompass-Rallye von DEIN SchiffsKompass geschafft – Rang: "+rank(total())+"! www.deinschiffskompass.de";
+  certBlob().then(function(b){var f=window.File?new File([b],"Zertifikat-Kompass-Rallye.png",{type:"image/png"}):null;
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:"Mein Zertifikat",text:t}).catch(function(){});
+    certSave();}).catch(function(){share();});}
+function certSave(){certBlob().then(function(b){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="Zertifikat-Kompass-Rallye.png";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1500);});}
 function share(){var t="Ich bin jetzt "+rank(total())+"! "+total()+"/"+(ST.length*100)+" Seemeilen in der Kompass-Rallye von DEIN SchiffsKompass: www.deinschiffskompass.de";
   if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){sheet('<h3>Kopiert ✅</h3><p>'+e(t)+'</p><button class="esc-btn" data-a="close">OK</button>');});}
 
@@ -4780,6 +4836,8 @@ root.addEventListener("click",function(ev){
   else if(a==="skip"){solve(cur());}
   else if(a==="cert"){closeSheet();S.view=null;save();cert();}
   else if(a==="share")share();
+  else if(a==="certshare")certShare();
+  else if(a==="certsave")certSave();
   else if(a==="reset"){closeSheet();TTS.stop();S=fresh();save();build();render();}
 });
 
