@@ -1703,7 +1703,7 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-04d"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-04e"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
@@ -3780,6 +3780,19 @@ window.KKopen=open;window.KKanswer=answer;
 .esc-prog{max-width:560px;margin:10px auto 0;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding-bottom:10px}
 .esc-prog i{height:4px;border-radius:2px;background:rgba(255,255,255,.18)}
 .esc-prog i.d{background:var(--gold)}.esc-prog i.c{background:#7fb2ff}
+.esc-rank{max-width:560px;margin:0 auto;padding:0 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font:600 13.5px var(--fb);color:#fff}
+.esc-rank b{font-weight:800;color:var(--gold)}
+.esc-rank span{font-weight:500;opacity:.8;font-size:12.5px}
+.sk-rankup{display:flex;align-items:center;gap:12px;margin:10px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#F2A30F,#FFD36B);color:#3a2600}
+.sk-rankup>span{font-size:34px;line-height:1}
+.sk-rankup small{display:block;font:800 11px var(--fb);letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.sk-rankup b{font:800 17px var(--fb)}
+.esc-ranks{list-style:none;margin:6px 0 12px;padding:0;display:flex;flex-direction:column;gap:5px}
+.esc-ranks li{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;background:rgba(127,127,127,.08);opacity:.55}
+.esc-ranks li span{font-size:20px;text-align:center}
+.esc-ranks li em{font:600 12px var(--fb);font-style:normal;opacity:.8}
+.esc-ranks li.ok{opacity:.85}
+.esc-ranks li.cur{opacity:1;outline:2px solid var(--gold)}
 /* Hero */
 .esc-hero{background:linear-gradient(170deg,var(--navy) 0%,var(--navy2) 70%,#1d5bb0 100%);color:#fff;border-radius:0 0 28px 28px;margin:0 -16px;padding:22px 20px 26px;overflow:hidden;position:relative}
 .esc-hero svg{display:block;width:100%;height:auto;margin:6px 0 10px}
@@ -4564,7 +4577,7 @@ function build(){BUILT=ST.map(function(s,i){return s.build(rng(S.seed+i*7919));}
 function bar(sub,active){
   var h='<header class="esc-bar"><div class="esc-bar-in"><div class="esc-brand"><small>'+sub+'</small><strong>Kompass-Rallye</strong></div>'+
     (S.started?'<span class="esc-chip" aria-label="Seemeilen">⚓ '+total()+' sm</span>':'')+'<button class="esc-ib" data-a="menu" aria-label="Übersicht">☰</button></div>';
-  if(S.started){h+='<div class="esc-prog" style="grid-template-columns:repeat('+ST.length+',1fr)" aria-hidden="true">';for(var i=0;i<ST.length;i++)h+='<i class="'+(isSolved(i)?'d':(i===active?'c':''))+'"></i>';h+='</div>';}
+  if(S.started){h+='<div class="esc-prog" style="grid-template-columns:repeat('+ST.length+',1fr)" aria-hidden="true">';for(var i=0;i<ST.length;i++)h+='<i class="'+(isSolved(i)?'d':(i===active?'c':''))+'"></i>';h+='</div>'+rankLine();}
   return h+'</header>';
 }
 function demoBanner(){return LIVE?'':'<div class="sk-demo">🧪 Demo-Daten. In der App stehen hier eure Live-Daten (Flotte, Crew, News, Radar).</div>';}
@@ -4659,14 +4672,14 @@ function next(i){
   solve(i);
 }
 function solve(i){
-  if(isSolved(i))return;S.solved.push(i);S.pts[i]=Math.max(0,100-spent(i));if(i<ST.length-1)S.cur=i+1;save();
+  if(isSolved(i))return;var rk0=rankIdx(total());S.solved.push(i);S.pts[i]=Math.max(0,100-spent(i));var rk1=rankIdx(total()),up=rk1>rk0?RANKS[rk1]:null;var rl=root.querySelector(".esc-rank");if(rl)rl.outerHTML=rankLine();if(i<ST.length-1)S.cur=i+1;save();
   var chipEl=root.querySelector(".esc-chip");if(chipEl)chipEl.textContent="⚓ "+total()+" sm";
   setTimeout(function(){
     if(i===ST.length-1){S.done=true;S.view=null;save();}
     var B=BUILT[i];
-    sheet('<div class="sk-stamp-big">'+ST[i].emo+'</div><h3 style="text-align:center">Stempel '+(i+1)+' von '+ST.length+'</h3><p style="text-align:center;margin:0 0 4px">'+B.done+'</p><p class="esc-small" style="text-align:center">+'+S.pts[i]+' Seemeilen</p>'+appCard(i)+
+    sheet('<div class="sk-stamp-big">'+ST[i].emo+'</div><h3 style="text-align:center">Stempel '+(i+1)+' von '+ST.length+'</h3><p style="text-align:center;margin:0 0 4px">'+B.done+'</p><p class="esc-small" style="text-align:center">+'+S.pts[i]+' Seemeilen</p>'+(up?'<div class="sk-rankup"><span>'+up[1]+'</span><div><small>Befördert!</small><b>Neuer Rang: '+up[0]+'</b></div></div>':'')+appCard(i)+
       (i<ST.length-1?'<button class="esc-btn" data-a="go" data-i="'+(i+1)+'">Weiter zu Station '+(i+2)+' ›</button>':'<button class="esc-btn gold" data-a="cert">Zum Seepass 🏅</button>'));
-    if(TTS.ok&&TTS.auto)speak([{w:"N",t:"Stempel "+(i+1)+"! "+B.done}]);
+    if(TTS.ok&&TTS.auto)speak([{w:"N",t:"Stempel "+(i+1)+"! "+B.done+(up?" Du wurdest befördert: neuer Rang "+up[0].replace(":in","")+".":"")}]);
   },600);
 }
 
@@ -4687,15 +4700,21 @@ function menu(){
     return '<li><div class="esc-emo" style="flex:0 0 40px;height:40px;font-size:20px;'+(ok?'':'filter:grayscale(1);opacity:.5')+'">'+s.emo+'</div><span><b>'+(i+1)+'. '+s.t+'</b><br><span class="esc-small">'+(ok?'✅ '+S.pts[i]+' sm':open?'Aktuell':'🔒 Noch gesperrt')+'</span></span>'+
       (open?'<button class="esc-btn line esc-mini" data-a="go" data-i="'+i+'">'+(ok?'Ansehen':'Los')+'</button>':'')+'</li>';}).join("")+'</ul>'+
     (TTS.ok?'<div class="esc-toggle"><span><b>🔊 Automatisch vorlesen</b><br><span class="esc-small">Lina liest jede Station beim Öffnen vor.</span></span><button class="esc-sw" role="switch" aria-checked="'+TTS.auto+'" aria-label="Automatisch vorlesen" data-a="autoread"></button></div>':'')+
+    '<p class="esc-label" style="margin-top:16px">Deine Ränge</p><ul class="esc-ranks">'+RANKS.map(function(r,j){var k=rankIdx(total());return '<li class="'+(j<k?'ok':j===k?'cur':'')+'"><span>'+r[1]+'</span><b>'+r[0]+'</b><em>'+(j===RANKS.length-1?'alle Stationen + '+r[2]+' sm':r[2]+' sm')+'</em></li>';}).join('')+'</ul>'+
     '<p class="esc-small">Gesamt: '+total()+' von '+(ST.length*100)+' Seemeilen</p>'+(S.done?'<button class="esc-btn gold" data-a="cert">Seepass ansehen 🏅</button>':'')+
     '<button class="esc-btn line" data-a="reset" style="margin-top:10px">Neu starten</button>';sheet(h);
 }
-function rank(p){var m=ST.length*100;return p>=m*.9?"Kompass-Kapitän:in":p>=m*.7?"Kompass-Offizier:in":p>=m*.4?"Kompass-Navigator:in":"Kompass-Leichtmatros:e";}
+var RANKS=[["Landratte","🏖️",0],["Moses","🧽",100],["Leichtmatros:in","🪢",200],["Matros:in","⚓",350],["Navigator:in","🧭",500],["Offizier:in","🎖️",650],["Erste:r Offizier:in","⭐",800],["Kapitän:in","🧑‍✈️",900]];
+function rankIdx(p){var k=0;for(var j=0;j<RANKS.length;j++)if(p>=RANKS[j][2])k=j;if(k===RANKS.length-1&&S.solved.length<ST.length)k--;return k;}
+function rank(p){var r=RANKS[rankIdx(p)];return r[1]+" "+r[0];}
+function rankLine(){var p=total(),k=rankIdx(p),r=RANKS[k],n=RANKS[k+1],rest;
+  if(!n)rest="Höchster Rang erreicht!";else if(k+1===RANKS.length-1&&p>=n[2])rest="Alle Stationen schaffen → "+n[0];else rest="noch "+(n[2]-p)+" sm bis "+n[0]+(k+1===RANKS.length-1?" (alle Stationen)":"");
+  return '<div class="esc-rank" aria-label="Dein Rang">'+r[1]+' Rang: <b>'+r[0]+'</b><span>'+rest+'</span></div>';}
 function cert(){
   TTS.stop();SEGS=[];var p=total(),hn=S.hints.reduce(function(a,b){return a+(b||0);},0);
   root.innerHTML=bar("Rallye geschafft",-1)+'<main class="esc-wrap"><div class="esc-cert"><div class="top"><small>SEEPASS</small><h3>Kompass-Kenner:in</h3></div>'+
     '<div class="sk-pass">'+ST.map(function(s,i){return '<div class="'+(isSolved(i)?'ok':'')+'"><span>'+s.emo+'</span><small>'+s.t+'</small></div>';}).join("")+'</div>'+
-    '<div class="rank">🏅 '+rank(p)+'</div><div class="stats"><div><strong>'+p+'</strong><span class="esc-small">von '+(ST.length*100)+' sm</span></div><div><strong>'+hn+'</strong><span class="esc-small">Tipps</span></div></div></div>'+
+    '<div class="rank">'+rank(p)+'</div><div class="stats"><div><strong>'+p+'</strong><span class="esc-small">von '+(ST.length*100)+' sm</span></div><div><strong>'+hn+'</strong><span class="esc-small">Tipps</span></div></div></div>'+
     '<p class="esc-label" style="margin-top:20px">Jetzt richtig loslegen</p>'+appCard(idx("alarm"))+appCard(idx("packliste"))+appCard(idx("fragen"))+
     '<p class="esc-legal">Alle Angaben ohne Gewähr.</p>'+
     '<div class="esc-dock"><div><button class="esc-btn line" data-a="reset">Nochmal</button><button class="esc-btn gold" data-a="share">Teilen</button></div></div>';
