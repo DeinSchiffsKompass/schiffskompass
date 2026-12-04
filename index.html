@@ -697,7 +697,7 @@ if(!red&&C.length>1)setInterval(function(){if(document.hidden||!vis||Date.now()<
   <div class="card">
     <h2 style="font:800 20px var(--display);color:var(--ink);margin:0 0 6px">Lieber auf Papier?</h2>
     <p style="font-size:16px;margin:0">Die komplette Packliste als A4-PDF – zum Ausdrucken und Abhaken mit dem Stift.</p>
-    <div class="bkbtns"><a class="cta" href="downloads/packliste-dein-schiffskompass.pdf" download="Packliste-DEIN-SchiffsKompass.pdf">Packliste als PDF herunterladen</a></div>
+    <div class="bkbtns"><a class="cta" id="pkdl" href="downloads/packliste-dein-schiffskompass.pdf" target="_blank" rel="noopener" download="Packliste-DEIN-SchiffsKompass.pdf">Packliste als PDF herunterladen</a></div>
     <p class="hint">Gemeinsam mit unserer Community entwickelt. Angaben ohne Gewähr – was an Bord erlaubt ist, steht in den Reiseinformationen von TUI Cruises.</p>
   </div>
 </div></div>
@@ -1703,7 +1703,7 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-04b"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-04c"; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
@@ -3532,6 +3532,7 @@ function printList(){var pr=document.getElementById("pkprint");if(!pr){pr=docume
  var tw=SEC.reduce(function(a,b){return a+b[1]},0),col=["","",""],ci=0,acc=0;SEC.forEach(function(x){if(ci<2&&acc>0&&acc+x[1]/2>tw/3*(ci+1))ci++;col[ci]+=x[0];acc+=x[1]});h+=col.map(function(c){return'<div class="col">'+c+'</div>'}).join("");
  h+='</div><p class="foot">DEIN SchiffsKompass · www.deinschiffskompass.de · Gemeinsam mit unserer Community entwickelt</p>';pr.innerHTML=h;document.documentElement.classList.add("pkprinting");
  function done(){document.documentElement.classList.remove("pkprinting");window.removeEventListener("afterprint",done)}window.addEventListener("afterprint",done);setTimeout(function(){window.print()},50);window.addEventListener("focus",function f(){setTimeout(done,800);window.removeEventListener("focus",f)})}
+(function(){var dl=document.getElementById("pkdl");if(!dl)return;dl.addEventListener("click",function(e){var sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;if(!sa||!navigator.share||!window.File)return;e.preventDefault();var t=dl.textContent;dl.textContent="PDF wird vorbereitet …";fetch(dl.getAttribute("href")).then(function(r){return r.blob()}).then(function(b){var f=new File([b],"Packliste-DEIN-SchiffsKompass.pdf",{type:"application/pdf"});dl.textContent=t;if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:"Packliste – DEIN SchiffsKompass"}).catch(function(){});window.open(dl.href,"_blank","noopener")}).catch(function(){dl.textContent=t;window.open(dl.href,"_blank","noopener")})})})();
 window.SKpackStatus=function(){var t=0,d=0;if(!ST.cfg)return null;P.S.forEach(function(s){var L=items(s);if(!L)return;vis(L).forEach(function(x){t++;if(ST.done[x.id])d++})});return{t:t,d:d}};
 window.addEventListener("storage",function(e){if(e.key===K){ST=ld();ST.done=ST.done||{};ST.hid=ST.hid||{};ST.own=ST.own||[];render()}});
 window.addEventListener("hashchange",function(){if(location.hash==="#packliste"){var n=ld();ST.done=n.done||{};render()}});
