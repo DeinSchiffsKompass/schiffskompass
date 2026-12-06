@@ -1,0 +1,29 @@
+{
+  "stand": "2026-12-06T12:15+01:00",
+  "gruppen": [
+    {
+      "id": "woche",
+      "titel": "Angebote der Woche",
+      "info": "Jeden Dienstag neu, buchbar bis Montag, 23:59 Uhr – solange das Kontingent reicht.",
+      "von": "2026-12-01T09:00:00+01:00",
+      "bis": "2026-12-07T23:59:59+01:00",
+      "reisen": [
+        {"schiff": "Mein Schiff 2", "naechte": 14, "route": "Karibische Inseln", "hafen": "ab/bis La Romana", "start": "2027-02-19", "ende": "2027-03-05", "preis": 2699, "kabine": "Innenkabine", "flug": true, "tarif": "PUR"},
+        {"schiff": "Mein Schiff Relax", "naechte": 7, "route": "Kanaren mit Madeira", "hafen": "ab/bis Las Palmas", "start": "2027-01-31", "ende": "2027-02-07", "preis": 899, "kabine": "Außenkabine", "flug": false, "flugpreis": 1469, "tarif": "PUR"},
+        {"schiff": "Mein Schiff 1", "naechte": 17, "route": "Auszeit auf dem Atlantik", "hafen": "ab La Romana, bis Palma", "start": "2027-04-09", "ende": "2027-04-26", "preis": 2199, "kabine": "Innenkabine", "flug": true, "tarif": "PLUS"}
+      ]
+    },
+    {
+      "id": "wochenende",
+      "titel": "Wochenendangebote",
+      "info": "Jede Woche neu, nur von Freitag bis Montag, 23:59 Uhr – solange das Kontingent reicht.",
+      "von": "2026-12-04T09:00:00+01:00",
+      "bis": "2026-12-07T23:59:59+01:00",
+      "reisen": [
+        {"schiff": "Mein Schiff 5", "naechte": 14, "route": "Karibische Inselwelten", "hafen": "ab/bis La Romana", "start": "2027-03-03", "ende": "2027-03-17", "preis": 3399, "kabine": "Balkonkabine", "flug": true, "tarif": "PUR"},
+        {"schiff": "Mein Schiff 2", "naechte": 14, "route": "Karibische Inseln", "hafen": "ab/bis La Romana", "start": "2027-03-05", "ende": "2027-03-19", "preis": 2699, "kabine": "Innenkabine", "flug": true, "tarif": "PUR"},
+        {"schiff": "Mein Schiff Relax", "naechte": 7, "route": "Kanaren mit Madeira", "hafen": "ab/bis Las Palmas", "start": "2027-02-21", "ende": "2027-02-28", "preis": 799, "kabine": "Innenkabine", "flug": false, "flugpreis": 1369, "tarif": "PUR"}
+      ]
+    }
+  ]
+}
