@@ -2057,7 +2057,7 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-07zw";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-07zx";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
@@ -3710,7 +3710,7 @@ function place(){if(!curA)return;var r=curA.getBoundingClientRect(),h=hd.getBoun
 function open(a){var m=a.getAttribute("data-m");if(cur===m){close();return}close();cur=m;curA=a;a.classList.add("open");a.setAttribute("aria-expanded","true");dd.innerHTML="";
  function mk(it,par){var b=document.createElement("a");b.textContent=it[0];if(it[2]==="kw"){var kw=document.createElement("span");kw.className="kwic";kw.setAttribute("aria-hidden","true");kw.innerHTML="<small>KW</small><b>"+(window.SKkw?window.SKkw():"")+"</b>";b.insertBefore(kw,b.firstChild)}else if(it[2]&&window.KFicon){try{b.insertBefore(window.KFicon(it[2]),b.firstChild)}catch(x){}}if(it[3]){var nb=document.createElement("span");nb.className="nb";nb.textContent=it[3];b.appendChild(nb)}b.setAttribute("role","menuitem");
   if(it[1]&&it[1].sub){var box=document.createElement("div");box.className="navsubl";box.hidden=true;it[1].sub.forEach(function(x){mk(x,box)});b.href="#";b.className="navsub";var sbt=document.createElement("small");sbt.className="nsh";sbt.textContent=it[1].sub.length+" Reisearten – tippe zum Aufklappen";b.appendChild(sbt);b.setAttribute("aria-expanded","false");var cv=document.createElement("span");cv.className="cv";cv.setAttribute("aria-hidden","true");b.appendChild(cv);
-   b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var o=box.hidden;box.hidden=!o;b.setAttribute("aria-expanded",String(o));if(o)setTimeout(function(){var r=box.getBoundingClientRect(),d=dd.getBoundingClientRect();if(r.bottom>d.bottom)dd.scrollTop+=r.bottom-d.bottom+8},30)});par.appendChild(b);par.appendChild(box);return}
+   b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var o=box.hidden;box.hidden=!o;b.setAttribute("aria-expanded",String(o));sbt.textContent=it[1].sub.length+" Reisearten – tippe zum "+(o?"Zuklappen":"Aufklappen");if(o)setTimeout(function(){var r=box.getBoundingClientRect(),d=dd.getBoundingClientRect();if(r.bottom>d.bottom)dd.scrollTop+=r.bottom-d.bottom+8},30)});par.appendChild(b);par.appendChild(box);return}
   if(typeof it[1]==="string"){b.href=it[1];if(/^https/.test(it[1])){b.target="_blank";b.rel="noopener"}b.addEventListener("click",close)}
   else{b.href="#";b.addEventListener("click",function(e){e.preventDefault();close();it[1]()})}par.appendChild(b)}
  M[m]().forEach(function(it){if(it[1]===null){var hh=document.createElement("div");hh.className="navh";hh.textContent=it[0];dd.appendChild(hh);return}mk(it,dd)});dd.classList.add("on");place()}
