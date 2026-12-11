@@ -119,7 +119,7 @@ const WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
 const base=n=>n.split(" (")[0];
 const fmtE=n=>n.toLocaleString("de-DE")+" €";
 let rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-let homeCode="FRA";try{homeCode=localStorage.getItem("rg-home")||"FRA"}catch(e){}
+let homeCode="FRA";
 
 /* ---------- Globus-Zeichnung (wie Startseite: d3-geo + WebGL-Satellitenbild) ---------- */
 const proj=d3.geoOrthographic().clipAngle(90).precision(.25),path=d3.geoPath(proj,ctx);
@@ -288,15 +288,14 @@ function renderDays(){$("days").innerHTML=P.days.map((d,i)=>'<button type="butto
   [...$("days").children].forEach((e,i)=>{e.querySelector("small").textContent="Tag "+(i+1)+" · "+P.days[i].lbl;e.querySelector("span").textContent=P.days[i].t;
     e.onclick=()=>{const cr=PH.find(q=>q.id==="cruise");T=cr.t0+(i+.5)/(P.N+.55)*cr.d;lastDay=-2;dirty=true;setPlay(false)}})}
 function renderInfo(){const r=P.r,dd=s=>{const d=new Date(s+"T12:00:00");return String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear()};
-  const box=$("info");box.innerHTML='<h2></h2><p class="sub"></p><dl></dl><p class="price"></p><p style="margin:14px 0"><a class="btn" target="_blank" rel="noopener">Reiseroute ansehen →</a></p><label class="sel" for="home">Abflughafen für die Animation<select id="home"></select></label>';
+  const box=$("info");box.innerHTML='<h2></h2><p class="sub"></p><dl></dl><p class="price"></p><p style="margin:14px 0"><a class="btn" target="_blank" rel="noopener">Reiseroute ansehen →</a></p>';
   box.querySelector("h2").textContent=r.schiff;box.querySelector(".sub").textContent=r.naechte+" Nächte · "+r.route;
   const rows=[["Hafen",r.hafen],["Reisezeit",dd(r.start)+" – "+dd(r.ende)],["Kabine",r.kabine],["Tarif",r.tarif],["Reisecode",r.code]];
   if(r.flugpreis)rows.splice(3,0,["Mit Flug ab",fmtE(r.flugpreis)]);else if(r.flug)rows.splice(3,0,["Flug","inklusive"]);
   box.querySelector("dl").innerHTML=rows.map(()=>"<dt></dt><dd></dd>").join("");const cells=box.querySelectorAll("dt,dd");rows.forEach((x,i)=>{cells[2*i].textContent=x[0];cells[2*i+1].textContent=x[1]});
   const pr=box.querySelector(".price");pr.textContent="ab "+fmtE(r.preis)+" ";const sm=document.createElement("small");sm.textContent="p. P.";pr.appendChild(sm);
   const a=box.querySelector("a");if(r.link)a.href=r.link;else a.parentNode.hidden=true;
-  const sel=$("home");sel.innerHTML=HOMES.map(h=>"<option></option>").join("");[...sel.options].forEach((o,i)=>{o.value=HOMES[i][0];o.textContent=HOMES[i][1]+" ("+HOMES[i][0]+")"});sel.value=P.home[0];
-  sel.disabled=!(P.flyOut||P.flyBack);sel.onchange=()=>{homeCode=sel.value;try{localStorage.setItem("rg-home",homeCode)}catch(e){}open(trip,true)}}
+}
 function renderList(){const L=$("list");let html="",g="";DATA.reisen.forEach((r,i)=>{if(r.gruppe!==g){g=r.gruppe;html+="<h3></h3>"}html+='<button type="button" class="trip" data-i="'+i+'"><b></b><span></span></button>'});L.innerHTML=html;
   let k=0;g="";DATA.reisen.forEach((r,i)=>{if(r.gruppe!==g){g=r.gruppe;L.querySelectorAll("h3")[k++].textContent=r.gruppentitel||r.gruppe}
     const b=L.querySelector('[data-i="'+i+'"]');b.querySelector("b").textContent=r.schiff+" · "+r.naechte+" Nächte";

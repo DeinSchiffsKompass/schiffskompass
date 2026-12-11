@@ -88,7 +88,7 @@ function create(stage){
     return Math.max(.82,Math.min(60,Math.min((W/2-pad)/(R0*mx),(H/2-OY-pad)/(R0*my))))}
   function lerpView(a,b,e,bump){var c=d3.geoInterpolate(a.c,b.c)(e),lz=Math.log(a.z)+(Math.log(b.z)-Math.log(a.z))*e;if(bump)lz=Math.min(lz,lz*(1-Math.sin(Math.PI*e))+Math.log(bump)*Math.sin(Math.PI*e));return{c:c,z:Math.exp(lz)}}
 
-  var P=null,T=0,playing=false,dirty=true,last=0,PH=[],TOTAL=1,views={},endCb=null,raf=0;
+  var dayCb=null,lastDayCb=-9;var P=null,T=0,playing=false,dirty=true,last=0,PH=[],TOTAL=1,views={},endCb=null,raf=0;
   function prep(r){
     var legs=r.legs.map(function(l){var s=chaikin(l,3),cum=[0];for(var i=1;i<s.length;i++)cum.push(cum[i-1]+d3.geoDistance(s[i-1],s[i]));return{pts:s,cum:cum,len:cum[cum.length-1]}});
     var visits=[];r.tage.forEach(function(t,i){if(t==="Seetag")return;var v=visits[visits.length-1];if(v&&v.name===t&&v.last===i-1)v.last=i;else visits.push({name:t,first:i,last:i})});
@@ -167,6 +167,7 @@ function create(stage){
     else if(s.ph==="cruise"){var d=P.days[s.day],sh=s.ship;b="Tag "+(s.day+1)+" · "+d.lbl+" · "+(d.t==="Seetag"?"Seetag":base(d.t));m=sh&&!sh.port?"Unterwegs nach "+base(P.visits[sh.leg+1].name):(s.day===0?"Leinen los am Abend":s.day===P.N?"Ankunft, Ausschiffung":"Liegezeit im Hafen")}
     else if(s.ph==="up"||s.ph==="back"){b="Rückflug nach Deutschland";m=Math.round(k2).toLocaleString("de-DE")+" km · "+hrs(k2)}
     else{b=r.naechte+" Nächte · "+Object.keys(r.ports).map(base).filter(function(v,i,a){return a.indexOf(v)===i}).length+" Häfen";m=r.schiff}
+    var dd=s.ph==="cruise"?s.day:(["intro","out","in"].indexOf(s.ph)>=0?-1:P.N+1);if(dd!==lastDayCb){lastDayCb=dd;if(dayCb)try{dayCb(dd)}catch(e){}}
     var key=b+"|"+m;if(key!==lastCap){lastCap=key;capB.textContent=b;capS.textContent=m;capS.hidden=!m}}
   function frame(ts){raf=0;var dt=last?Math.min(.1,(ts-last)/1000):0;last=ts;if(!P)return;size();if(!W)return;
     if(playing&&vis&&!document.hidden){T+=dt;if(T>=TOTAL){T=TOTAL-.001;playing=false;var cb=endCb;endCb=null;if(cb)setTimeout(cb,600)}dirty=true}
@@ -175,7 +176,7 @@ function create(stage){
   function kick(){if(!raf)raf=requestAnimationFrame(frame)}
   var rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
   return{
-    play:function(r,onEnd){var me=this;endCb=null;playing=false;
+    play:function(r,onEnd,onDay){var me=this;endCb=null;playing=false;dayCb=onDay||null;lastDayCb=-9;
       deps().then(function(){var t=prepare(r);if(!t)throw new Error("route");P=prep(t);size();buildViews();lastCap="";
         if(rm){T=TOTAL-.01;dirty=true;kick();if(onEnd)setTimeout(onEnd,8000);return}
         T=0;last=0;endCb=onEnd||null;playing=true;dirty=true;kick()}).catch(function(){stage.classList.add("rgfail");if(onEnd)setTimeout(onEnd,8000)})},
