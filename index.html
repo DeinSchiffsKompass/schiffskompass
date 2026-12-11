@@ -76,6 +76,7 @@ html.skscr *,html.skscr *::before,html.skscr *::after{animation-play-state:pause
    Zum Freigeben für alle: AN auf false setzen. Gespeichert ist nur der SHA-256-Wert des Passworts. Kein echter Zugriffsschutz. */
 (function(){var AN=true,H="32113d895061aec23bee59d50ca88b6713e0688659510cc25ed8c63576ed2b2f",K="skTester";if(!AN)return;
 function ok(){try{return localStorage.getItem(K)===H.slice(0,16)}catch(e){return false}}
+try{if(/[?&]abmelden\b/.test(location.search)){localStorage.removeItem(K);history.replaceState(null,"",location.pathname+location.hash)}}catch(e){}
 function set(){try{localStorage.setItem(K,H.slice(0,16))}catch(e){}}
 var HL="c2772ecac65bef96654af5577a61e46930fc9f7e18dae10d1efae7b000bf97f4";function hash(t){try{return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return(x<16?"0":"")+x.toString(16)}).join("")})}catch(e){return Promise.resolve("")}}
 if(ok())return;var free=false,de=document.documentElement;de.classList.add("uclock");
@@ -2426,7 +2427,7 @@ window.SKbadge=function(label){var e=window.SKBADGE[label];if(!e)return"";var t=
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-11zc";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-11zd";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
