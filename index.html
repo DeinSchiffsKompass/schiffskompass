@@ -113,7 +113,7 @@ function show(){if(free||document.getElementById("uc"))return;var d=document.cre
   set();free=true;i.blur();d.classList.remove("open");/* Vorhang zu … */
   setTimeout(function(){d.querySelector(".card").style.opacity="0";d.querySelector(".bg").style.opacity="0";de.classList.remove("uclock");
    setTimeout(function(){d.classList.add("open");/* … und auf: die Seite erscheint */setTimeout(function(){d.remove()},1400)},350)},1350)})}}
-try{var q=new URLSearchParams(location.search).get("test");if(q)hash(q).then(function(h){if(h===H){set();free=true;de.classList.remove("uclock");var d=document.getElementById("uc");if(d)d.remove()}})}catch(e){}
+try{var q=new URLSearchParams(location.search).get("test");if(q){try{q=q.normalize("NFKC")}catch(x){}q=q.replace(/[\u2010-\u2015\u2212\u00AD]/g,"-").replace(/[\s\u200B-\u200D\uFEFF]+/g,"");Promise.all([hash(q),hash(q.toLowerCase())]).then(function(hs){if(hs[0]===H||hs[1]===HL){set();free=true;de.classList.remove("uclock");var d=document.getElementById("uc");if(d)d.remove();try{history.replaceState(null,"",location.pathname+location.hash)}catch(x){}}})}}catch(e){}
 if(document.body)show();else document.addEventListener("DOMContentLoaded",show)})();
 </script>
 </head><body>
@@ -2432,7 +2432,7 @@ window.SKbadge=function(label){var e=window.SKBADGE[label];if(!e)return"";var t=
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-11ze";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-11zf";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
