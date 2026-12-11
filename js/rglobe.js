@@ -13,7 +13,7 @@ function loadImg(src,cb){var im=new Image();im.onload=function(){cb(im)};im.src=
 var texWait=[];function onTex(cb){if(IMG.length)cb(IMG[IMG.length-1]);texWait.push(cb)}
 loadImg("img/globus/erde-2048.jpg",function(a){IMG.push(a);texWait.forEach(function(f){f(a)});if(!(window.innerWidth<500)){loadImg("img/globus/erde-4096.jpg",function(b){IMG.push(b);texWait.forEach(function(f){f(b)})})}});
 
-var HOME=["FRA","Frankfurt",8.57,50.03];
+var HOME=["FRA","Deutschland",8.57,50.03];
 var AIR={"La Romana":[-68.91,18.45,"La Romana"],"Las Palmas":[-15.39,27.93,"Gran Canaria"],"Palma":[2.74,39.55,"Palma"],"Santa Cruz":[-16.34,28.48,"Teneriffa"],"Montego Bay":[-77.91,18.5,"Montego Bay"],"Bridgetown":[-59.49,13.07,"Barbados"],"Heraklion":[25.18,35.34,"Heraklion"],"Leixões":[-8.68,41.24,"Porto"],"Triest":[13.47,45.83,"Triest"],"Singapur":[103.99,1.36,"Singapur"]};
 var DE_PORTS=["Hamburg","Kiel","Warnemünde","Bremerhaven"];
 var WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
@@ -88,7 +88,7 @@ function create(stage){
     return Math.max(.82,Math.min(60,Math.min((W/2-pad)/(R0*mx),(H/2-OY-pad)/(R0*my))))}
   function lerpView(a,b,e,bump){var c=d3.geoInterpolate(a.c,b.c)(e),lz=Math.log(a.z)+(Math.log(b.z)-Math.log(a.z))*e;if(bump)lz=Math.min(lz,lz*(1-Math.sin(Math.PI*e))+Math.log(bump)*Math.sin(Math.PI*e));return{c:c,z:Math.exp(lz)}}
 
-  var dayCb=null,lastDayCb=-9;var P=null,T=0,playing=false,dirty=true,last=0,PH=[],TOTAL=1,views={},endCb=null,raf=0;
+  var dayCb=null,lastDayCb=-9,nod=false;var P=null,T=0,playing=false,dirty=true,last=0,PH=[],TOTAL=1,views={},endCb=null,raf=0;
   function prep(r){
     var legs=r.legs.map(function(l){var s=chaikin(l,3),cum=[0];for(var i=1;i<s.length;i++)cum.push(cum[i-1]+d3.geoDistance(s[i-1],s[i]));return{pts:s,cum:cum,len:cum[cum.length-1]}});
     var visits=[];r.tage.forEach(function(t,i){if(t==="Seetag")return;var v=visits[visits.length-1];if(v&&v.name===t&&v.last===i-1)v.last=i;else visits.push({name:t,first:i,last:i})});
@@ -164,7 +164,7 @@ function create(stage){
     if(s.ph==="intro"){b=P.flyOut?"Abflug ab Deutschland":"Start in "+base(P.first);m=P.flyOut?"Flug nach "+an(P.first)+" · "+hrs(k1):"Anreise mit Bahn oder Auto"}
     else if(s.ph==="out"){b="Flug nach "+an(P.first);m=Math.round(k1).toLocaleString("de-DE")+" km · "+hrs(k1)}
     else if(s.ph==="in"){b="Einschiffung in "+base(P.first);m=r.schiff+" · "+r.naechte+" Nächte"}
-    else if(s.ph==="cruise"){var d=P.days[s.day],sh=s.ship;b="Tag "+(s.day+1)+" · "+d.lbl+" · "+(d.t==="Seetag"?"Seetag":base(d.t));m=sh&&!sh.port?"Unterwegs nach "+base(P.visits[sh.leg+1].name):(s.day===0?"Leinen los am Abend":s.day===P.N?"Ankunft, Ausschiffung":"Liegezeit im Hafen")}
+    else if(s.ph==="cruise"){var d=P.days[s.day],sh=s.ship;if(nod&&sh&&sh.port&&d.t==="Seetag")d={t:sh.port};b=nod?(sh&&!sh.port?"Auf See":base(sh?sh.port:d.t)):"Tag "+(s.day+1)+" · "+d.lbl+" · "+(d.t==="Seetag"?"Seetag":base(d.t));m=sh&&!sh.port?"Unterwegs nach "+base(P.visits[sh.leg+1].name):(s.day===0?"Leinen los am Abend":s.day===P.N?"Ankunft, Ausschiffung":"Liegezeit im Hafen")}
     else if(s.ph==="up"||s.ph==="back"){b="Rückflug nach Deutschland";m=Math.round(k2).toLocaleString("de-DE")+" km · "+hrs(k2)}
     else{b=r.naechte+" Nächte · "+Object.keys(r.ports).map(base).filter(function(v,i,a){return a.indexOf(v)===i}).length+" Häfen";m=r.schiff}
     var dd=s.ph==="cruise"?s.day:(["intro","out","in"].indexOf(s.ph)>=0?-1:P.N+1);if(dd!==lastDayCb){lastDayCb=dd;if(dayCb)try{dayCb(dd)}catch(e){}}
@@ -176,7 +176,7 @@ function create(stage){
   function kick(){if(!raf)raf=requestAnimationFrame(frame)}
   var rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
   return{
-    play:function(r,onEnd,onDay){var me=this;endCb=null;playing=false;dayCb=onDay||null;lastDayCb=-9;
+    play:function(r,onEnd,onDay,opt){var me=this;endCb=null;playing=false;dayCb=onDay||null;lastDayCb=-9;nod=!!(opt&&opt.nodates);
       deps().then(function(){var t=prepare(r);if(!t)throw new Error("route");P=prep(t);size();buildViews();lastCap="";
         if(rm){T=TOTAL-.01;dirty=true;kick();if(onEnd)setTimeout(onEnd,8000);return}
         T=0;last=0;endCb=onEnd||null;playing=true;dirty=true;kick()}).catch(function(){stage.classList.add("rgfail");if(onEnd)setTimeout(onEnd,8000)})},
