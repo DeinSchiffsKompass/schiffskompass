@@ -33,20 +33,44 @@ function make(ship,cab,data){
  /* ---------- Szene 1: Seitenansicht ---------- */
  var s1=el("g",{},svg);
  el("rect",{x:-3000,y:-3000,width:7000,height:3460,fill:"url(#"+uid+"sky)"},s1);el("rect",{x:-3000,y:460,width:7000,height:3000,fill:"url(#"+uid+"sea)"},s1);
- var wl=455,dh=Math.min(24,320/top),L0=80,L1=930;function yd(d){return wl-dh*(d-1)}
- var hullTop=yd(5),topY=yd(top+1),supL=L0+120,supR=L1-40;
- var hull="M"+(L0+40)+" "+(wl+22)+" C "+(L0+12)+" "+(wl+5)+" "+(L0-8)+" "+(hullTop+40)+" "+(L0-14)+" "+hullTop+" L "+(L1-6)+" "+hullTop+" L "+L1+" "+(wl-6)+" L "+(L1-18)+" "+(wl+22)+" Z";
- var sup="M"+(L0+10)+" "+hullTop+" L "+(supL-60)+" "+yd(9)+" L "+(supL-30)+" "+yd(top-1)+" L "+supL+" "+topY+" L "+(supR-90)+" "+topY+" L "+(supR-90)+" "+yd(top-1)+" L "+(supR-40)+" "+yd(top-1)+" L "+(supR-40)+" "+yd(top-3)+" L "+supR+" "+yd(top-3)+" L "+supR+" "+yd(top-5)+" L "+(L1-14)+" "+yd(top-5)+" L "+(L1-6)+" "+hullTop+" Z";
+ var wl=455,dh=Math.min(22,300/top),L0=70,L1=935;function yd(d){return wl-dh*(d-1)}
+ var topY=yd(top+1),md=yd(6);
+ function P(a){return a.map(function(q){return q.join(" ")}).join(" ")}
+ /* Rumpf: weiß, gebogener Steven am Bug (links), leicht geneigter Spiegel am Heck */
+ var hull=P([["M",L0,md-6],["C",L0+18,md+60,L0+40,wl-30,L0+70,wl],["L",L1-12,wl],["L",L1,md],["Z"]]);
+ /* Aufbau: Brückenfront vorne, gestufte Terrassen achtern */
+ var fx0=L0+78,bri=yd(top-2),hi=yd(top-1);
+ var sup=P([["M",L0+36,md],["L",fx0,md],["L",fx0+10,bri],["L",fx0+40,hi],["L",fx0+70,topY],["L",L1-150,topY],["L",L1-150,yd(top)],["L",L1-110,yd(top)],["L",L1-110,yd(top-2)],["L",L1-70,yd(top-2)],["L",L1-70,yd(top-4)],["L",L1-34,yd(top-4)],["L",L1-34,yd(top-6)],["L",L1-6,yd(top-6)],["L",L1-4,md],["Z"]]);
  el("clipPath",{id:uid+"ship"},defs).appendChild(el("path",{d:hull+" "+sup}));
- el("path",{d:sup,fill:"#FFFFFF",stroke:"#B9C8DA","stroke-width":1.5},s1);
- el("path",{d:hull,fill:"#FFFFFF",stroke:"#B9C8DA","stroke-width":1.5},s1);
- el("path",{d:"M"+(L0+30)+" "+(wl+10)+" L "+(L1-10)+" "+(wl+10)+" L "+(L1-14)+" "+(wl+22)+" L "+(L0+46)+" "+(wl+22)+" Z",fill:"#0B2A72"},s1);
- el("path",{d:"M"+(L0+20)+" "+(wl-6)+" C "+(L0+260)+" "+(wl-26)+" "+(L0+420)+" "+(wl+6)+" "+(L1-8)+" "+(wl-14),fill:"none",stroke:"#2F8FEA","stroke-width":5,"stroke-linecap":"round"},s1);
+ var gs=el("linearGradient",{id:uid+"wh",x1:0,y1:0,x2:0,y2:1},defs);el("stop",{offset:0,"stop-color":"#FFFFFF"},gs);el("stop",{offset:1,"stop-color":"#E7EEF6"},gs);
+ el("path",{d:sup,fill:"url(#"+uid+"wh)",stroke:"#AFC0D4","stroke-width":1.2},s1);
+ el("path",{d:hull,fill:"url(#"+uid+"wh)",stroke:"#AFC0D4","stroke-width":1.2},s1);
  var gw=el("g",{"clip-path":"url(#"+uid+"ship)"},s1);
- for(var d=3;d<=top;d++){var y=yd(d)+dh*.28,bal=d>=6&&d<=top-4;for(var x=L0+30;x<L1-20;x+=bal?9:14){el("rect",{x:x,y:y,width:bal?6:5,height:dh*(bal?.5:.32),rx:1,fill:bal?"#3C5C86":"#5E7FA6",opacity:bal?.85:.7},gw)}}
- for(var x=L0+230;x<L1-180;x+=34)el("rect",{x:x,y:yd(5)+2,width:28,height:dh*.7,rx:dh*.3,fill:"#F28C28",stroke:"#C96A12","stroke-width":1},s1);
- el("rect",{x:supL-26,y:yd(top-1)+3,width:70,height:dh*.45,fill:"#0B2A72",rx:2},s1);
- var fx=L1-260;el("path",{d:"M"+fx+" "+topY+" L "+(fx+10)+" "+(topY-48)+" L "+(fx+72)+" "+(topY-48)+" L "+(fx+84)+" "+topY+" Z",fill:"#0B2A72"},s1);el("rect",{x:fx+12,y:topY-40,width:58,height:9,fill:"#2F8FEA"},s1);
+ /* durchgehende Balkonreihen mit Glasbrüstung und Trennwänden */
+ var bx0=fx0+26,bx1=L1-20;
+ for(var d=6;d<=top-3;d++){var y=yd(d)-dh+dh*.18,h=dh*.64,xe=d>=top-6?Math.min(bx1,L1-40-(d-(top-6))*20):bx1,xs0=bx0+Math.max(0,d-(top-5))*14;
+  el("rect",{x:xs0,y:y,width:xe-xs0,height:h,fill:"#2E4F7A"},gw);el("rect",{x:xs0,y:y+h*.55,width:xe-xs0,height:h*.45,fill:"#6F93BD",opacity:.9},gw);
+  for(var x=xs0;x<xe;x+=8.5)el("rect",{x:x,y:y,width:1.4,height:h,fill:"#FFFFFF"},gw)}
+ /* Rumpffenster Deck 2–4 */
+ for(var d=2;d<=4;d++)for(var x=L0+90;x<L1-30;x+=11)el("circle",{cx:x,cy:yd(d)-dh*.5,r:dh*.14,fill:"#4E6E96"},gw);
+ /* Rettungsboote auf Deck 5 */
+ for(var x=L0+250;x<L1-260;x+=30){el("rect",{x:x,y:md-dh*.2,width:25,height:dh*.95,rx:dh*.45,fill:"#F58A1F",stroke:"#C76A10","stroke-width":1},s1);el("rect",{x:x+3,y:md-dh*.2,width:19,height:dh*.3,rx:dh*.15,fill:"#FFFFFF",opacity:.9},s1)}
+ /* Brücke mit Nock */
+ el("rect",{x:fx0+6,y:bri-dh*.85,width:96,height:dh*.5,fill:"#0B2A72",rx:2},s1);el("path",{d:P([["M",fx0+2,bri-dh*.95],["L",fx0-18,bri-dh*.95],["L",fx0-18,bri-dh*.3],["L",fx0+6,bri-dh*.3],["Z"]]),fill:"#FFFFFF",stroke:"#AFC0D4"},s1);
+ /* verglaste Lounge ganz oben vorne */
+ el("path",{d:P([["M",fx0+44,hi],["L",fx0+72,topY+2],["L",fx0+190,topY+2],["L",fx0+190,hi],["Z"]]),fill:"#5D86B8",opacity:.85},s1);
+ /* Lackierung: dunkelblauer Wasserpass und blaue Welle zum Heck */
+ el("path",{d:P([["M",L0+58,wl-9],["L",L1-11,wl-9],["L",L1-12,wl],["L",L0+70,wl],["Z"]]),fill:"#0B2A72"},s1);
+ el("path",{d:P([["M",L0+120,wl-14],["C",L0+380,wl-20,L1-260,wl-40,L1-4,md+6],["L",L1-6,md+30],["C",L1-280,wl-24,L0+400,wl-8,L0+140,wl-9],["Z"]]),fill:"#1F6FD1",opacity:.95},s1);
+ el("path",{d:P([["M",L0+260,wl-10],["C",L0+520,wl-16,L1-220,wl-30,L1-5,md+34],["L",L1-6,md+44],["C",L1-240,wl-18,L0+520,wl-8,L0+300,wl-9],["Z"]]),fill:"#6EC1FF",opacity:.9},s1);
+ /* Schornstein: dunkelblau, nach achtern geneigt */
+ var sx=L1-300,sh=Math.max(40,dh*2.4);el("path",{d:P([["M",sx,topY],["L",sx+14,topY-sh],["L",sx+86,topY-sh],["L",sx+104,topY],["Z"]]),fill:"#0B2A72"},s1);
+ el("path",{d:P([["M",sx+18,topY-sh*.45],["C",sx+40,topY-sh*.62,sx+64,topY-sh*.3,sx+92,topY-sh*.5]]),fill:"none",stroke:"#6EC1FF","stroke-width":4,"stroke-linecap":"round"},s1);
+ el("rect",{x:sx+12,y:topY-sh-5,width:76,height:6,rx:2,fill:"#14213D"},s1);
+ /* Pooldeck mit Glasdach und Mast */
+ el("path",{d:P([["M",L0+330,topY],["Q",L0+420,topY-dh*1.6,L0+510,topY],["Z"]]),fill:"#9FD0F5",opacity:.7,stroke:"#FFFFFF","stroke-width":1.5},s1);
+ el("line",{x1:fx0+120,y1:topY,x2:fx0+120,y2:topY-dh*2.2,stroke:"#8FA3BC","stroke-width":3},s1);el("line",{x1:fx0+110,y1:topY-dh*1.6,x2:fx0+130,y2:topY-dh*1.6,stroke:"#8FA3BC","stroke-width":2},s1);
+ for(var x=fx0+75;x<L1-160;x+=6)el("line",{x1:x,y1:topY,x2:x,y2:topY-4,stroke:"#C9D6E5","stroke-width":1},s1);
  var hl=el("rect",{x:L0-20,y:yd(deck)+1,width:L1-L0+40,height:dh-2,fill:"#FFD43B",opacity:.85,"clip-path":"url(#"+uid+"ship)"},s1);
  var tg=el("g",{},s1);el("rect",{x:L1-150,y:yd(deck)-dh-30,width:130,height:32,rx:16,fill:"#0B2A72"},tg);var tt1=el("text",{x:L1-85,y:yd(deck)-dh-8,"text-anchor":"middle","font-size":18,"font-weight":800,fill:"#FFD43B"},tg);tt1.textContent="Deck "+deck;
  el("line",{x1:L1-85,y1:yd(deck)-dh+2,x2:L1-85,y2:yd(deck)+dh*.4,stroke:"#0B2A72","stroke-width":2},tg);
