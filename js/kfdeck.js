@@ -108,6 +108,14 @@ function make(ship,cab,data){
  el("rect",{x:-3000,y:-3000,width:7000,height:7000,fill:"url(#"+uid+"sea)"},s2);
  var wv=el("g",{opacity:.25},s2);for(var i=0;i<10;i++)el("path",{d:"M-100 "+(20+i*58)+" q 20 -8 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0",fill:"none",stroke:"#7DB8F5","stroke-width":2},wv);
  var deckPath="M"+BOW+" "+cy+" C "+(BOW+40)+" "+(cy-hw*.55)+" "+(BOW+120)+" "+(cy-hw)+" "+(BOW+230)+" "+(cy-hw)+" L "+(STN-20)+" "+(cy-hw)+" Q "+STN+" "+(cy-hw)+" "+STN+" "+(cy-hw+24)+" L "+STN+" "+(cy+hw-24)+" Q "+STN+" "+(cy+hw)+" "+(STN-20)+" "+(cy+hw)+" L "+(BOW+230)+" "+(cy+hw)+" C "+(BOW+120)+" "+(cy+hw)+" "+(BOW+40)+" "+(cy+hw*.55)+" "+BOW+" "+cy+" Z";
+ var HP=ABS&&D._hull&&D._hull[String(deck)],HWs=hw*0.9;
+ function hx(x){return BOW+x*(STN-BOW)}
+ if(HP&&HP.length>8)deckPath="M"+HP.map(function(p){return hx(p[0]).toFixed(1)+" "+(cy+p[1]*HWs).toFixed(1)}).join(" L ")+" Z";
+ function edgeQ(x,isS){if(!HP)return isS?-hw/HWs:hw/HWs;var best=null;for(var i=0;i<HP.length;i++){var p=HP[i];if(Math.abs(hx(p[0])-x)<10&&(isS?p[1]<0:p[1]>0)){var v=Math.abs(p[1]);if(best===null||v>best)best=v}}return (best===null?1:best)*(isS?-1:1)}
+ /* Rettungsboote: Lage aus der Seitenansicht der Bauform, außen am Rumpf auf Deck 5 und 6 */
+ var LB=el("g",{},s2);
+ if(deck===5||deck===6){C.boats.forEach(function(b){var xa=hx((C.BX-b[1])/(C.BX-C.SX)),xb=hx((C.BX-b[0])/(C.BX-C.SX));[true,false].forEach(function(isS){var m=0;for(var t=0;t<=4;t++)m=Math.max(m,Math.abs(edgeQ(xa+(xb-xa)*t/4,isS)));var e=cy+(isS?-m:m)*HWs,y=isS?e-18:e+4;el("rect",{x:xa,y:y,width:xb-xa,height:14,rx:7,fill:"#E8642C",stroke:"#FFFFFF","stroke-width":1.5},LB)})});
+  var lbt=el("text",{x:hx((C.BX-C.boats[0][1])/(C.BX-C.SX)),y:cy-hw-44,"font-size":14,fill:"#FFB48A"},LB);lbt.textContent=deck===6?"Rettungsboote (hängen direkt unter Deck 6)":"Rettungsboote"}
  el("path",{d:deckPath,fill:"#EEF3F9",stroke:"#FFFFFF","stroke-width":5},s2);
  el("clipPath",{id:uid+"deck"},defs).appendChild(el("path",{d:deckPath}));
  var g=el("g",{"clip-path":"url(#"+uid+"deck)"},s2);
@@ -118,7 +126,8 @@ function make(ship,cab,data){
  var same=keys.filter(function(n){return Math.floor(n/1000)===deck});if(same.indexOf(cab)<0)same.push(cab);
  function cabPos(n){var r=D[String(n)],t=typ(r&&r[6]),isS=n%2===0,inner=t==="in"||(r&&r[12]==="i"&&t!=="ba"&&t!=="su"&&t!=="au");var x=exact&&xs[n]!==undefined?px(xs[n]):null;
   if(x===null){if(n!==cab)return null;x=X0+Math.min(1,(n%1000)/260)*(X1-X0)}
-  return{x:x,y:isS?(inner?yInS:yOutS):(inner?yInB:yOutB),h:inner?RI:RO,t:t}}
+  var y=isS?(inner?yInS:yOutS):(inner?yInB:yOutB);if(HP&&!inner){var e=cy+edgeQ(x,isS)*HWs;y=isS?Math.min(yOutS,e+4):Math.max(yOutB,e-4-RO)}
+  return{x:x,y:y,h:inner?RI:RO,t:t}}
  same.forEach(function(n){var p=cabPos(n);if(!p)return;el("rect",{x:p.x-cw*.45,y:p.y,width:Math.max(1.5,cw*.9),height:p.h-2,rx:Math.min(1.5,cw*.2),fill:n===cab?"#E8463A":COL[p.t]},g)});
  if(exact)Object.keys(ST).forEach(function(k){if(ABS&&typeof ST[k]!=="number")return;var x=px(ST[k]);if(x<X0-20||x>X1+20)return;var w=Math.max(14,cw*2.5);el("rect",{x:x-w/2,y:yCorS,width:w,height:yCorB+CO-yCorS,rx:3,fill:"#BCCDE2"},g);el("circle",{cx:x,cy:cy,r:Math.max(9,w*.45),fill:"#0A6FD8"},g);var t=el("text",{x:x,y:cy+5,"text-anchor":"middle","font-size":13,fill:"#fff","font-weight":800},g);t.textContent=k});
  var l1=el("text",{x:(X0+X1)/2,y:cy-hw-26,"font-size":17,fill:"#CFE3FA","text-anchor":"middle"},s2);l1.textContent="Steuerbord (rechts in Fahrtrichtung)";
