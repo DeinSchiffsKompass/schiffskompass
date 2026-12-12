@@ -2432,7 +2432,7 @@ window.SKbadge=function(label){var e=window.SKBADGE[label];if(!e)return"";var t=
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-12c";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-12d";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
@@ -6827,7 +6827,7 @@ window.addEventListener("hashchange",function(){if(location.hash==="#sichern")su
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #v-sichern .sicbtns .sicsec{color:#7FB8FF;border-color:#7FB8FF}:root:not([data-theme="light"]) #v-sichern .sicok{background:rgba(52,199,120,.18);color:#7BE0A6}}
 :root[data-theme="dark"] #v-sichern .sicbtns .sicsec{color:#7FB8FF;border-color:#7FB8FF}:root[data-theme="dark"] #v-sichern .sicok{background:rgba(52,199,120,.18);color:#7BE0A6}
 </style>
-<script src="js/kfdeck.js?v=20261212b" defer></script>
+<script src="js/kfdeck.js?v=20261212c" defer></script>
 <script id="hf-js">(function(){
 /* ---------- Offline-Modus ---------- */
 var SWOK=("serviceWorker" in navigator)&&("caches" in window);

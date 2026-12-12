@@ -19,7 +19,7 @@ function make(ship,cab,data){
  var big=/Relax|Flow/.test(ship),top=Math.max(deck+2,dl.length?dl[dl.length-1]+1:15,big?17:15);
  var W=1000,H=560,BOW=55,STN=950,X0=BOW+95,X1=STN-25,ABS=!!(D[String(cab)]&&typeof D[String(cab)][11]==="number");
  var ST,xs={},minx=1e9,maxx=-1e9,cw=6,px;
- if(ABS){ST=D._st||{};keys.forEach(function(n){var r=D[String(n)];if(r&&typeof r[11]==="number")xs[n]=r[11]});
+ if(ABS){ST={};var acc={};keys.forEach(function(n){var r=D[String(n)],c=code(r);if(c&&c.n===0&&typeof r[11]==="number")(acc[c.l]=acc[c.l]||[]).push(r[11])});Object.keys(acc).forEach(function(k){var a=acc[k];ST[k]=a.reduce(function(s,v){return s+v},0)/a.length});if(!Object.keys(ST).length)ST=D._st||{};keys.forEach(function(n){var r=D[String(n)];if(r&&typeof r[11]==="number")xs[n]=r[11]});
   px=function(x){return BOW+x*(STN-BOW)};
   var sp=keys.filter(function(n){return Math.floor(n/1000)===deck&&n%2===cab%2&&xs[n]!==undefined}).map(function(n){return px(xs[n])}).sort(function(a,b){return a-b}),ds=[];for(var i=1;i<sp.length;i++){var g=sp[i]-sp[i-1];if(g>0.5)ds.push(g)}ds.sort(function(a,b){return a-b});cw=ds.length?Math.min(12,ds[Math.floor(ds.length*.3)]):6}
  else{ST=stairs(D);keys.forEach(function(n){var c=code(D[String(n)]);if(!c||ST[c.l]===undefined)return;var x=ST[c.l]+(c.d==="v"?1:-1)*(SW/2+c.n+.5);xs[n]=x;if(x<minx)minx=x;if(x>maxx)maxx=x});
@@ -65,7 +65,7 @@ function make(ship,cab,data){
  el("rect",{x:X0-8,y:yCorS,width:X1-X0+16,height:CO,fill:"#D2DDEA"},g);el("rect",{x:X0-8,y:yCorB,width:X1-X0+16,height:CO,fill:"#D2DDEA"},g);
  el("rect",{x:X0-8,y:yInS,width:X1-X0+16,height:yCorB-yInS,fill:"#E2E9F2"},g);
  var same=keys.filter(function(n){return Math.floor(n/1000)===deck});if(same.indexOf(cab)<0)same.push(cab);
- function cabPos(n){var r=D[String(n)],t=typ(r&&r[6]),isS=n%2===0,inner=r&&r[12]?r[12]==="i":t==="in";if(inner&&t!=="in"&&r&&!r[12])t="in";var x=exact&&xs[n]!==undefined?px(xs[n]):null;
+ function cabPos(n){var r=D[String(n)],t=typ(r&&r[6]),isS=n%2===0,inner=t==="in"||(r&&r[12]==="i"&&t!=="ba"&&t!=="su"&&t!=="au");var x=exact&&xs[n]!==undefined?px(xs[n]):null;
   if(x===null){if(n!==cab)return null;x=X0+Math.min(1,(n%1000)/260)*(X1-X0)}
   return{x:x,y:isS?(inner?yInS:yOutS):(inner?yInB:yOutB),h:inner?RI:RO,t:t}}
  same.forEach(function(n){var p=cabPos(n);if(!p)return;el("rect",{x:p.x-cw*.45,y:p.y,width:Math.max(1.5,cw*.9),height:p.h-2,rx:Math.min(1.5,cw*.2),fill:n===cab?"#E8463A":COL[p.t]},g)});
