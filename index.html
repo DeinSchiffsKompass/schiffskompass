@@ -2433,7 +2433,7 @@ window.SKbadge=function(label){var e=window.SKBADGE[label];if(!e)return"";var t=
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-12k";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-12l";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
@@ -4801,7 +4801,7 @@ window.KKopen=open;window.KKanswer=answer;
 .kfhero::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 50% 62%,rgba(255,255,255,.07) 0 2px,transparent 2px 22px);animation:kfripple 6s linear infinite}
 @keyframes kfripple{to{background-position:0 22px}}
 .kfstage{position:absolute;left:50%;top:57%;width:270px;height:46px;margin:-23px 0 0 -135px;perspective:1000px}
-.kfship{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(62deg) rotateZ(0deg);animation:kfspin 18s linear infinite}
+.kfship{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(62deg) rotateZ(0deg);}
 @keyframes kfspin{to{transform:rotateX(62deg) rotateZ(360deg)}}
 .kfship .ly{position:absolute;inset:0;transform-style:preserve-3d}
 .kfship .hull{background:#16264F}
@@ -4814,16 +4814,17 @@ window.KKopen=open;window.KKanswer=answer;
 .kfship .fn{position:absolute;left:29%;top:38%;width:7%;height:24%;background:#16264F;border-radius:35% 50% 50% 35%}
 .kfship .lb{position:absolute;height:10%;background:#E8642C;border-radius:40%}
 .kfship .kl{position:absolute;width:0;height:0;transform-style:preserve-3d}
-.kfship .kl span{position:absolute;left:0;top:0;white-space:nowrap;font:800 12px var(--display,inherit);color:#06244F;background:#FFD43B;border-radius:999px;padding:3px 8px;transform:translate(-50%,-50%) translateZ(70px) rotateZ(0deg) rotateX(-62deg);animation:kfcounter 18s linear infinite;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.kfship .kl span{position:absolute;left:0;top:0;white-space:nowrap;font:800 12px var(--display,inherit);color:#06244F;background:#FFD43B;border-radius:999px;padding:3px 8px;transform:translate(-50%,-50%) translateZ(70px) rotateZ(0deg) rotateX(-62deg);box-shadow:0 2px 6px rgba(0,0,0,.3)}
 @keyframes kfcounter{to{transform:translate(-50%,-50%) translateZ(70px) rotateZ(-360deg) rotateX(-62deg)}}
 .kfship .lbug{left:104%;top:50%}.kfship .lheck{left:-6%;top:50%}.kfship .lstb{left:50%;top:128%}.kfship .lbb{left:50%;top:-28%}.kfship .lmit{left:50%;top:50%}
-.kfship .lmit span{background:#fff;color:#0A6FD8;transform:translate(-50%,-50%) translateZ(105px) rotateZ(0deg) rotateX(-62deg);animation-name:kfcounter2}
+.kfship .lmit span{background:#fff;color:#0A6FD8;transform:translate(-50%,-50%) translateZ(105px) rotateZ(0deg) rotateX(-62deg);}
 @keyframes kfcounter2{to{transform:translate(-50%,-50%) translateZ(105px) rotateZ(-360deg) rotateX(-62deg)}}
-.kq{position:absolute;left:50%;top:14px;display:flex;align-items:center;gap:8px;width:max-content;max-width:88%;font-size:15px;font-weight:800;line-height:1.25;color:#06244F;background:#FFD43B;border-radius:14px;padding:8px 14px;opacity:0;transform:translateX(-50%) translateY(-8px);animation:kfq 18s ease-in-out infinite;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.kq{position:absolute;left:50%;top:14px;display:flex;align-items:center;gap:8px;width:max-content;max-width:88%;font-size:15px;font-weight:800;line-height:1.25;color:#06244F;background:#FFD43B;border-radius:14px;padding:8px 14px;opacity:0;transform:translateX(-50%) translateY(-8px);transition:opacity .45s,transform .45s;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .kq em{font-style:normal;font-size:15px}
 @keyframes kfq{0%{opacity:0;transform:translateX(-50%) translateY(-8px)}2%,14%{opacity:1;transform:translateX(-50%) translateY(0)}16.6%,100%{opacity:0;transform:translateX(-50%) translateY(6px)}}
 .kfhero .kfcap{position:absolute;left:0;right:0;bottom:10px;margin:0;padding:0 14px;text-align:center;font-size:13px;line-height:1.35;color:#CFE3FA}
-@media (prefers-reduced-motion:reduce){.kfship,.kfship .kl span,.kq,.kfhero::before{animation:none}.kq{opacity:0}.kq.q0{opacity:1}}
+@media (prefers-reduced-motion:reduce){.kfhero::before{animation:none}}
+.kq.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 <style id="kfdk-css">
 .kfdk{margin:-4px -4px 12px;border-radius:16px;overflow:hidden;background:#06244F;position:relative}
@@ -6858,6 +6859,12 @@ window.addEventListener("hashchange",function(){if(location.hash==="#sichern")su
 :root[data-theme="dark"] #v-sichern .sicbtns .sicsec{color:#7FB8FF;border-color:#7FB8FF}:root[data-theme="dark"] #v-sichern .sicok{background:rgba(52,199,120,.18);color:#7BE0A6}
 </style>
 <script src="js/kfdeck.js?v=20261212f" defer></script>
+<script id="kfhero-js">(function(){var sh=document.querySelector(".kfhero .kfship");if(!sh)return;var L=[].slice.call(sh.querySelectorAll(".kl span")),t0=null,raf=0;var Q=[].slice.call(document.querySelectorAll(".kfhero .kq")),qi=-1;
+function f(ts){if(t0===null)t0=ts;var a=((ts-t0)/18000*360)%360;sh.style.transform="rotateX(62deg) rotateZ("+a.toFixed(2)+"deg)";
+ L.forEach(function(e){var z=e.parentNode.classList.contains("lmit")?105:70;e.style.transform="translate(-50%,-50%) translateZ("+z+"px) rotateZ("+(-a).toFixed(2)+"deg) rotateX(-62deg)"});var n=Math.floor(a/(360/Q.length))%Q.length;if(n!==qi){qi=n;Q.forEach(function(q,i){q.classList.toggle("on",i===n)})}raf=requestAnimationFrame(f)}
+function on(){if(!raf)raf=requestAnimationFrame(f)}function off(){cancelAnimationFrame(raf);raf=0}
+if("IntersectionObserver" in window){new IntersectionObserver(function(es){es[0].isIntersecting?on():off()}).observe(sh.parentNode)}else on();
+document.addEventListener("visibilitychange",function(){document.hidden?off():on()});})();</script>
 <script id="hf-js">(function(){
 /* ---------- Offline-Modus ---------- */
 var SWOK=("serviceWorker" in navigator)&&("caches" in window);
