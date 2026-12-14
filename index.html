@@ -2755,7 +2755,7 @@ window.SKbadge=function(label){var e=window.SKBADGE[label];if(!e)return"";var t=
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-14zz6";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-14zz7";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
@@ -6809,7 +6809,7 @@ function data(){var R=[];
  (window.CREW||[]).forEach(function(c){if(c.kap)add(c.n,"kap",c.kap,c.kapSeit,"",true);if(c.kd)add(c.n,"kd",c.kd,c.kdSeit,"",true)});
  R.forEach(function(a){if(a.cur)a.t=null});
  R.sort(function(a,b){var x=a.cur?9e15:(a.t||a.f||0)-0,y=b.cur?9e15:(b.t||b.f||0)-0;if(x!==y)return y-x;return(b.f||0)-(a.f||0)});return R}
-function days(a){var e=a.cur?new Date():a.t;if(!a.f||!e)return"";var d=Math.round((e-a.f)/864e5);if(d<1)return"";return(a.f._m?"ca. ":"")+(d===1?"1 Tag":d+" Tage")}
+function days(a){var e=a.cur?new Date():a.t;if(!a.f||!e)return"";var d=Math.round((e-a.f)/864e5);if(d<1)return"";return(a.f._m||(a.t&&a.t._m)?"ca. ":"")+(d===1?"1 Tag":d+" Tage")}
 function span(a){var d=days(a),s;if(a.cur)s=a.f?"seit "+fd(a.f):"aktuell";else if(a.f&&a.t)s=fd(a.f)+" – "+fd(a.t);else if(a.t)s="bis "+fd(a.t);else if(a.f)s="ab "+fd(a.f);else s="Zeitraum unbekannt";return s+(d?" · "+d:"")}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function hl(n){if(!q)return esc(n);var i=norm(n).indexOf(q);if(i<0)return esc(n);return esc(n.slice(0,i))+"<mark>"+esc(n.slice(i,i+q.length))+"</mark>"+esc(n.slice(i+q.length))}
