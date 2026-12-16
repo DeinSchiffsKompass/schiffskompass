@@ -3343,7 +3343,7 @@ function seen(){var v=lg(LSS,null);if(v==null){v=Date.now()-36*3600e3;ls(LSS,v)}
 function list(){var L=lg(LS,[]);return Array.isArray(L)?L:[]}
 function srv(){return fetch("data/nachrichten.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})}
 function sync(){return Promise.all([cread(KI,[]),cread(KS,0),srv()]).then(function(r){var L=list(),ids={};L.forEach(function(x){ids[x.id]=1});
-  (Array.isArray(r[0])?r[0]:[]).concat(Array.isArray(r[2])?r[2]:[]).forEach(function(x){if(x&&x.id&&!ids[x.id]){L.push(x);ids[x.id]=1}});
+  var tb={};L.forEach(function(x){tb[(x.t||"")+"|"+(x.b||"")]=x});(Array.isArray(r[0])?r[0]:[]).concat(Array.isArray(r[2])?r[2]:[]).forEach(function(x){if(!x||!x.id||ids[x.id])return;var d=tb[(x.t||"")+"|"+(x.b||"")];if(d&&Math.abs((d.at||0)-(x.at||0))<6*3600e3){ids[x.id]=1;return}L.push(x);ids[x.id]=1;tb[(x.t||"")+"|"+(x.b||"")]=x});
   L.sort(function(a,b){return b.at-a.at});L=L.slice(0,100);ls(LS,L);
   var sc=+r[1]||0;if(sc>seen())ls(LSS,sc);upd();return L})}
 function unread(){var s=seen();return list().filter(function(x){return x.at>s}).length}
@@ -3380,7 +3380,7 @@ document.addEventListener("visibilitychange",again);window.addEventListener("pag
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-16a";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-16b";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
