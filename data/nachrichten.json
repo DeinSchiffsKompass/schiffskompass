@@ -1,5 +1,12 @@
 [
  {
+  "id": "92cc7766-1106-4f2f-b1f3-23f7dfa85044",
+  "t": "MS4: Routenänderung wegen Wetter",
+  "b": "Der Seetag entfällt: Marseille schon morgen (17.12.), dann Barcelona (18.12.) und Palma de Mallorca mit Übernachtung von Samstag auf Sonntag.",
+  "u": "https://www.deinschiffskompass.de/#flotte",
+  "at": 1797441163386
+ },
+ {
   "id": "6c6ceb40-b110-4cc4-bfc7-1ff94862d128",
   "t": "MS Flow: Routenänderung ab 16.12.",
   "b": "Southampton und Le Havre entfallen. Neu: Oslo am 18.12., danach ein Seetag. Die restliche Route bleibt unverändert.",
