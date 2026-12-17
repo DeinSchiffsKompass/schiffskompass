@@ -1,5 +1,12 @@
 [
  {
+  "id": "ms3-umr-20261217",
+  "t": "MS3: Routenänderung wegen Wetter",
+  "b": "Morgen (18.12.) läuft die Mein Schiff 3 Kristiansand statt Stavanger an. Die restliche Route bleibt unverändert.",
+  "u": "https://www.deinschiffskompass.de/#flotte",
+  "at": 1797498491170
+ },
+ {
   "id": "bf5cc797-69b9-4f2d-b254-996a9066174d",
   "t": "MS4: Routenänderung wegen Wetter",
   "b": "Der Seetag entfällt: Marseille schon morgen (17.12.), dann Barcelona (18.12.) und Palma de Mallorca mit Übernachtung von Samstag auf Sonntag.",
