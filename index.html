@@ -3384,7 +3384,7 @@ document.addEventListener("visibilitychange",again);window.addEventListener("pag
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-20j";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-20k";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
@@ -7498,7 +7498,7 @@ function build(own,push,ang){var L=[];
  var now=Date.now();((ang&&ang.gruppen)||[]).forEach(function(g){var v=pd(g.von),bi=pd(g.bis),en=bi?bi+43199e3:0;if(!g.reisen||!g.reisen.length||(en&&en<now)||(v&&v>now))return;var mn=Math.min.apply(null,g.reisen.map(function(r){return+r.preis||1e9}));var ships=g.reisen.map(function(r){return r.schiff}).filter(function(x,i,a){return a.indexOf(x)===i});
   L.push({k:"angebot",tag:"Angebot",id:"ang-"+g.id+"-"+g.von,t:g.titel+": "+g.reisen.length+" Reisen ab "+mn.toLocaleString("de-DE")+" €",b:ships.join(", ")+" – buchbar bis "+new Date(bi).toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit"})+", 23:59 Uhr.",at:v,go:"angebote",end:en,kw:kw(v||now)})});
  ([]).forEach(function(x,i){if(!x||!x.datum||!x.bild)return;L.push({k:"reel",tag:x.reihe?"Reel · "+x.reihe.replace(/\s*\(.*\)/,""):"Reel",id:"tip"+i,t:x.titel,b:"",at:pd(x.datum),img:x.bild,ig:x.ig||"",fb:x.fb||""})});
- L.forEach(function(x){var tx=(x.t+" "+x.b);var m=tx.match(/\bMS ?(\d|Flow|Relax)\b|Mein Schiff (\d|Flow|Relax)\b/i);if(m&&x.k!=="reel"&&x.k!=="angebot"&&!x.ziel&&!(x.k==="news"&&x.go)){var v=(m[1]||m[2]);v=/^\d$/.test(v)?v:v.charAt(0).toUpperCase()+v.slice(1).toLowerCase();x.ship="Mein Schiff "+v;x.sb=/^\d$/.test(v)?"MS"+v:v}
+ L.forEach(function(x){var tx=(x.t+" "+x.b);var m=tx.match(/\bMS ?(\d|Flow|Relax)\b|Mein Schiff (\d|Flow|Relax)\b/i);if(m&&x.k!=="reel"&&x.k!=="angebot"&&!x.ziel&&!(x.go&&!/^(flotte|crew)$/.test(x.go))){var v=(m[1]||m[2]);v=/^\d$/.test(v)?v:v.charAt(0).toUpperCase()+v.slice(1).toLowerCase();x.ship="Mein Schiff "+v;x.sb=/^\d$/.test(v)?"MS"+v:v}
   x.th=x.thema&&ART[x.thema]?x.thema:x.k==="angebot"?"angebot":x.k==="news"?"news":x.k==="crew"?"crew":/werft|dock/i.test(tx)?"werft":/wetter|sturm|seegang|wind/i.test(tx)?"wetter":/rout|statt|entf|umleit/i.test(tx)?"route":"ship";if(x.k!=="reel")x.geo=geo(x,tx)});
  /* doppelte Push-Meldungen (gleicher Titel) nur einmal */
  var seen={};L=L.filter(function(x){var key=x.k+"|"+x.t;if(seen[key])return false;seen[key]=1;return true});
