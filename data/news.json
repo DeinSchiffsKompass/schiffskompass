@@ -1,3 +1,17 @@
 [
- {"id": "n-20261219-fleetopia", "datum": "2026-12-19T10:19:00+01:00", "titel": "Fleetopia ist buchbar", "text": "Das große Flottentreffen in Málaga am 21. September 2027 kann gebucht werden – mit Mein Schiff 2 ab Bremerhaven, Mein Schiff 3 oder Mein Schiff Flow ab Palma. Das Konzert mit Helene Fischer, Álvaro Soler und El Kanka ist im Reisepreis inklusive. Frühbucherpreise ab 1.629 € pro Person.", "link": "", "linktext": "", "go": "events", "thema": "angebot", "kat": "angebot", "ziel": "Fleetopia", "bild": "img/news/fleetopia.jpg", "bildfit": "contain"}
+  {
+    "id": "n-20261219-fleetopia",
+    "datum": "2026-12-19T10:19:00+01:00",
+    "titel": "Fleetopia ist buchbar",
+    "text": "Das große Flottentreffen in Málaga am 21. September 2027 kann gebucht werden – mit Mein Schiff 2 ab Bremerhaven, Mein Schiff 3 oder Mein Schiff Flow ab Palma. Das Konzert mit Helene Fischer, Álvaro Soler und El Kanka ist im Reisepreis inklusive. Frühbucherpreise ab 1.629 € pro Person.",
+    "link": "",
+    "linktext": "",
+    "go": "events",
+    "thema": "angebot",
+    "kat": "angebot",
+    "ziel": "Fleetopia",
+    "bild": "img/news/fleetopia.jpg",
+    "bildfit": "contain",
+    "kurz": "Flottentreffen in Málaga am 21.09.2027 – buchbar mit MS2, MS3 und Flow ab 1.629 € p. P."
+  }
 ]
