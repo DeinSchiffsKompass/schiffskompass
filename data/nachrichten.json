@@ -1,11 +1,14 @@
 [
   {
-    "id": "ms4-umr-20261221",
+    "id": "bbbd28c3-8eb6-46a0-89d0-94d6e564a80a",
     "t": "MS4: Valencia entfällt",
     "b": "Wegen starker Winde bleibt die Mein Schiff 4 heute länger in Palma de Mallorca. Morgen ist Seetag, am 23.12. geht es nach Civitavecchia (Rom).",
     "u": "https://www.deinschiffskompass.de/#flotte",
-    "at": 1797850280674,
-    "kurz": "Wegen starken Windes länger in Palma – Valencia entfällt."
+    "at": 1797850483000,
+    "kurz": "Wegen starken Windes länger in Palma – Valencia entfällt.",
+    "ersetzt": [
+      "ms4-umr-20261221"
+    ]
   },
   {
     "id": "radar-20261220",
