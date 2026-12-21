@@ -1,65 +1,72 @@
 [
- {
-  "id": "radar-20261220",
-  "t": "Routen-Radar: Neue Hinweise 28/29",
-  "b": "Laut Community: Flow im Februar 2029 auf Karibik-Langzeitreise ab Hamburg, MS7 am 27.12.2028 in Palma, MS2 im September 2029 in Leixões.",
-  "u": "https://www.deinschiffskompass.de/#radar",
-  "at": 1797763440780
- },
- {
-  "id": "8801b87d-2516-4e4c-91f5-723e43fd1cd1",
-  "t": "MS6: Werftaufenthalt in Singapur",
-  "b": "Vom 03.03. bis 16.03.2027 ist für die Mein Schiff 6 ein Werftaufenthalt in Singapur geplant.",
-  "u": "https://www.deinschiffskompass.de/#flotte",
-  "at": 1797512413701
- },
- {
-  "id": "ms3-umr-20261217",
-  "t": "MS3: Routenänderung wegen Wetter",
-  "b": "Morgen (18.12.) läuft die Mein Schiff 3 Kristiansand statt Stavanger an. Die restliche Route bleibt unverändert.",
-  "u": "https://www.deinschiffskompass.de/#flotte",
-  "at": 1797498491170
- },
- {
-  "id": "bf5cc797-69b9-4f2d-b254-996a9066174d",
-  "t": "MS4: Routenänderung wegen Wetter",
-  "b": "Der Seetag entfällt: Marseille schon morgen (17.12.), dann Barcelona (18.12.) und Palma de Mallorca mit Übernachtung von Samstag auf Sonntag.",
-  "u": "https://www.deinschiffskompass.de/#flotte",
-  "at": 1797441163386
- },
- {
-  "id": "6c6ceb40-b110-4cc4-bfc7-1ff94862d128",
-  "t": "MS Flow: Routenänderung ab 16.12.",
-  "b": "Southampton und Le Havre entfallen. Neu: Oslo am 18.12., danach ein Seetag. Die restliche Route bleibt unverändert.",
-  "u": "https://www.deinschiffskompass.de/#flotte",
-  "at": 1797371594806
- },
- {
-  "id": "942333ab-3f12-41f4-9af4-33169ef06cc3",
-  "t": "MS2: Neuer Kreuzfahrtdirektor",
-  "b": "Sebastian Poosch übernimmt ab heute von Max Kenntemich. Alle Wechsel findest du in der Crew-Historie.",
-  "u": "https://www.deinschiffskompass.de/#crew",
-  "at": 1797268350000
- },
- {
-  "id": "ae7d0076-fa2d-4d4f-b405-5ec5269d49fc",
-  "t": "Neuer Kreuzfahrtdirektor auf der Mein Schiff 2",
-  "b": "Sebastian Poosch übernimmt ab heute von Max Kenntemich. Alle Wechsel findest du in der Crew-Historie.",
-  "u": "https://www.deinschiffskompass.de/#crew",
-  "at": 1797227982000
- },
- {
-  "id": "3b8fc173-8013-4bba-bfdf-62b8017fed0b",
-  "t": "Routen-Radar 28/29: Neue Funde 🧭",
-  "b": "Fährt die Mein Schiff Flow im Winter 28/29 ab Hamburg? Neue Hafeneinträge sprechen für den Tausch mit der Mein Schiff 1. Dazu gibt es neue Hinweise zu Mein Schiff 2, 3 und 6. Alles im neuen Radar-Logbuch.",
-  "u": "https://www.deinschiffskompass.de/#radar",
-  "at": 1796997676000
- },
- {
-  "id": "ac135444-7cda-4332-ad08-fa50c150db57",
-  "t": "Neu an Bord der Mein Schiff Relax",
-  "b": "Stefan Seizer ist ab heute Kreuzfahrtdirektor auf der Mein Schiff Relax und übernimmt von Sebastian Sande. Herzlich willkommen an Bord! ⚓",
-  "u": "https://www.deinschiffskompass.de/#start",
-  "at": 1796967421000
- }
+  {
+    "id": "ms4-umr-20261221",
+    "t": "MS4: Valencia entfällt",
+    "b": "Wegen starker Winde bleibt die Mein Schiff 4 länger in Palma de Mallorca. Weiter geht's am 23.12. nach Civitavecchia.",
+    "u": "https://www.deinschiffskompass.de/#flotte",
+    "at": 1797850280674
+  },
+  {
+    "id": "radar-20261220",
+    "t": "Routen-Radar: Neue Hinweise 28/29",
+    "b": "Laut Community: Flow im Februar 2029 auf Karibik-Langzeitreise ab Hamburg, MS7 am 27.12.2028 in Palma, MS2 im September 2029 in Leixões.",
+    "u": "https://www.deinschiffskompass.de/#radar",
+    "at": 1797763440780
+  },
+  {
+    "id": "8801b87d-2516-4e4c-91f5-723e43fd1cd1",
+    "t": "MS6: Werftaufenthalt in Singapur",
+    "b": "Vom 03.03. bis 16.03.2027 ist für die Mein Schiff 6 ein Werftaufenthalt in Singapur geplant.",
+    "u": "https://www.deinschiffskompass.de/#flotte",
+    "at": 1797512413701
+  },
+  {
+    "id": "ms3-umr-20261217",
+    "t": "MS3: Routenänderung wegen Wetter",
+    "b": "Morgen (18.12.) läuft die Mein Schiff 3 Kristiansand statt Stavanger an. Die restliche Route bleibt unverändert.",
+    "u": "https://www.deinschiffskompass.de/#flotte",
+    "at": 1797498491170
+  },
+  {
+    "id": "bf5cc797-69b9-4f2d-b254-996a9066174d",
+    "t": "MS4: Routenänderung wegen Wetter",
+    "b": "Der Seetag entfällt: Marseille schon morgen (17.12.), dann Barcelona (18.12.) und Palma de Mallorca mit Übernachtung von Samstag auf Sonntag.",
+    "u": "https://www.deinschiffskompass.de/#flotte",
+    "at": 1797441163386
+  },
+  {
+    "id": "6c6ceb40-b110-4cc4-bfc7-1ff94862d128",
+    "t": "MS Flow: Routenänderung ab 16.12.",
+    "b": "Southampton und Le Havre entfallen. Neu: Oslo am 18.12., danach ein Seetag. Die restliche Route bleibt unverändert.",
+    "u": "https://www.deinschiffskompass.de/#flotte",
+    "at": 1797371594806
+  },
+  {
+    "id": "942333ab-3f12-41f4-9af4-33169ef06cc3",
+    "t": "MS2: Neuer Kreuzfahrtdirektor",
+    "b": "Sebastian Poosch übernimmt ab heute von Max Kenntemich. Alle Wechsel findest du in der Crew-Historie.",
+    "u": "https://www.deinschiffskompass.de/#crew",
+    "at": 1797268350000
+  },
+  {
+    "id": "ae7d0076-fa2d-4d4f-b405-5ec5269d49fc",
+    "t": "Neuer Kreuzfahrtdirektor auf der Mein Schiff 2",
+    "b": "Sebastian Poosch übernimmt ab heute von Max Kenntemich. Alle Wechsel findest du in der Crew-Historie.",
+    "u": "https://www.deinschiffskompass.de/#crew",
+    "at": 1797227982000
+  },
+  {
+    "id": "3b8fc173-8013-4bba-bfdf-62b8017fed0b",
+    "t": "Routen-Radar 28/29: Neue Funde 🧭",
+    "b": "Fährt die Mein Schiff Flow im Winter 28/29 ab Hamburg? Neue Hafeneinträge sprechen für den Tausch mit der Mein Schiff 1. Dazu gibt es neue Hinweise zu Mein Schiff 2, 3 und 6. Alles im neuen Radar-Logbuch.",
+    "u": "https://www.deinschiffskompass.de/#radar",
+    "at": 1796997676000
+  },
+  {
+    "id": "ac135444-7cda-4332-ad08-fa50c150db57",
+    "t": "Neu an Bord der Mein Schiff Relax",
+    "b": "Stefan Seizer ist ab heute Kreuzfahrtdirektor auf der Mein Schiff Relax und übernimmt von Sebastian Sande. Herzlich willkommen an Bord! ⚓",
+    "u": "https://www.deinschiffskompass.de/#start",
+    "at": 1796967421000
+  }
 ]
