@@ -1423,7 +1423,7 @@ if(!red&&C.length>1)setInterval(function(){if(document.hidden||!vis||Date.now()<
   alt:"Angebot der Woche, buchbar vom 22.12.2026 bis 04.01.2027: 14 Nächte Sehnsuchtsziel Spitzbergen ab/bis Kiel mit Mein Schiff 7 vom 15.06. bis 29.06.2027 ab 2.699 € p. P.; 9 Nächte Norwegens Fjordwelten ab/bis Hamburg mit Mein Schiff Relax vom 11.10. bis 20.10.2027, Balkonkabine ab 1.599 € p. P.; 7 Nächte Adults Only: Faszination Mittelmeer ab/bis Palma mit Mein Schiff 4 vom 21.04. bis 28.04.2027 ab 999 € p. P.",
   waHtml:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2zm5.8 14.02c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82s.7-2 .95-2.27a1 1 0 0 1 .72-.34c.18 0 .36 0 .52.01.17.01.39-.06.61.47.24.55.79 1.9.86 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.28-.12.56.16.27.71 1.17 1.52 1.89 1.04.93 1.92 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33z"/></svg>Anfrage per WhatsApp senden'};
  /* Flyer je Aktionszeitraum – werden auch als Bild der Angebots-News genutzt (id: woche | wochenende) */
- window.SKFLYERS=[{id:"woche",von:window.SKFLY.von,bis:window.SKFLY.bis,img:window.SKFLY.img}];
+ window.SKFLYERS=[Object.assign({id:"woche"},window.SKFLY)];
 })();
 </script>
 </div></div>
@@ -3709,7 +3709,7 @@ document.addEventListener("visibilitychange",again);window.addEventListener("pag
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-22ze";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-22zf";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
@@ -9244,6 +9244,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 #agPop .agpwa svg{width:22px;height:22px}
 #agPop .agpmore{background:none;border:0;color:#0A6FD8;font:700 15px var(--body);cursor:pointer;padding:4px}
 html.agpop{overflow:hidden}
+#agPop.we .agph{background:linear-gradient(135deg,#6A1B4D,#D6457F)}
+#agPop .agps.nolist{align-items:flex-start}
+#agPop .agplist{width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px}
+#agPop .agpli{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 4px 14px rgba(7,26,79,.12);color:#0B2470}
+#agPop .agpli b{display:block;font:800 18px/1.25 var(--display)}
+#agPop .agpli span{display:block;margin-top:4px;font-size:15px;line-height:1.4;color:#33415C}
+
 #agPop .agpq{margin:0;font:800 16px var(--body);color:#0B2470}
 #agPop .agpshake{animation:agpSh .35s}@keyframes agpSh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #agPop .agpl{display:flex;flex-direction:column;gap:6px;max-height:42vh;overflow:auto}
@@ -9259,42 +9266,55 @@ html.agpop{overflow:hidden}
 html.agpop #qsfab,html.agpop #bkfab,html.agpop .lgbtn,html.agpop #kkfab{display:none!important}
 </style>
 <script id="agpop-js">
-/* Störer „Angebot der Woche“ auf der Startseite: nur im Aktionszeitraum, bei jedem Start der App und mindestens einmal am Tag, oben rechts wegklickbar */
+/* Störer „Angebot der Woche“ / „Wochenendangebote“ auf der Startseite: nur im Aktionszeitraum, bei jedem Start der App und mindestens einmal am Tag, oben rechts wegklickbar.
+   Laufen Wochen- und Wochenendangebote gleichzeitig, wechselt der Störer bei jedem Start zwischen beiden.
+   Quelle: Flyer in window.SKFLYERS (mit Bild); ohne Flyer die laufenden Angebote aus data/angebote.json (als Liste). */
 (function(){function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
 function day(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function dd(d){return("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+d.getFullYear()}
+function fd(s){var p=String(s).split("-");return p.length===3?p[2]+"."+p[1]+".":s}
 function busy(){var h=document.documentElement;if(h.classList.contains("skmodal")||h.classList.contains("kkopen")||h.classList.contains("nfopen")||h.classList.contains("qslock")||h.classList.contains("uclock")||h.classList.contains("aglb"))return true;
  return [].some.call(document.querySelectorAll("#uwsh,#agrq,.lgdlg,#uc,#kksheet"),function(e){return !e.hidden&&e.offsetParent!==null})}
-function iso(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
-function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
-/* bei jedem Start der App (einmal pro Sitzung) und mindestens einmal am Tag, auch wenn die App über Nacht offen bleibt */
-function show(){var F=window.SKFLY;if(!F)return;var now=Date.now();if(now<F.von||now>F.bis)return;if(ss("skAgPopS")==="1"&&ls("skAgPop")===day())return;
- if((location.hash||"#start")!=="#start"){return}if(busy()){setTimeout(show,4000);return}
- ls("skAgPop",day());ss("skAgPopS","1");
+var JP=null;function json(){if(!JP)JP=fetch("data/angebote.json?t="+Math.floor(Date.now()/6e5),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});return JP}
+function cands(){var now=Date.now(),L=(window.SKFLYERS||[]).filter(function(f){return now>=f.von&&now<=f.bis});
+ return json().then(function(D){((D&&D.gruppen)||[]).forEach(function(g){var v=new Date(g.von).getTime(),b=new Date(g.bis).getTime();if(!(now>=v&&now<=b)||!g.reisen||!g.reisen.length)return;if(L.some(function(f){return f.id===g.id}))return;
+   L.push({id:g.id,titel:g.titel||(g.id==="wochenende"?"Wochenendangebote":"Angebote der Woche"),von:v,bis:b,bisTxt:dd(new Date(b)),
+    reisen:g.reisen.map(function(r){return r.naechte+" Nächte "+r.route+(r.hafen?" "+r.hafen:"")+" – "+r.schiff+", "+fd(r.start)+"–"+fd(r.ende)+String(r.ende).slice(0,4)+", "+r.kabine+" ab "+Number(r.preis).toLocaleString("de-DE")+" € p. P."})})});
+  L.sort(function(a,b){return a.id===b.id?0:a.id==="woche"?-1:1});return L})}
+function pick(L){var last=ls("skAgPopLast");return L.filter(function(f){return f.id!==last})[0]||L[0]}
+var WAI=(window.SKFLY&&SKFLY.waHtml)||"Anfrage per WhatsApp senden";
+function show(force){if(!force&&ss("skAgPopS")==="1"&&ls("skAgPop")===day())return;
+ if((location.hash||"#start")!=="#start")return;if(busy()){setTimeout(function(){show(force)},4000);return}
+ cands().then(function(L){if(!L.length)return;var F=pick(L);ls("skAgPop",day());ss("skAgPopS","1");ls("skAgPopLast",F.id);open(F)})}
+function open(F){if(document.getElementById("agPop"))return;var now=Date.now(),we=F.id==="wochenende";
  var ms=F.bis-now,d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),cd=d>0?"Nur noch "+d+(d===1?" Tag":" Tage")+" und "+h+" Std. buchbar":"Nur noch heute buchbar – bis 23:59 Uhr";
- var p=document.createElement("div");p.id="agPop";p.setAttribute("role","dialog");p.setAttribute("aria-modal","true");p.setAttribute("aria-labelledby","agpT");
-
- p.innerHTML='<div class="agpc"><button type="button" class="agpx" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="agph"><small>Nur kurz buchbar</small><b id="agpT">'+F.titel+'</b><span>⏳ '+cd+'</span></div><div class="agps"><img src="'+F.img+'" alt="'+(F.alt||F.titel).replace(/"/g,"&quot;")+'" title="Antippen zum Vergrößern"></div><div class="agpb"><button type="button" class="agpwa agpask">'+(F.waHtml||"Anfrage per WhatsApp senden")+'</button><button type="button" class="agpmore">Alle Details zum Angebot ›</button></div></div>';
+ var body=F.img?'<img src="'+esc(F.img)+'" alt="'+esc(F.alt||F.titel)+'" title="Antippen zum Vergrößern">':'<div class="agplist">'+F.reisen.map(function(r){var t=r.split(" – ");return'<div class="agpli"><b>'+esc(t[0])+'</b><span>'+esc(t[1]||"")+'</span></div>'}).join("")+'</div>';
+ var p=document.createElement("div");p.id="agPop";p.setAttribute("role","dialog");p.setAttribute("aria-modal","true");p.setAttribute("aria-labelledby","agpT");if(we)p.className="we";
+ p.innerHTML='<div class="agpc"><button type="button" class="agpx" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="agph"><small>Nur kurz buchbar</small><b id="agpT">'+esc(F.titel)+'</b><span>⏳ '+cd+'</span></div><div class="agps'+(F.img?"":" nolist")+'">'+body+'</div><div class="agpb"><button type="button" class="agpwa agpask">'+WAI+'</button><button type="button" class="agpmore">Alle Details zum Angebot ›</button></div></div>';
  document.body.appendChild(p);document.documentElement.classList.add("agpop");
- function close(){p.remove();document.documentElement.classList.remove("agpop");document.removeEventListener("keydown",esc)}
- function esc(e){if(e.key==="Escape")close()}
- p.querySelector(".agpx").addEventListener("click",close);p.addEventListener("click",function(e){if(e.target===p)close()});document.addEventListener("keydown",esc);
+ function close(){p.remove();document.documentElement.classList.remove("agpop");document.removeEventListener("keydown",escK)}
+ function escK(e){if(e.key==="Escape")close()}
+ p.querySelector(".agpx").addEventListener("click",close);p.addEventListener("click",function(e){if(e.target===p)close()});document.addEventListener("keydown",escK);
  /* Zwischenabfrage: Zu welcher Reise möchtest du Infos? Auswahl landet in der WhatsApp-Nachricht */
  p.querySelector(".agpask").addEventListener("click",function(){var R=F.reisen||[],b=p.querySelector(".agpb");
-  b.innerHTML='<p class="agpq" id="agpQ">Zu welcher Reise möchtest du Infos?</p><div class="agpl" role="group" aria-labelledby="agpQ">'+R.map(function(r,i){var t=r.split(" – ");return'<button type="button" class="agpr" aria-pressed="false" data-i="'+i+'"><b>'+t[0]+'</b><small>'+(t[1]||"")+'</small></button>'}).join("")+'</div><a class="agpwa agpgo is-off" href="#" target="_blank" rel="noopener" aria-disabled="true">'+(F.waHtml||"Anfrage per WhatsApp senden")+'</a><button type="button" class="agpmore agpback">‹ Zurück</button>';
+  b.innerHTML='<p class="agpq" id="agpQ">Zu welcher Reise möchtest du Infos?</p><div class="agpl" role="group" aria-labelledby="agpQ">'+R.map(function(r,i){var t=r.split(" – ");return'<button type="button" class="agpr" aria-pressed="false" data-i="'+i+'"><b>'+esc(t[0])+'</b><small>'+esc(t[1]||"")+'</small></button>'}).join("")+'</div><a class="agpwa agpgo is-off" href="#" target="_blank" rel="noopener" aria-disabled="true">'+WAI+'</a><button type="button" class="agpmore agpback">‹ Zurück</button>';
   var go=b.querySelector(".agpgo");
   function upd(){var sel=[].filter.call(b.querySelectorAll(".agpr"),function(x){return x.getAttribute("aria-pressed")==="true"}).map(function(x){return R[+x.dataset.i]});
    if(!sel.length){go.classList.add("is-off");go.setAttribute("aria-disabled","true");go.href="#";return}
-   var m="Moin! Ich interessiere mich für das Angebot der Woche (buchbar bis "+F.bisTxt+"):\n"+sel.map(function(x){return"• "+x}).join("\n")+"\n\nKönnt ihr mir dazu bitte mehr Infos schicken?";
+   var m="Moin! Ich interessiere mich für "+(we?"das Wochenendangebot":"das Angebot der Woche")+" (buchbar bis "+F.bisTxt+"):\n"+sel.map(function(x){return"• "+x}).join("\n")+"\n\nKönnt ihr mir dazu bitte mehr Infos schicken?";
    go.classList.remove("is-off");go.removeAttribute("aria-disabled");go.href="https://wa.me/4915126978714?text="+encodeURIComponent(m)}
   b.addEventListener("click",function(e){var r=e.target.closest(".agpr");if(r){r.setAttribute("aria-pressed",r.getAttribute("aria-pressed")==="true"?"false":"true");upd();return}
    var g=e.target.closest(".agpgo");if(g){if(g.classList.contains("is-off")){e.preventDefault();var q=b.querySelector(".agpq");q.classList.remove("agpshake");void q.offsetWidth;q.classList.add("agpshake")}else setTimeout(close,400);return}
-   if(e.target.closest(".agpback")){close();window.SKagPop&&window.SKagPop()}});
+   if(e.target.closest(".agpback")){close();open(F)}});
   if(R.length===1){b.querySelector(".agpr").setAttribute("aria-pressed","true");upd()}
   var f=b.querySelector(".agpr");if(f)f.focus()});
- function go(){close();location.hash="#angebote"}p.querySelector(".agpmore").addEventListener("click",go);var sc=p.querySelector(".agps");sc.querySelector("img").addEventListener("click",function(){sc.classList.toggle("big");sc.scrollTop=0});
+ p.querySelector(".agpmore").addEventListener("click",function(){close();location.hash="#angebote";[600,1500].forEach(function(t){setTimeout(function(){var s=document.querySelector("#angOut .agg-"+F.id);if(s){var hd=document.querySelector("header.nav"),off=(hd?hd.getBoundingClientRect().bottom:0)+10;window.scrollTo({top:window.pageYOffset+s.getBoundingClientRect().top-off,behavior:"smooth"})}},t)})});
+ var sc=p.querySelector(".agps"),im=sc.querySelector("img");if(im)im.addEventListener("click",function(){sc.classList.toggle("big");sc.scrollTop=0});
  setTimeout(function(){var x=p.querySelector(".agpx");if(x)x.focus()},50)}
-window.SKagPop=function(){ls("skAgPop","");show()};
-function init(){setTimeout(show,2500);document.addEventListener("visibilitychange",function(){if(!document.hidden&&ls("skAgPop")!==day()&&!document.getElementById("agPop"))setTimeout(show,1200)})}
+window.SKagPop=function(){show(true)};
+function init(){setTimeout(function(){show(false)},2500);document.addEventListener("visibilitychange",function(){if(!document.hidden&&ls("skAgPop")!==day()&&!document.getElementById("agPop"))setTimeout(function(){show(false)},1200)})}
 if(document.readyState==="complete")init();else window.addEventListener("load",init);
 })();
 </script>
