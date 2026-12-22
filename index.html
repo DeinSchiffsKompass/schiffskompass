@@ -706,7 +706,7 @@ footer{background:#071A4F;color:#CFE0FF;padding-block:36px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 footer img{height:56px;border-radius:10px;background:#fff}
 footer img.ftlogo{height:72px;width:auto;border-radius:0;background:none;flex:none}
-footer{padding-block:22px 18px!important}footer .fl{margin-top:8px!important}footer+*{margin-top:0}
+footer{padding-block:22px 18px!important}footer>.wrap{row-gap:10px!important}footer .fl{margin-top:0!important}footer+*{margin-top:0}
 body::after{content:"";display:block;height:calc(84px + env(safe-area-inset-bottom))}
 footer b{display:block;color:#fff;font:700 20px var(--display)}
 </style>
@@ -3712,7 +3712,7 @@ document.addEventListener("visibilitychange",again);window.addEventListener("pag
    (Daten, Texte, Bilder-Verweise oder Code), und lädt sich dann einmal frisch neu. Es muss nichts von Hand hochgezählt werden.
    Verglichen wird ein Fingerabdruck: Seitenanfang bis zum Baustein snap-addon plus alle Scripts und Styles danach. */
 (function(){try{
-  var APP_VER="2026-12-22zh";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
+  var APP_VER="2026-12-22zi";window.APP_VER=APP_VER; /* nur noch für ältere, schon geöffnete Seitenstände, die daran ein Update erkennen; muss nicht mehr gepflegt werden */
   function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)}
   function rest(doc){var sn=doc.getElementById("snap-addon"),out=[];if(!sn)return"";
     Array.prototype.forEach.call(doc.querySelectorAll("script,style"),function(e){
