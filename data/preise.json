@@ -1,0 +1,96 @@
+{
+"stand": "2026-12-23",
+"hinweis": "Ab-Preise p. P. (2 Erwachsene) laut Reiseliste auf meinschiff.com, wöchentlich erfasst. Schlüssel: Schiff|Abreise|Nächte. p: [[Erfassungsdatum, Preis in Euro], ...]",
+"h": {
+"Mein Schiff 1|2027-02-01|14": {
+"t": "Best of Mittelamerika",
+"p": [
+[
+"2026-12-23",
+2379
+]
+]
+},
+"Mein Schiff 6|2027-02-02|14": {
+"t": "Faszination Südostasien",
+"p": [
+[
+"2026-12-23",
+2899
+]
+]
+},
+"Mein Schiff 5|2027-02-03|14": {
+"t": "Karibische Inselwelten",
+"p": [
+[
+"2026-12-23",
+1679
+]
+]
+},
+"Mein Schiff 7|2027-02-04|7": {
+"t": "Kanaren mit Marokko",
+"p": [
+[
+"2026-12-23",
+1099
+]
+]
+},
+"Mein Schiff 7|2027-02-04|14": {
+"t": "Kanaren, Madeira und marokkanisches Flair",
+"p": [
+[
+"2026-12-23",
+2049
+]
+]
+},
+"Mein Schiff Relax|2027-02-05|7": {
+"t": "Kanaren mit Madeira",
+"p": [
+[
+"2026-12-23",
+829
+]
+]
+},
+"Mein Schiff 2|2027-02-05|14": {
+"t": "Karibische Inseln",
+"p": [
+[
+"2026-12-23",
+1529
+]
+]
+},
+"Mein Schiff 4|2027-02-07|7": {
+"t": "Höhepunkte des Westlichen Mittelmeers",
+"p": [
+[
+"2026-12-23",
+749
+]
+]
+},
+"Mein Schiff Relax|2027-02-07|7": {
+"t": "Kanaren mit Madeira",
+"p": [
+[
+"2026-12-23",
+799
+]
+]
+},
+"Mein Schiff 4|2027-02-07|14": {
+"t": "Höhepunkte des westlichen Mittelmeers",
+"p": [
+[
+"2026-12-23",
+2329
+]
+]
+}
+}
+}
