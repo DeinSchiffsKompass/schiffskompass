@@ -18,7 +18,7 @@ def colmap(hdr):
     for i, h in enumerate(hdr):
         if i < 5: continue
         t = h.lower()
-        if "– art" in t or "- art" in t or t.endswith(" art"): continue
+        if "– art" in t or "- art" in t or t.endswith(" art") or "kategoriecode" in t or "code" == t[-4:]: continue
         cab = next((c for c, rx in CABRX if re.search(rx, t)), None)
         if not cab: continue
         occ = ""
@@ -30,7 +30,7 @@ def colmap(hdr):
     return M
 def main():
     L = open(sys.argv[1], encoding="utf-8").read().splitlines()
-    m = re.search(r"Stand:\s*(\d{2})\.(\d{2})\.(\d{4})", "\n".join(L[:4]))
+    m = re.search(r"(?:Stand:|GESAMTSTAND|Erhebung am)\s*(\d{2})\.(\d{2})\.(\d{4})", "\n".join(L[:4]))
     if not m: sys.exit("Kein „Stand: TT.MM.JJJJ“ gefunden")
     T = "%s-%s-%s" % (m.group(3), m.group(2), m.group(1))
     P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "preise.json")
@@ -40,7 +40,7 @@ def main():
     HDR = [x.strip() for x in L[hi].split(";")]
     if "Belegung" in HDR and "Kabinenfilter" in HDR:
         return lang(L, hi, HDR, T, P, d, H)
-    COLS = colmap(HDR)
+    COLS = colmap(HDR); GES = {i for i in COLS if "gesamt" in HDR[i].lower()}
     seen = {c: 0 for c in COLS.values()}; down = up = new = 0; big = []
     for ln in L[hi + 1:]:
         r = [x.strip() for x in ln.split(";")]
@@ -56,9 +56,12 @@ def main():
         if r[0]: e["c"] = r[0]
         for i, cab in COLS.items():
             if i >= len(r): continue
-            v = r[i].replace(".", "").replace("€", "").strip()
-            if not v.isdigit() or not 200 <= int(v) <= 50000: continue
-            pr = int(v); K = e.setdefault("k", {}).setdefault(cab, {"p": []})
+            v = r[i].replace("€", "").strip()
+            if not re.match(r"^[\d.]+(,\d+)?$", v): continue
+            pr = int(round(float(v.replace(".", "").replace(",", "."))))
+            if not 200 <= pr <= 99999: continue
+            K = e.setdefault("k", {}).setdefault(cab, {"p": []})
+            if i in GES: K["g"] = 1
             pts = [x for x in K["p"] if x[0] != T and x[0] < T] + [x for x in K["p"] if x[0] > T]
             pts.sort(); before = [x for x in pts if x[0] < T]
             last = before[-1][1] if before else None
