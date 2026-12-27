@@ -3,7 +3,7 @@
   "id": "flow-umr-20261227",
   "t": "MS Flow: neue Route",
   "b": "Wegen der aktuellen Wetterlage ändert die Mein Schiff Flow ihre Route: A Coruña, Le Havre und Zeebrügge entfallen. Nach Lissabon folgen drei Seetage, Silvester verbringt das Schiff in Oslo (12:00–22:00 Uhr), Neujahr in Kristiansand (10:00–22:00 Uhr). Die Ankunft in Hamburg bleibt am 03.01. um 05:30 Uhr.",
-  "u": "https://www.deinschiffskompass.de/#flotte",
+  "u": "https://www.deinschiffskompass.de/#flotte?schiff=flow",
   "at": 1798403191745,
   "kurz": "Silvester in Oslo, Neujahr in Kristiansand – A Coruña, Le Havre und Zeebrügge entfallen wetterbedingt."
  },
