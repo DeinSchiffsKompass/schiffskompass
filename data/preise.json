@@ -1,6 +1,6 @@
 {
 "stand": "2026-12-27",
-"hinweis": "Ab-Preise p. P. (2 Erwachsene) laut Reiseliste auf meinschiff.com, wöchentlich erfasst. Schlüssel: Schiff|Abreise|Nächte. p: [[Erfassungsdatum, Preis in Euro], ...]",
+"hinweis": "Ab-Preise p. P. (2 Erwachsene) laut Reiseliste auf meinschiff.com, wöchentlich erfasst. Schlüssel: Schiff|Abreise|Nächte. p: [[Erfassungsdatum, Preis in Euro], ...]. Dritter Wert in p: Kabinentyp des Ab-Preises. k: Ab-Preise je Kabinentyp {\"Außen\"|\"Balkon\"|\"Suite\": {\"fl\":1 falls inkl. Flug, \"p\": [[Erfassungsdatum, Preis], ...]}}.",
 "h": {
 "Mein Schiff 2|2026-12-28|14": {
 "t": "Jahresauftakt in der Karibik",
