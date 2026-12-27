@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kabinenpreise in data/preise.json eintragen.
 
-Aufruf:  python3 tools/preise_kabine.py <Innen|Außen|Balkon|Suite> <Rohdatei>
+Aufruf:  python3 tools/preise_kabine.py <Innen|Außen|Balkon|Suite|Junior Suite|Veranda|Familie|Einzel> <Rohdatei>
 
 Rohdatei: eine Reise pro Zeile
   Schiff|Reisename|Abreise TT.MM.JJ|Nächte|ab-Preis p. P. in Euro|inkl. Flug j/n
@@ -17,7 +17,7 @@ try:
 except Exception:
     TODAY = (datetime.datetime.utcnow() + datetime.timedelta(hours=1)).date().isoformat()
 TODAY = os.environ.get("PREIS_HEUTE", TODAY)
-CABS = ("Innen", "Außen", "Balkon", "Suite")
+CABS = ("Innen", "Außen", "Balkon", "Suite", "Junior Suite", "Veranda", "Familie", "Einzel")
 SHIPS = {"Mein Schiff %s" % x for x in ("1", "2", "3", "4", "5", "6", "7", "Relax", "Flow")}
 
 def main():
