@@ -15,7 +15,17 @@
 1329,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1879
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2026-12-28|10": {
 "t": "Jahresauftakt Kanaren & Madeira",
@@ -131,7 +141,17 @@
 2599,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2879
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-01-06|14": {
 "t": "Karibische Inselwelten",
@@ -146,7 +166,17 @@
 1329,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1429
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-01-07|14": {
 "t": "Kanaren und Kapverden",
@@ -176,7 +206,17 @@
 1199,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1199
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-01-08|14": {
 "t": "Karibische Inseln",
@@ -206,7 +246,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1139
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-01-10|7": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -221,7 +271,17 @@
 629,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+679
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-01-10|7": {
 "t": "Kanaren mit Madeira",
@@ -236,7 +296,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1199
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-01-11|14": {
 "t": "Karibische Inseln",
@@ -251,7 +321,17 @@
 1329,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1529
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-01-13|14": {
 "t": "Karibische Inselwelten",
@@ -266,7 +346,17 @@
 1329,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1429
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-01-14|7": {
 "t": "Kanaren mit Kapverden",
@@ -296,7 +386,17 @@
 1679,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1879
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-01-15|7": {
 "t": "Kanaren mit Marokko",
@@ -311,7 +411,17 @@
 899,
 "Balkon"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1149
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-01-17|7": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -341,7 +451,17 @@
 929,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+999
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-01-18|14": {
 "t": "Best of Mittelamerika",
@@ -356,7 +476,17 @@
 1899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2099
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-01-20|14": {
 "t": "Karibische Inselwelten",
@@ -371,7 +501,17 @@
 1329,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1429
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-01-20|13": {
 "t": "Faszination Südostasien",
@@ -401,7 +541,17 @@
 2149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2249
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-01-21|7": {
 "t": "Kanaren mit Marokko",
@@ -416,7 +566,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+949
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-01-22|14": {
 "t": "Karibische Inseln",
@@ -431,7 +591,17 @@
 1329,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1529
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-01-22|7": {
 "t": "Kanaren mit Madeira",
@@ -446,7 +616,17 @@
 999,
 "Balkon"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1099
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-01-24|7": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -461,7 +641,17 @@
 599,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+649
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-01-24|7": {
 "t": "Kanaren mit Madeira",
@@ -477,7 +667,18 @@
 1629,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1729
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 2|2027-01-25|14": {
 "t": "Karibische Inseln",
@@ -492,7 +693,17 @@
 1429,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1629
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-01-27|14": {
 "t": "Karibische Inselwelten",
@@ -507,7 +718,17 @@
 1329,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1429
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-01-28|14": {
 "t": "Kanaren, Madeira und marokkanisches Flair",
@@ -537,7 +758,17 @@
 999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1149
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-01-29|14": {
 "t": "Best of Mittelamerika",
@@ -582,7 +813,17 @@
 599,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+699
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-01-31|7": {
 "t": "Kanaren mit Madeira",
@@ -597,7 +838,17 @@
 779,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+779
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-02-01|14": {
 "t": "Best of Mittelamerika",
@@ -612,7 +863,17 @@
 2379,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2379
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-02-02|14": {
 "t": "Faszination Südostasien",
@@ -627,7 +888,17 @@
 2899,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2899
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-02-03|14": {
 "t": "Karibische Inselwelten",
@@ -642,7 +913,17 @@
 1679,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1679
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-02-04|14": {
 "t": "Kanaren, Madeira und marokkanisches Flair",
@@ -702,7 +983,17 @@
 829,
 "Balkon"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+949
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-02-07|14": {
 "t": "Höhepunkte des westlichen Mittelmeers",
@@ -727,7 +1018,17 @@
 749,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+779
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-02-07|7": {
 "t": "Kanaren mit Madeira",
@@ -742,7 +1043,17 @@
 799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+849
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-02-08|14": {
 "t": "Karibische Inseln",
@@ -757,7 +1068,17 @@
 1529,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1629
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-02-10|14": {
 "t": "Karibische Inselwelten",
@@ -772,7 +1093,17 @@
 1529,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1729
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-02-11|14": {
 "t": "Kanaren, Madeira und marokkanisches Flair",
@@ -802,7 +1133,17 @@
 799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1179
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-02-12|14": {
 "t": "Best of Mittelamerika",
@@ -832,7 +1173,17 @@
 799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+879
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-02-14|14": {
 "t": "Winterliches Norwegen",
@@ -908,7 +1259,18 @@
 3519,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3719
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 6|2027-02-16|14": {
 "t": "Faszination Südostasien",
@@ -938,7 +1300,17 @@
 1529,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1629
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-02-18|7": {
 "t": "Kanaren mit Marokko",
@@ -968,7 +1340,17 @@
 1429,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1629
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-02-19|7": {
 "t": "Kanaren mit Madeira",
@@ -983,7 +1365,17 @@
 729,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+799
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-02-21|14": {
 "t": "Höhepunkte des westlichen Mittelmeers",
@@ -998,7 +1390,17 @@
 1829,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2029
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-02-21|7": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -1013,7 +1415,17 @@
 729,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+799
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-02-21|7": {
 "t": "Kanaren mit Madeira",
@@ -1028,7 +1440,17 @@
 799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+899
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-02-22|14": {
 "t": "Karibische Inseln",
@@ -1044,7 +1466,18 @@
 3339,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3509
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2027-02-24|14": {
 "t": "Karibische Inselwelten",
@@ -1059,7 +1492,17 @@
 1729,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1829
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-02-25|14": {
 "t": "Kanaren mit Kapverden",
@@ -1074,7 +1517,17 @@
 1649,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2349
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-02-25|7": {
 "t": "Kanaren mit Kapverden",
@@ -1090,7 +1543,18 @@
 1359,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1579
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 1|2027-02-26|14": {
 "t": "Best of Mittelamerika",
@@ -1121,7 +1585,17 @@
 729,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+829
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-02-27|10": {
 "t": "Europas Westküste",
@@ -1136,7 +1610,17 @@
 1199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1299
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-02-27|9": {
 "t": "Europas Westküste",
@@ -1151,7 +1635,17 @@
 1199,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1199
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-02-28|7": {
 "t": "Faszination Mittelmeer",
@@ -1167,7 +1661,18 @@
 1349,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1399
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2027-02-28|7": {
 "t": "Kanaren mit Madeira",
@@ -1182,7 +1687,17 @@
 749,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+799
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-03-01|14": {
 "t": "Best of Mittelamerika",
@@ -1229,7 +1744,17 @@
 1949,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2349
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-03-04|7": {
 "t": "Kanaren mit Madeira",
@@ -1244,7 +1769,17 @@
 999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1299
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-03-05|14": {
 "t": "Karibische Inseln",
@@ -1259,7 +1794,17 @@
 1429,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1629
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-03-05|7": {
 "t": "Kanaren mit Madeira",
@@ -1274,7 +1819,17 @@
 799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+849
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-03-07|14": {
 "t": "La dolce vita und große Momente",
@@ -1289,7 +1844,17 @@
 2049,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2299
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-03-07|7": {
 "t": "Frühlingserwachen im Mittelmeer",
@@ -1305,7 +1870,18 @@
 1599,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1699
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2027-03-07|7": {
 "t": "Kanaren mit Madeira",
@@ -1320,7 +1896,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+879
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-03-08|14": {
 "t": "Karibische Inseln",
@@ -1336,7 +1922,18 @@
 2899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3099
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Flow|2027-03-08|7": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -1351,7 +1948,17 @@
 799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+829
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-03-09|7": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -1366,7 +1973,17 @@
 749,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+779
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-03-10|14": {
 "t": "Karibische Inselwelten",
@@ -1382,7 +1999,18 @@
 2899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2999
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 7|2027-03-11|14": {
 "t": "Kanaren, Madeira und marokkanisches Flair",
@@ -1397,7 +2025,17 @@
 1599,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1799
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-03-11|7": {
 "t": "Kanaren mit Marokko",
@@ -1412,7 +2050,17 @@
 799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+899
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-03-12|14": {
 "t": "Best of Mittelamerika",
@@ -1443,7 +2091,17 @@
 799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+879
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-03-14|7": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -1458,7 +2116,17 @@
 829,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+929
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-03-14|7": {
 "t": "Kanaren mit Madeira",
@@ -1473,7 +2141,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+929
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-03-15|14": {
 "t": "Best of Mittelamerika",
@@ -1489,7 +2167,18 @@
 3199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3299
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Flow|2027-03-15|7": {
 "t": "Faszination Mittelmeer",
@@ -1504,7 +2193,17 @@
 829,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+879
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-03-16|14": {
 "t": "Südostasien und Vietnam",
@@ -1534,7 +2233,17 @@
 779,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+799
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-03-17|22": {
 "t": "Karibik & Auszeit auf dem Atlantik",
@@ -1549,7 +2258,17 @@
 2599,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2999
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-03-18|14": {
 "t": "Kanaren mit Madeira",
@@ -1564,7 +2283,17 @@
 1639,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1889
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-03-18|7": {
 "t": "Kanaren mit Madeira",
@@ -1579,7 +2308,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+949
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-03-19|14": {
 "t": "Karibische Inseln",
@@ -1594,7 +2333,17 @@
 1529,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1529
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-03-19|7": {
 "t": "Kanaren mit Madeira",
@@ -1609,7 +2358,17 @@
 899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1099
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-03-21|7": {
 "t": "Kanaren mit Madeira",
@@ -1624,7 +2383,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1149
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-03-22|14": {
 "t": "Karibische Inseln",
@@ -1654,7 +2423,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1149
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-03-23|9": {
 "t": "Höhepunkte des westlichen Mittelmeers",
@@ -1669,7 +2448,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1149
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-03-24|15": {
 "t": "Auszeit auf dem Atlantik",
@@ -1684,7 +2473,17 @@
 1399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1589
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-03-25|14": {
 "t": "Kanaren mit Marokko",
@@ -1699,7 +2498,17 @@
 1739,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1789
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-03-25|7": {
 "t": "Blühende Azoren",
@@ -1714,7 +2523,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+949
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-03-26|14": {
 "t": "Best of Mittelamerika",
@@ -1730,7 +2549,18 @@
 2899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3099
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2027-03-26|7": {
 "t": "Kanaren mit Madeira",
@@ -1745,7 +2575,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1249
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-03-28|7": {
 "t": "Frühlingserwachen im Mittelmeer",
@@ -1760,7 +2600,17 @@
 1429,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1429
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-03-28|7": {
 "t": "Kanaren mit Madeira",
@@ -1775,7 +2625,17 @@
 949,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1049
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-03-29|14": {
 "t": "Best of Mittelamerika",
@@ -1791,7 +2651,18 @@
 2849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3049
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 6|2027-03-30|14": {
 "t": "Japans große Schätze",
@@ -1806,7 +2677,17 @@
 3899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+4499
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-03-31|9": {
 "t": "Sonniges Iberien und Marokko",
@@ -1821,7 +2702,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1149
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-04-01|7": {
 "t": "Kanaren mit Marokko",
@@ -1836,7 +2727,17 @@
 899,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+899
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-04-01|9": {
 "t": "Sonniges Iberien und Marokko",
@@ -1851,7 +2752,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1149
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-04-02|14": {
 "t": "Karibische Inseln",
@@ -1867,7 +2778,18 @@
 2899,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2899
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2027-04-02|7": {
 "t": "Kanaren mit Madeira",
@@ -1882,7 +2804,17 @@
 799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+899
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-04-04|14": {
 "t": "Westeuropas Vielfalt",
@@ -1897,7 +2829,17 @@
 2319,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2769
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-04-04|7": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -1912,7 +2854,17 @@
 799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+969
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-04-04|7": {
 "t": "Kanaren mit Madeira",
@@ -1927,7 +2879,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+949
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-04-05|14": {
 "t": "Karibische Inseln",
@@ -1943,7 +2905,18 @@
 2799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2899
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2027-04-08|15": {
 "t": "Von Bella Italia bis Istanbul",
@@ -1989,7 +2962,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1199
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-04-09|17": {
 "t": "Auszeit auf dem Atlantik",
@@ -2005,7 +2988,18 @@
 2099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2199
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Flow|2027-04-09|8": {
 "t": "Italiens Sonnenseiten",
@@ -2035,7 +3029,17 @@
 799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+899
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-04-10|9": {
 "t": "Metropolen des westlichen Mittelmeers",
@@ -2050,7 +3054,17 @@
 1369,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1499
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-04-11|4": {
 "t": "Mein Schiff Millennium Cruise",
@@ -2080,7 +3094,17 @@
 799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+899
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-04-12|14": {
 "t": "Auszeit auf dem Atlantik",
@@ -2096,7 +3120,18 @@
 2149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2199
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 6|2027-04-13|15": {
 "t": "Rund um Japan",
@@ -2136,7 +3171,17 @@
 749,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+749
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-04-16|20": {
 "t": "Auszeit auf dem Atlantik",
@@ -2151,7 +3196,17 @@
 2099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2399
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-04-16|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -2196,7 +3251,17 @@
 899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1129
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-04-17|10": {
 "t": "Sonniges Iberien und Marokko",
@@ -2211,7 +3276,17 @@
 1499,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1599
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-04-18|11": {
 "t": "Europas Westküste",
@@ -2221,7 +3296,17 @@
 1299,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1499
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-04-18|7": {
 "t": "Kanaren mit Madeira",
@@ -2236,7 +3321,17 @@
 999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1099
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-04-19|17": {
 "t": "Auszeit auf dem Atlantik",
@@ -2251,7 +3346,17 @@
 1699,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1849
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-04-19|10": {
 "t": "Sonniges Iberien und Marokko",
@@ -2266,7 +3371,17 @@
 1549,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1649
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-04-21|7": {
 "t": "Adults-only: Faszination Mittelmeer",
@@ -2341,7 +3456,17 @@
 1199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1399
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-04-26|7": {
 "t": "Faszination Mittelmeer",
@@ -2356,7 +3481,17 @@
 999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1099
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-04-27|8": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -2371,7 +3506,17 @@
 999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1099
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-04-28|9": {
 "t": "Adults-only: Inselglück im Mittelmeer",
@@ -2386,7 +3531,17 @@
 1499,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1699
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-04-28|14": {
 "t": "Die Vielfalt des Fernen Osten",
@@ -2401,7 +3556,17 @@
 3399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3599
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-04-29|7": {
 "t": "Faszination Norwegen",
@@ -2416,7 +3581,17 @@
 1349,
 "Balkon"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1379
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-04-29|7": {
 "t": "Faszination Mittelmeer",
@@ -2431,7 +3606,17 @@
 899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+999
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-04-30|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -2476,7 +3661,17 @@
 799,
 "Balkon"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+839
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-05-03|8": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -2491,7 +3686,17 @@
 1199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1699
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-05-04|10": {
 "t": "Schottisches Hochland und britischer Charme",
@@ -2506,7 +3711,17 @@
 2269,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2519
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-05-05|7": {
 "t": "La dolce vita",
@@ -2536,7 +3751,17 @@
 949,
 "Balkon"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1019
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-05-06|5": {
 "t": "Schlagerliner 5",
@@ -2551,7 +3776,17 @@
 1499,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1499
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-05-06|8": {
 "t": "Metropolen der Ostsee",
@@ -2597,7 +3832,18 @@
 4359,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+4359
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 4|2027-05-07|9": {
 "t": "Bella Italia und Kroatiens Highlights",
@@ -2612,7 +3858,17 @@
 1849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2299
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-05-07|7": {
 "t": "Inseln des Östlichen Mittelmeers",
@@ -2643,7 +3899,17 @@
 1769,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1969
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-05-11|5": {
 "t": "Fjordmomente zum Durchatmen",
@@ -2673,7 +3939,17 @@
 2399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2699
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-05-12|36": {
 "t": "Indischer Ozean mit Mauritius",
@@ -2689,7 +3965,18 @@
 7409,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+8159
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Flow|2027-05-12|7": {
 "t": "Faszination Mittelmeer",
@@ -2765,7 +4052,17 @@
 1169,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1269
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-05-16|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -2780,7 +4077,17 @@
 1729,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1729
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-05-18|10": {
 "t": "Metropolen der Ostsee intensiv",
@@ -2795,7 +4102,17 @@
 2599,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3119
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-05-19|8": {
 "t": "Bella Italia & spanische Fiesta",
@@ -2810,7 +4127,17 @@
 1529,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1529
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-05-20|8": {
 "t": "Bella Italia & spanische Fiesta",
@@ -2825,7 +4152,17 @@
 1429,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1549
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-05-21|11": {
 "t": "Europas Westküste",
@@ -2840,7 +4177,17 @@
 2199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2369
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-05-21|14": {
 "t": "Islands Naturwunder",
@@ -2855,7 +4202,17 @@
 2799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3049
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-05-21|14": {
 "t": "Vielfalt des Östlichen Mittelmeers",
@@ -2947,7 +4304,17 @@
 3099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3549
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-05-26|43": {
 "t": "Weltentdecker-Route",
@@ -2962,7 +4329,17 @@
 5199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+5879
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-05-27|10": {
 "t": "Sonniges Iberien und Marokko",
@@ -2977,7 +4354,17 @@
 2029,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2289
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-05-28|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -3022,7 +4409,17 @@
 549,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+579
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-05-28|10": {
 "t": "Sonniges Iberien und Marokko",
@@ -3037,7 +4434,17 @@
 2099,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2099
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-05-30|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -3052,7 +4459,17 @@
 1299,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1429
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-05-30|10": {
 "t": "Sommerträume in der Ostsee",
@@ -3067,7 +4484,17 @@
 2199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2869
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-05-30|7": {
 "t": "Norwegens Fjordwelten",
@@ -3082,7 +4509,17 @@
 1529,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1679
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-06-01|12": {
 "t": "Norwegens Fjordwelten mit Nordkap",
@@ -3097,7 +4534,17 @@
 3049,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3499
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-06-04|12": {
 "t": "Fjordland Norwegen",
@@ -3112,7 +4559,17 @@
 2449,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2899
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-06-04|14": {
 "t": "Griechenland intensiv mit Istanbul",
@@ -3157,7 +4614,17 @@
 2929,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3299
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-06-06|7": {
 "t": "Sonnenseiten der Adria",
@@ -3172,7 +4639,17 @@
 1579,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1829
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-06-06|9": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -3187,7 +4664,17 @@
 1739,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1959
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-06-06|7": {
 "t": "Norwegens Fjordwelten",
@@ -3232,7 +4719,17 @@
 2599,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2949
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-06-09|6": {
 "t": "Kleine Juwelen der Ostsee",
@@ -3247,7 +4744,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1419
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-06-11|14": {
 "t": "Frühsommer im Östlichen Mittelmeer",
@@ -3263,7 +4770,18 @@
 3129,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3329
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2027-06-11|7": {
 "t": "Vielfalt des Östlichen Mittelmeers",
@@ -3278,7 +4796,17 @@
 1349,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1449
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-06-13|12": {
 "t": "Ostsee intensiv",
@@ -3293,7 +4821,17 @@
 2799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3419
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-06-13|14": {
 "t": "Adria intensiv",
@@ -3308,7 +4846,17 @@
 2579,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2849
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-06-13|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -3323,7 +4871,17 @@
 1299,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1479
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-06-13|7": {
 "t": "Norwegens Fjordwelten",
@@ -3338,7 +4896,17 @@
 1499,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1779
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-06-15|14": {
 "t": "Sehnsuchtsziel Spitzbergen",
@@ -3353,7 +4921,17 @@
 2699,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2999
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-06-15|9": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -3368,7 +4946,17 @@
 1699,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1829
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-06-16|12": {
 "t": "Fjordland Norwegen",
@@ -3383,7 +4971,17 @@
 2449,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2949
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-06-16|9": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -3398,7 +4996,17 @@
 1499,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1699
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-06-17|21": {
 "t": "Transozean",
@@ -3413,7 +5021,17 @@
 1699,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1999
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-06-18|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -3428,7 +5046,17 @@
 2499,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2629
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-06-18|7": {
 "t": "Zauberhafte Inseln im Östlichen Mittelmeer",
@@ -3443,7 +5071,17 @@
 1249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1349
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-06-20|14": {
 "t": "Adria intensiv",
@@ -3458,7 +5096,17 @@
 2479,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2699
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-06-20|7": {
 "t": "Sonnenseiten der Adria",
@@ -3473,7 +5121,17 @@
 1199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1349
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-06-20|4": {
 "t": "Oslo entdecken: Entspannung im hohen Norden",
@@ -3488,7 +5146,17 @@
 729,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+779
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-06-21|12": {
 "t": "Islands Naturwunder",
@@ -3503,7 +5171,17 @@
 2399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2799
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-06-24|10": {
 "t": "Italiens Sonnenseiten",
@@ -3533,7 +5211,17 @@
 1029,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1249
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-06-25|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -3548,7 +5236,17 @@
 2349,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2529
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-06-25|7": {
 "t": "Zauberhafte Inseln",
@@ -3563,7 +5261,17 @@
 1179,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1279
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-06-25|10": {
 "t": "Italiens Sonnenseiten",
@@ -3578,7 +5286,17 @@
 1929,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2099
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-06-27|14": {
 "t": "Adria intensiv",
@@ -3593,7 +5311,17 @@
 2429,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2629
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-06-27|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -3608,7 +5336,17 @@
 1279,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1349
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-06-27|11": {
 "t": "Schönheiten des Nordens",
@@ -3623,7 +5361,17 @@
 1929,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2199
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-06-28|10": {
 "t": "Best of Großbritannien",
@@ -3653,7 +5401,17 @@
 2699,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2999
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-06-30|11": {
 "t": "Metropolen der Ostsee",
@@ -3668,7 +5426,17 @@
 2099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2399
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-07-02|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -3683,7 +5451,17 @@
 2399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2579
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-07-02|7": {
 "t": "Inselwelt zum Verlieben",
@@ -3698,7 +5476,17 @@
 1149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1229
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-07-03|12": {
 "t": "Sommerzauber in Norwegen",
@@ -3713,7 +5501,17 @@
 2399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2899
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-07-04|14": {
 "t": "Adria intensiv",
@@ -3728,7 +5526,17 @@
 2379,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2629
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-07-04|7": {
 "t": "Sonnenseiten der Adria",
@@ -3743,7 +5551,17 @@
 1129,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1299
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-07-04|9": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -3758,7 +5576,17 @@
 1399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1499
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-07-05|9": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -3773,7 +5601,17 @@
 1349,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1449
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-07-08|12": {
 "t": "Rund um die grüne Insel",
@@ -3788,7 +5626,17 @@
 2849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3369
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-07-08|7": {
 "t": "Iberische Sonnenseiten",
@@ -3803,7 +5651,17 @@
 1379,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1399
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-07-08|11": {
 "t": "Norwegens Fjordwelten",
@@ -3818,7 +5676,17 @@
 2329,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2629
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-07-09|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -3833,7 +5701,17 @@
 1999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2149
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-07-09|7": {
 "t": "Schönheiten der Ägäis",
@@ -3848,7 +5726,17 @@
 999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1099
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-07-11|7": {
 "t": "Stippvisite ins Nordland",
@@ -3863,7 +5751,17 @@
 1499,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1499
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-07-11|14": {
 "t": "Adria intensiv",
@@ -3878,7 +5776,17 @@
 2529,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2799
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-07-11|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -3893,7 +5801,17 @@
 1149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1249
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-07-13|7": {
 "t": "Metropolen der Ostsee",
@@ -3908,7 +5826,17 @@
 1999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2329
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-07-13|9": {
 "t": "Italiens Sonnenseiten",
@@ -3953,7 +5881,17 @@
 2279,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2899
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-07-15|14": {
 "t": "Sommerzeit an der Westküste",
@@ -3968,7 +5906,17 @@
 2499,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2699
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-07-15|7": {
 "t": "Sommerzeit an der Westküste",
@@ -3983,7 +5931,17 @@
 1249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1299
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-07-16|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -3998,7 +5956,17 @@
 2099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2349
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-07-16|7": {
 "t": "Inselwelt zum Verlieben",
@@ -4013,7 +5981,17 @@
 1049,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1149
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-07-18|7": {
 "t": "Norwegens Fjordwelten",
@@ -4028,7 +6006,17 @@
 1899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2099
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-07-18|7": {
 "t": "Sonnenseiten der Adria",
@@ -4043,7 +6031,17 @@
 1199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1299
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-07-19|14": {
 "t": "Im Land der Mitternachtssonne",
@@ -4058,7 +6056,17 @@
 2699,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2999
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-07-20|13": {
 "t": "Islands Naturwunder",
@@ -4073,7 +6081,17 @@
 2679,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3049
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-07-20|17": {
 "t": "Große Abwechslung im Hohen Norden",
@@ -4088,7 +6106,17 @@
 4279,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+5499
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-07-22|14": {
 "t": "Rund um die Iberische Halbinsel",
@@ -4103,7 +6131,17 @@
 2349,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2699
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-07-22|7": {
 "t": "Sommerzeit an der Westküste mit Marokko",
@@ -4118,7 +6156,17 @@
 1249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1429
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-07-22|10": {
 "t": "Sonniges Iberien und Marokko",
@@ -4133,7 +6181,17 @@
 1769,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2079
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-07-23|14": {
 "t": "Vielfalt des Östlichen Mittelmeers",
@@ -4148,7 +6206,17 @@
 2579,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2749
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-07-23|7": {
 "t": "Zauberhafte Inseln",
@@ -4163,7 +6231,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1249
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-07-23|10": {
 "t": "Sonniges Iberien und Marokko",
@@ -4178,7 +6256,17 @@
 1769,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1849
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-07-25|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -4193,7 +6281,17 @@
 1149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1279
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-07-27|12": {
 "t": "Norwegens Fjordwelten mit Geiranger",
@@ -4208,7 +6306,17 @@
 2799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3479
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-07-29|14": {
 "t": "Rund um die Iberische Halbinsel",
@@ -4223,7 +6331,17 @@
 2349,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2599
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-07-29|7": {
 "t": "Sommerzeit an der Westküste",
@@ -4238,7 +6356,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1199
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-07-30|14": {
 "t": "Vielfalt des Östlichen Mittelmeers",
@@ -4253,7 +6381,17 @@
 2779,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2779
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-07-30|7": {
 "t": "Vielfalt des Östlichen Mittelmeers",
@@ -4268,7 +6406,17 @@
 1249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1329
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-08-01|10": {
 "t": "Sommerträume in der Ostsee",
@@ -4283,7 +6431,17 @@
 2099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2399
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-08-01|14": {
 "t": "Adria intensiv",
@@ -4298,7 +6456,17 @@
 2479,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2679
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-08-01|7": {
 "t": "Sonnenseiten der Adria",
@@ -4313,7 +6481,17 @@
 1349,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1429
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-08-01|9": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -4328,7 +6506,17 @@
 1519,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1669
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-08-02|13": {
 "t": "Fjordland Norwegen",
@@ -4358,7 +6546,17 @@
 1349,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1549
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-08-02|9": {
 "t": "Norwegens Fjordwelten",
@@ -4373,7 +6571,17 @@
 2079,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2349
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-08-05|14": {
 "t": "Rund um die Iberische Halbinsel",
@@ -4388,7 +6596,17 @@
 2429,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2679
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-08-05|7": {
 "t": "Sommerzeit an der Westküste mit Marokko",
@@ -4403,7 +6621,17 @@
 1199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1329
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-08-06|14": {
 "t": "Vielfalt des Östlichen Mittelmeers",
@@ -4418,7 +6646,17 @@
 2829,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2829
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-08-06|7": {
 "t": "Vielfalt des Östlichen Mittelmeers",
@@ -4433,7 +6671,17 @@
 1429,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1429
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-08-06|2": {
 "t": "Kopenhagen erleben: Feiern an Bord & Hygge an Land",
@@ -4448,7 +6696,17 @@
 549,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+599
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-08-08|12": {
 "t": "Islands Naturwunder",
@@ -4463,7 +6721,17 @@
 2199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2499
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-08-08|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -4479,7 +6747,18 @@
 1539,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1639
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Flow|2027-08-10|9": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -4494,7 +6773,17 @@
 1349,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1549
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-08-11|12": {
 "t": "Sommerzauber in Norwegen",
@@ -4509,7 +6798,17 @@
 2399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2799
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-08-11|9": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -4524,7 +6823,17 @@
 1299,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1549
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-08-11|11": {
 "t": "Norwegens Fjordwelten",
@@ -4539,7 +6848,17 @@
 2179,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2349
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-08-12|18": {
 "t": "Von der Westküste zu den Azoren",
@@ -4554,7 +6873,17 @@
 3049,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3219
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-08-12|7": {
 "t": "Sommerzeit an der Westküste",
@@ -4569,7 +6898,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1199
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-08-13|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -4584,7 +6923,17 @@
 2249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2749
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-08-13|7": {
 "t": "Inselwelt zum Verlieben",
@@ -4599,7 +6948,17 @@
 1149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1379
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-08-15|12": {
 "t": "Westeuropas Vielfalt",
@@ -4629,7 +6988,17 @@
 1149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1279
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-08-19|11": {
 "t": "Abenteuerwelt Azoren",
@@ -4644,7 +7013,17 @@
 1799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1989
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-08-19|10": {
 "t": "Italiens Sonnenseiten",
@@ -4674,7 +7053,17 @@
 2049,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2249
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-08-20|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -4689,7 +7078,17 @@
 2499,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2649
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-08-20|7": {
 "t": "Zauberhafte Inseln",
@@ -4704,7 +7103,17 @@
 1149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1249
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-08-20|10": {
 "t": "Italiens Sonnenseiten",
@@ -4719,7 +7128,17 @@
 1799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2099
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-08-22|14": {
 "t": "Adria intensiv",
@@ -4734,7 +7153,17 @@
 2699,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2879
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-08-22|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -4749,7 +7178,17 @@
 1149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1279
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-08-22|7": {
 "t": "Metropolen der Ostsee",
@@ -4779,7 +7218,17 @@
 1529,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1579
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-08-23|7": {
 "t": "Norwegens Fjordwelten",
@@ -4789,7 +7238,17 @@
 1299,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1529
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-08-27|10": {
 "t": "Europas Westküste",
@@ -4819,7 +7278,17 @@
 1229,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1299
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-08-29|14": {
 "t": "Adria intensiv",
@@ -4829,7 +7298,17 @@
 2799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2979
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-08-29|7": {
 "t": "Sonnenseiten der Adria",
@@ -4839,7 +7318,17 @@
 1379,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1549
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-08-29|10": {
 "t": "Metropolen der Ostsee intensiv",
@@ -4849,7 +7338,17 @@
 2199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2619
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-08-29|9": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -4859,7 +7358,17 @@
 1299,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1549
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-08-29|7": {
 "t": "Norwegen mit Geirangerfjord",
@@ -4869,7 +7378,17 @@
 1429,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1579
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-08-30|15": {
 "t": "Transatlantikreise USA",
@@ -4884,7 +7403,17 @@
 2079,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2399
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-08-30|10": {
 "t": "Großbritanniens nordische Schönheiten",
@@ -4899,7 +7428,17 @@
 2169,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2519
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-08-30|9": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -4914,7 +7453,17 @@
 1249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1449
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-09-03|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -4944,7 +7493,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1249
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-09-05|14": {
 "t": "Adria intensiv",
@@ -4959,7 +7518,17 @@
 2929,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3099
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-09-05|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -4974,7 +7543,17 @@
 1399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1529
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-09-05|7": {
 "t": "Vielfalt Norwegens",
@@ -4989,7 +7568,17 @@
 1349,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1529
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-09-06|9": {
 "t": "Glanzlichter des Westlichen Mittelmeers",
@@ -5019,7 +7608,17 @@
 1399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1649
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-09-08|12": {
 "t": "Ostsee mit Stockholm",
@@ -5049,7 +7648,17 @@
 1349,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1499
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-09-09|5": {
 "t": "Küstenzauber am Ärmelkanal",
@@ -5064,7 +7673,17 @@
 919,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+999
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-09-09|3": {
 "t": "Feiern unterm Sternenhimmel im Nordland",
@@ -5109,7 +7728,17 @@
 1549,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1649
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-09-12|7": {
 "t": "Norwegens Fjordwelten",
@@ -5139,7 +7768,17 @@
 1229,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1359
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-09-14|14": {
 "t": "Ostküste der USA und Kanada",
@@ -5154,7 +7793,17 @@
 1799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2079
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-09-14|10": {
 "t": "Fleetopia: Spaniens und Portugals Küsten voller Entdeckungen",
@@ -5169,7 +7818,17 @@
 2019,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2219
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-09-15|8": {
 "t": "Fleetopia: Faszination zwischen Atlantik und Mittelmeer",
@@ -5184,7 +7843,17 @@
 1629,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1799
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-09-16|10": {
 "t": "Fleetopia: Faszinierende Küsten zwischen Marokko und Spanien",
@@ -5199,7 +7868,17 @@
 2169,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2449
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-09-17|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -5214,7 +7893,17 @@
 2849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2949
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-09-17|7": {
 "t": "Ägypten und Griechische Inseln",
@@ -5229,7 +7918,17 @@
 1569,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1629
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-09-17|10": {
 "t": "Fleetopia: Faszinierende Küsten zwischen Marokko und Spanien",
@@ -5244,7 +7943,17 @@
 2249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2449
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-09-18|8": {
 "t": "Adults-only: Norwegen mit Geirangerfjord",
@@ -5259,7 +7968,17 @@
 1949,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2229
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-09-19|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -5274,7 +7993,17 @@
 1379,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1599
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-09-19|7": {
 "t": "Metropolen der Ostsee",
@@ -5289,7 +8018,17 @@
 1249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1399
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-09-20|10": {
 "t": "Zeitlose Ostsee, hyggeliges Kopenhagen",
@@ -5304,7 +8043,17 @@
 2299,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2469
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-09-23|7": {
 "t": "Faszination Mittelmeer",
@@ -5319,7 +8068,17 @@
 1329,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1519
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-09-24|4": {
 "t": "Jeckliner im Sunnesching",
@@ -5364,7 +8123,17 @@
 1329,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1349
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-09-26|7": {
 "t": "Sonnenseiten der Adria",
@@ -5379,7 +8148,17 @@
 1449,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1649
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-09-26|12": {
 "t": "Metropolen der Ostsee",
@@ -5394,7 +8173,17 @@
 2199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2469
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-09-26|7": {
 "t": "Metropolen der Ostsee",
@@ -5409,7 +8198,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1199
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-09-26|10": {
 "t": "Italiens Sonnenseiten",
@@ -5424,7 +8223,17 @@
 1649,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1929
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-09-26|7": {
 "t": "Adults-only: Norwegens Fjordwelten",
@@ -5454,7 +8263,17 @@
 1519,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1669
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-09-28|10": {
 "t": "Florida und Bahamas",
@@ -5469,7 +8288,17 @@
 1329,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1479
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-09-28|5": {
 "t": "Rainbow Cruise: The next chapter",
@@ -5484,7 +8313,17 @@
 999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1099
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-09-30|3": {
 "t": "Feiern unterm Sternenhimmel & Nordische Stadtträume",
@@ -5499,7 +8338,17 @@
 879,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+879
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-10-01|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -5544,7 +8393,17 @@
 1399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1599
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-10-03|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -5559,7 +8418,17 @@
 1199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1279
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-10-03|5": {
 "t": "Hygge & Meer im Norden entdecken",
@@ -5574,7 +8443,17 @@
 1049,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1119
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-10-03|8": {
 "t": "Fjordland Norwegen",
@@ -5589,7 +8468,17 @@
 1349,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1529
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-10-06|11": {
 "t": "Europas Westküste",
@@ -5604,7 +8493,17 @@
 1599,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1799
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-10-08|11": {
 "t": "Neuengland und Kanada",
@@ -5619,7 +8518,17 @@
 1249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1329
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-10-08|14": {
 "t": "Italiens Inseln und Höhepunkte",
@@ -5634,7 +8543,17 @@
 2639,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2959
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-10-08|7": {
 "t": "La dolce vita",
@@ -5649,7 +8568,17 @@
 1399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1519
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-10-08|14": {
 "t": "Zwischen Östlichem Mittelmeer und Bosporus",
@@ -5664,7 +8593,17 @@
 2649,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2749
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-10-08|7": {
 "t": "Inselwelten zum Verlieben",
@@ -5679,7 +8618,17 @@
 1249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1379
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-10-08|10": {
 "t": "Europas Westküste",
@@ -5694,7 +8643,17 @@
 1799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1969
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-10-10|16": {
 "t": "Sonnenseiten der Adria und Inselperlen",
@@ -5710,7 +8669,18 @@
 3279,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3559
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 4|2027-10-10|7": {
 "t": "Sonnenseiten der Adria",
@@ -5725,7 +8695,17 @@
 1349,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1479
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-10-10|10": {
 "t": "Metropolen der Ostsee",
@@ -5740,7 +8720,17 @@
 1399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1599
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-10-11|9": {
 "t": "Sonniges Iberien und Marokko",
@@ -5755,7 +8745,17 @@
 1469,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1599
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-10-11|9": {
 "t": "Norwegens Fjordwelten",
@@ -5770,7 +8770,17 @@
 1399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1599
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-10-15|7": {
 "t": "Höhepunkte des Westlichen Mittelmeers",
@@ -5785,7 +8795,17 @@
 1239,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1439
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-10-15|14": {
 "t": "Rund um die Ägais",
@@ -5800,7 +8820,17 @@
 2649,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2749
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-10-15|7": {
 "t": "Östliches Mittelmeer mit Istanbul",
@@ -5815,7 +8845,17 @@
 1449,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1499
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-10-17|9": {
 "t": "Zwischen Adriaküste und Inselperlen",
@@ -5830,7 +8870,17 @@
 1529,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1679
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-10-17|14": {
 "t": "Abwechslungsreiche Westküste",
@@ -5845,7 +8895,17 @@
 2599,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2899
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-10-18|19": {
 "t": "Transozean",
@@ -5861,7 +8921,18 @@
 3179,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3179
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 1|2027-10-19|10": {
 "t": "Florida und Bahamas",
@@ -5876,7 +8947,17 @@
 1249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1399
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-10-20|11": {
 "t": "Europas Westküste",
@@ -5891,7 +8972,17 @@
 1499,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1699
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-10-20|7": {
 "t": "Metropolen der Ostsee",
@@ -5906,7 +8997,17 @@
 999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1199
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-10-20|11": {
 "t": "Westküste mit Kanaren",
@@ -5921,7 +9022,17 @@
 1829,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1999
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-10-20|9": {
 "t": "Westküste mit Kanaren",
@@ -5936,7 +9047,17 @@
 1479,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1629
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-10-22|14": {
 "t": "Transatlantik",
@@ -5951,7 +9072,17 @@
 1519,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1769
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-10-22|17": {
 "t": "Transatlantik",
@@ -5966,7 +9097,17 @@
 1929,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1979
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-10-22|14": {
 "t": "Ägypten, Inselglück und La dolce vita",
@@ -5981,7 +9122,17 @@
 2299,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2519
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-10-22|7": {
 "t": "Ägypten und Griechische Inseln",
@@ -5996,7 +9147,17 @@
 1229,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1349
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-10-26|17": {
 "t": "Transatlantik",
@@ -6011,7 +9172,17 @@
 1779,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1999
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-10-26|20": {
 "t": "Transatlantik",
@@ -6026,7 +9197,17 @@
 2229,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2449
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-10-27|4": {
 "t": "Familienzeit im Norden: Hygge, Abenteuer & Meer",
@@ -6041,7 +9222,17 @@
 699,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+749
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-10-29|12": {
 "t": "USA Ostküste & Karibiksonne",
@@ -6056,7 +9247,17 @@
 1779,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1899
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-10-29|19": {
 "t": "USA Ostküste & Karibiksonne",
@@ -6071,7 +9272,17 @@
 2829,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3079
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-10-29|7": {
 "t": "Mediterrane Auszeit",
@@ -6086,7 +9297,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1219
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-10-29|7": {
 "t": "Kanaren mit Madeira",
@@ -6101,7 +9322,17 @@
 1249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1349
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-10-31|11": {
 "t": "Von Europas Westküste zu den Kanaren",
@@ -6116,7 +9347,17 @@
 1579,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1729
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-10-31|7": {
 "t": "Norwegische Aussichten",
@@ -6131,7 +9372,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1219
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-10-31|7": {
 "t": "Kanaren mit Madeira",
@@ -6146,7 +9397,17 @@
 1299,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1349
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-11-05|14": {
 "t": "Best of Mittelamerika",
@@ -6157,7 +9418,17 @@
 3239,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3369
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-11-05|18": {
 "t": "Transozean",
@@ -6167,7 +9438,17 @@
 1949,
 "Außen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1949
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-11-05|19": {
 "t": "Transozean",
@@ -6187,7 +9468,17 @@
 1029,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1099
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-11-06|25": {
 "t": "Indischer Ozean mit Mauritius",
@@ -6198,7 +9489,17 @@
 5169,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+5639
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-11-07|13": {
 "t": "Zauberhaftes Norwegen und Ostseemetropolen",
@@ -6208,7 +9509,17 @@
 1919,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2119
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-11-07|7": {
 "t": "Schönheiten der Ostsee",
@@ -6218,7 +9529,17 @@
 1049,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1149
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-11-07|7": {
 "t": "Kanaren mit Marokko",
@@ -6228,7 +9549,17 @@
 1049,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1099
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-11-08|14": {
 "t": "Best of Mittelamerika",
@@ -6244,7 +9575,17 @@
 3119,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3389
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-11-10|14": {
 "t": "Karibische Inselwelten",
@@ -6260,7 +9601,17 @@
 3069,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3299
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-11-11|14": {
 "t": "Kanaren, Madeira und marokkanisches Flair",
@@ -6275,7 +9626,17 @@
 1949,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2129
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-11-11|7": {
 "t": "Kanaren mit Madeira",
@@ -6290,7 +9651,17 @@
 999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1129
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-11-12|14": {
 "t": "Karibische Inseln",
@@ -6306,7 +9677,18 @@
 3169,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3349
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2027-11-12|7": {
 "t": "Kanaren mit Madeira",
@@ -6321,7 +9703,17 @@
 999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1049
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-11-14|11": {
 "t": "Norwegens Highlights und Kopenhagen",
@@ -6336,7 +9728,17 @@
 1599,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1749
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-11-14|6": {
 "t": "Norwegische Aussichten",
@@ -6351,7 +9753,17 @@
 949,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1019
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-11-14|7": {
 "t": "Kanaren mit Madeira",
@@ -6366,7 +9778,17 @@
 979,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1079
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-11-15|14": {
 "t": "Karibische Inseln",
@@ -6382,7 +9804,18 @@
 3219,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3389
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 1|2027-11-17|14": {
 "t": "Karibische Inselwelten",
@@ -6398,7 +9831,18 @@
 3019,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3249
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 2|2027-11-18|14": {
 "t": "Winterliches Norwegen",
@@ -6413,7 +9857,17 @@
 2199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2599
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-11-18|14": {
 "t": "Kanaren, Madeira und marokkanisches Flair",
@@ -6428,7 +9882,17 @@
 1879,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2049
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-11-18|7": {
 "t": "Kanaren mit Marokko",
@@ -6443,7 +9907,17 @@
 979,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1079
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-11-19|14": {
 "t": "Best of Mittelamerika",
@@ -6459,7 +9933,18 @@
 3019,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3219
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2027-11-19|7": {
 "t": "Kanaren mit Madeira",
@@ -6474,7 +9959,17 @@
 929,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+979
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-11-20|12": {
 "t": "Norwegens Highlights und Kopenhagen",
@@ -6490,7 +9985,18 @@
 2134,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2284
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Flow|2027-11-20|5": {
 "t": "Skandinavische Auszeit",
@@ -6506,7 +10012,18 @@
 1184,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1254
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2027-11-21|7": {
 "t": "Kanaren mit Madeira",
@@ -6521,7 +10038,17 @@
 899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+999
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-11-22|14": {
 "t": "Best of Mittelamerika",
@@ -6537,7 +10064,18 @@
 2889,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3089
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2027-11-23|14": {
 "t": "Südafrika und Inselparadiese",
@@ -6552,7 +10090,17 @@
 1899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2229
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-11-24|14": {
 "t": "Karibische Inselwelten",
@@ -6568,7 +10116,18 @@
 2969,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3199
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2027-11-24|14": {
 "t": "Südafrika und Inselparadiese",
@@ -6583,7 +10142,17 @@
 1899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2129
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-11-25|14": {
 "t": "Kanaren mit Kapverden",
@@ -6598,7 +10167,17 @@
 1879,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2049
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-11-25|7": {
 "t": "Kanaren mit Madeira",
@@ -6613,7 +10192,17 @@
 949,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1049
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-11-25|7": {
 "t": "Norwegische Aussichten",
@@ -6629,7 +10218,18 @@
 1439,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1539
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 4|2027-11-26|14": {
 "t": "Karibische Inseln",
@@ -6645,7 +10245,18 @@
 2999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3199
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2027-11-26|7": {
 "t": "Kanaren mit Madeira",
@@ -6660,7 +10271,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+949
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-11-28|7": {
 "t": "Kanaren mit Madeira",
@@ -6675,7 +10296,17 @@
 899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+949
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-11-29|14": {
 "t": "Karibische Inseln",
@@ -6691,7 +10322,18 @@
 2999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3199
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 1|2027-12-01|14": {
 "t": "Karibische Inselwelten",
@@ -6707,7 +10349,18 @@
 2949,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3149
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 6|2027-12-01|13": {
 "t": "Faszination Südostasien",
@@ -6722,7 +10375,17 @@
 1979,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2049
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-12-02|7": {
 "t": "Metropolen der Ostsee",
@@ -6737,7 +10400,17 @@
 1029,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1179
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-12-02|14": {
 "t": "Kanaren, Kapverden und marokkanisches Flair",
@@ -6752,7 +10425,17 @@
 1779,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1949
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-12-02|7": {
 "t": "Kanaren mit Kapverdischen Inseln",
@@ -6767,7 +10450,17 @@
 949,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1049
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-12-02|7": {
 "t": "Vielfalt Norwegens",
@@ -6783,7 +10476,18 @@
 1489,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1609
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 3|2027-12-03|14": {
 "t": "Best of Mittelamerika",
@@ -6799,7 +10503,18 @@
 2919,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3219
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2027-12-03|7": {
 "t": "Kanaren mit Madeira",
@@ -6814,7 +10529,17 @@
 829,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+929
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-12-05|7": {
 "t": "Kanaren mit Madeira",
@@ -6829,7 +10554,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+929
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-12-06|14": {
 "t": "Best of Mittelamerika",
@@ -6845,7 +10580,18 @@
 2869,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3049
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2027-12-07|14": {
 "t": "Südafrika und Inselparadiese",
@@ -6860,7 +10606,17 @@
 1749,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1949
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-12-08|14": {
 "t": "Karibische Inselwelten",
@@ -6876,7 +10632,18 @@
 2899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3099
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2027-12-08|14": {
 "t": "Südafrika und Inselparadiese",
@@ -6891,7 +10658,17 @@
 1749,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1949
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-12-09|14": {
 "t": "Zauberhaftes Norwegen und Ostseemetropolen",
@@ -6906,7 +10683,17 @@
 1919,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2219
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-12-09|7": {
 "t": "Metropolen der Ostsee",
@@ -6921,7 +10708,17 @@
 999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1179
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-12-09|14": {
 "t": "Kanaren, Madeira und marokkanisches Flair",
@@ -6936,7 +10733,17 @@
 1599,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1749
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-12-09|7": {
 "t": "Kanaren mit Marokko",
@@ -6951,7 +10758,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+929
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-12-09|7": {
 "t": "Vielfalt Norwegens",
@@ -6967,7 +10784,18 @@
 1489,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1609
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2027-12-10|7": {
 "t": "Kanaren mit Madeira",
@@ -6982,7 +10810,17 @@
 829,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+879
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-12-13|14": {
 "t": "Festtage in der Karibik",
@@ -6998,7 +10836,18 @@
 2849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3049
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 6|2027-12-14|14": {
 "t": "Festtage in Südostasien",
@@ -7013,7 +10862,17 @@
 1779,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1829
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-12-15|14": {
 "t": "Festtage in der Karibik",
@@ -7029,7 +10888,18 @@
 2899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3099
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 2|2027-12-16|7": {
 "t": "Kleine Winterreise nach Norwegen",
@@ -7044,7 +10914,17 @@
 979,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1129
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-12-16|14": {
 "t": "Kanaren, Madeira und marokkanisches Flair",
@@ -7059,7 +10939,17 @@
 1829,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1999
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-12-16|7": {
 "t": "Kanaren mit Madeira",
@@ -7074,7 +10964,17 @@
 799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+879
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-12-16|7": {
 "t": "Norwegische Aussichten",
@@ -7090,7 +10990,18 @@
 1409,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1509
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 3|2027-12-17|14": {
 "t": "Festtage in Mittelamerika",
@@ -7106,7 +11017,18 @@
 2969,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3169
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2027-12-17|11": {
 "t": "Festtage Kanaren und Spaniens Süden",
@@ -7121,7 +11043,17 @@
 1549,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1699
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-12-19|10": {
 "t": "Festtage Kanaren und Spaniens Süden",
@@ -7136,7 +11068,17 @@
 1479,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1629
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-12-20|14": {
 "t": "Festtage in Mittelamerika",
@@ -7152,7 +11094,18 @@
 3869,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+4149
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2027-12-21|14": {
 "t": "Festtage in Südafrika und im Indischen Ozean",
@@ -7167,7 +11120,17 @@
 2249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2549
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-12-22|14": {
 "t": "Festtage in der Karibik",
@@ -7182,7 +11145,17 @@
 2029,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2249
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2027-12-22|14": {
 "t": "Festtage in Südafrika und im Indischen Ozean",
@@ -7197,7 +11170,17 @@
 2249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2549
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2027-12-23|17": {
 "t": "Westküste Europas und Kanaren",
@@ -7212,7 +11195,17 @@
 2929,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3349
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-12-23|14": {
 "t": "Festtage Kanaren & Madeira",
@@ -7227,7 +11220,17 @@
 2479,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2729
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-12-23|7": {
 "t": "Festtage Kanaren & Marokko",
@@ -7242,7 +11245,17 @@
 1049,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1149
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2027-12-23|12": {
 "t": "Weihnachtszeit entlang der Westküste",
@@ -7258,7 +11271,18 @@
 2619,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2819
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 4|2027-12-24|14": {
 "t": "Festtage in der Karibik",
@@ -7273,7 +11297,17 @@
 2499,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2799
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2027-12-27|14": {
 "t": "Jahresauftakt in der Karibik",
@@ -7288,7 +11322,17 @@
 1979,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2129
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2027-12-28|14": {
 "t": "Jahresauftakt in Südostasien",
@@ -7303,7 +11347,17 @@
 1829,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2129
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2027-12-28|10": {
 "t": "Jahresauftakt Spaniens Süden und Kanaren",
@@ -7318,7 +11372,17 @@
 1999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2179
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2027-12-29|14": {
 "t": "Jahresauftakt in der Karibik",
@@ -7334,7 +11398,18 @@
 3149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3349
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2027-12-29|11": {
 "t": "Jahresauftakt Spaniens Süden und Kanaren",
@@ -7349,7 +11424,17 @@
 2199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2399
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-12-30|14": {
 "t": "Jahresauftakt Kanaren & Madeira",
@@ -7364,7 +11449,17 @@
 2249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2479
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2027-12-30|7": {
 "t": "Jahresauftakt Kanarische Inseln",
@@ -7379,7 +11474,17 @@
 1449,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1599
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2027-12-31|14": {
 "t": "Jahresauftakt in Mittelamerika",
@@ -7395,7 +11500,18 @@
 2849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3099
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 3|2028-01-03|14": {
 "t": "Best of Mittelamerika",
@@ -7411,7 +11527,18 @@
 2919,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3119
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2028-01-04|14": {
 "t": "Südafrika und Inselparadiese",
@@ -7426,7 +11553,17 @@
 1799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1999
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-01-04|19": {
 "t": "Zeitlose Kanaren",
@@ -7442,7 +11579,18 @@
 3089,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3459
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 1|2028-01-05|14": {
 "t": "Karibische Inselwelten",
@@ -7458,7 +11606,18 @@
 2819,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3049
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2028-01-05|14": {
 "t": "Südafrika und Inselparadiese",
@@ -7473,7 +11632,17 @@
 1799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1999
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-01-06|14": {
 "t": "Kanaren, Madeira und marokkanisches Flair",
@@ -7488,7 +11657,17 @@
 1599,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1779
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-01-06|7": {
 "t": "Kanaren mit Marokko",
@@ -7503,7 +11682,17 @@
 829,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+929
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-01-07|14": {
 "t": "Karibische Inseln",
@@ -7519,7 +11708,18 @@
 3069,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3269
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2028-01-07|7": {
 "t": "Kanaren mit Madeira",
@@ -7534,7 +11734,17 @@
 749,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+829
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-01-09|7": {
 "t": "Kanaren mit Madeira",
@@ -7549,7 +11759,17 @@
 779,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+849
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-01-10|14": {
 "t": "Karibische Inseln",
@@ -7565,7 +11785,18 @@
 2999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3199
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 6|2028-01-11|14": {
 "t": "Faszination Südostasien",
@@ -7580,7 +11811,17 @@
 2099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2249
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-01-12|14": {
 "t": "Karibische Inselwelten",
@@ -7596,7 +11837,18 @@
 3019,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3219
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 7|2028-01-13|14": {
 "t": "Kanaren mit Kapverdischen Inseln",
@@ -7611,7 +11863,17 @@
 1649,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1849
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-01-13|7": {
 "t": "Kanaren mit Madeira",
@@ -7626,7 +11888,17 @@
 799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+899
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-01-14|14": {
 "t": "Best of Mittelamerika",
@@ -7642,7 +11914,18 @@
 2919,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3169
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2028-01-14|7": {
 "t": "Kanaren mit Marokko",
@@ -7657,7 +11940,17 @@
 779,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+849
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-01-16|7": {
 "t": "Kanaren mit Marokko",
@@ -7672,7 +11965,17 @@
 799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+879
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-01-17|14": {
 "t": "Best of Mittelamerika",
@@ -7688,7 +11991,18 @@
 2939,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3189
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2028-01-18|14": {
 "t": "Südafrika und Inselparadiese",
@@ -7703,7 +12017,17 @@
 1799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1999
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-01-19|14": {
 "t": "Karibische Inselwelten",
@@ -7719,7 +12043,18 @@
 3019,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3219
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2028-01-19|14": {
 "t": "Südafrika und Inselparadiese",
@@ -7734,7 +12069,17 @@
 1799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1999
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-01-20|14": {
 "t": "Kanaren mit Kapverdischen Inseln",
@@ -7749,7 +12094,17 @@
 1679,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1849
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-01-20|7": {
 "t": "Kanaren mit Kapverdischen Inseln",
@@ -7764,7 +12119,17 @@
 879,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+979
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-01-21|14": {
 "t": "Karibische Inseln",
@@ -7780,7 +12145,18 @@
 3069,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3269
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2028-01-21|7": {
 "t": "Kanaren mit Madeira",
@@ -7795,7 +12171,17 @@
 779,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+829
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-01-23|14": {
 "t": "Auszeit an iberischen Küsten",
@@ -7811,7 +12197,18 @@
 2459,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2659
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2028-01-23|7": {
 "t": "Kanaren mit Madeira",
@@ -7826,7 +12223,17 @@
 779,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+849
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-01-24|14": {
 "t": "Karibische Inseln",
@@ -7842,7 +12249,18 @@
 2969,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3169
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 6|2028-01-25|14": {
 "t": "Südostasien und Vietnam",
@@ -7857,7 +12275,17 @@
 2399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2599
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-01-26|14": {
 "t": "Karibische Inselwelten",
@@ -7873,7 +12301,18 @@
 3019,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3249
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 7|2028-01-27|14": {
 "t": "Kanaren, Madeira und marokkanisches Flair",
@@ -7888,7 +12327,17 @@
 1599,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1749
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-01-27|7": {
 "t": "Kanaren mit Marokko",
@@ -7903,7 +12352,17 @@
 829,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+899
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-01-28|14": {
 "t": "Best of Mittelamerika",
@@ -7919,7 +12378,18 @@
 2969,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3169
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2028-01-28|7": {
 "t": "Kanaren mit Madeira",
@@ -7934,7 +12404,17 @@
 779,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+849
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-01-30|7": {
 "t": "Kanaren mit Madeira",
@@ -7949,7 +12429,17 @@
 799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+879
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-01-31|14": {
 "t": "Best of Mittelamerika",
@@ -7965,7 +12455,18 @@
 2949,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3119
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2028-02-01|14": {
 "t": "Südafrika und Inselparadiese",
@@ -7980,7 +12481,17 @@
 1849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2049
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-02-02|14": {
 "t": "Karibische Inselwelten",
@@ -7996,7 +12507,18 @@
 3019,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3249
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2028-02-02|14": {
 "t": "Südafrika und Inselparadiese",
@@ -8011,7 +12533,17 @@
 1849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2079
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-02-03|14": {
 "t": "Kanaren, Madeira und marokkanisches Flair",
@@ -8026,7 +12558,17 @@
 1599,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1779
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-02-03|7": {
 "t": "Kanaren mit Madeira",
@@ -8041,7 +12583,17 @@
 829,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+899
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-02-04|14": {
 "t": "Karibische Inseln",
@@ -8057,7 +12609,18 @@
 3149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3319
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2028-02-04|7": {
 "t": "Kanaren mit Madeira",
@@ -8072,7 +12635,17 @@
 779,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+879
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-02-06|36": {
 "t": "Karibische Auszeit",
@@ -8088,7 +12661,18 @@
 5739,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+6439
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2028-02-06|7": {
 "t": "Kanaren mit Madeira",
@@ -8103,7 +12687,17 @@
 829,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+899
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-02-07|14": {
 "t": "Karibische Inseln",
@@ -8119,7 +12713,18 @@
 3169,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3419
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 6|2028-02-08|14": {
 "t": "Südostasiens Höhepunkte",
@@ -8134,7 +12739,17 @@
 2379,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2579
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-02-09|14": {
 "t": "Karibische Inselwelten",
@@ -8150,7 +12765,18 @@
 3049,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3269
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 7|2028-02-10|14": {
 "t": "Kanaren, Madeira und marokkanisches Flair",
@@ -8165,7 +12791,17 @@
 1629,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1799
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-02-10|7": {
 "t": "Kanaren mit Marokko",
@@ -8180,7 +12816,17 @@
 829,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+899
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-02-11|14": {
 "t": "Best of Mittelamerika",
@@ -8196,7 +12842,18 @@
 2969,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3239
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2028-02-11|7": {
 "t": "Kanaren mit Madeira",
@@ -8211,7 +12868,17 @@
 799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+879
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-02-13|14": {
 "t": "Winterliches Norwegen",
@@ -8226,7 +12893,17 @@
 2149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2499
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-02-13|7": {
 "t": "Kanaren mit Madeira",
@@ -8241,7 +12918,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+929
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-02-14|14": {
 "t": "Best of Mittelamerika",
@@ -8257,7 +12944,18 @@
 2989,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3239
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2028-02-15|14": {
 "t": "Südafrika und Inselparadiese",
@@ -8267,7 +12965,17 @@
 1879,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2079
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-02-16|14": {
 "t": "Karibische Inselwelten",
@@ -8278,7 +12986,18 @@
 3049,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3269
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2028-02-16|14": {
 "t": "Südafrika und Inselparadiese",
@@ -8288,7 +13007,17 @@
 1779,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1979
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-02-17|14": {
 "t": "Kanaren mit Kapverdischen Inseln",
@@ -8298,7 +13027,17 @@
 1749,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1949
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-02-17|7": {
 "t": "Kanaren mit Madeira",
@@ -8308,7 +13047,17 @@
 829,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+929
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-02-18|14": {
 "t": "Karibische Inseln",
@@ -8319,7 +13068,18 @@
 3099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3319
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2028-02-18|7": {
 "t": "Kanaren mit Madeira",
@@ -8329,7 +13089,17 @@
 829,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+899
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-02-20|7": {
 "t": "Kanaren mit Madeira",
@@ -8339,7 +13109,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+929
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-02-21|14": {
 "t": "Karibische Inseln",
@@ -8355,7 +13135,18 @@
 2999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3219
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 6|2028-02-22|14": {
 "t": "Faszination Südostasien",
@@ -8370,7 +13161,17 @@
 1879,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2049
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-02-23|14": {
 "t": "Karibische Inselwelten",
@@ -8386,7 +13187,18 @@
 3049,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3269
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 7|2028-02-24|14": {
 "t": "Kanaren mit Kapverdischen Inseln",
@@ -8401,7 +13213,17 @@
 1799,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1979
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-02-24|7": {
 "t": "Kanaren mit Kapverdischen Inseln",
@@ -8416,7 +13238,17 @@
 949,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1049
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-02-25|14": {
 "t": "Best of Mittelamerika",
@@ -8432,7 +13264,18 @@
 2969,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3199
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2028-02-25|7": {
 "t": "Kanaren mit Marokko",
@@ -8447,7 +13290,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+929
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-02-27|14": {
 "t": "Winterliches Norwegen",
@@ -8462,7 +13315,17 @@
 2129,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2449
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-02-27|7": {
 "t": "Kanaren mit Marokko",
@@ -8477,7 +13340,17 @@
 879,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+949
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-02-28|14": {
 "t": "Best of Mittelamerika",
@@ -8493,7 +13366,18 @@
 2899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3099
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2028-02-29|14": {
 "t": "Südafrika und Inselparadiese",
@@ -8508,7 +13392,17 @@
 1899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2129
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-03-01|14": {
 "t": "Karibische Inselwelten",
@@ -8524,7 +13418,18 @@
 3069,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3269
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2028-03-01|14": {
 "t": "Südafrika und Inselparadiese",
@@ -8539,7 +13444,17 @@
 1929,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2129
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-03-02|14": {
 "t": "Kanaren, Madeira und marokkanisches Flair",
@@ -8554,7 +13469,17 @@
 1729,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1929
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-03-02|7": {
 "t": "Kanaren mit Marokko",
@@ -8569,7 +13494,17 @@
 879,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+949
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-03-03|14": {
 "t": "Karibische Inseln",
@@ -8585,7 +13520,18 @@
 3169,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3369
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2028-03-03|7": {
 "t": "Kanaren mit Madeira",
@@ -8600,7 +13546,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+929
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-03-05|7": {
 "t": "Kanaren mit Madeira",
@@ -8615,7 +13571,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+949
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-03-06|14": {
 "t": "Karibische Inseln",
@@ -8631,7 +13597,18 @@
 3069,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3269
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 6|2028-03-07|14": {
 "t": "Faszination Südostasien",
@@ -8646,7 +13623,17 @@
 1949,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2179
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-03-08|14": {
 "t": "Karibische Inselwelten",
@@ -8662,7 +13649,18 @@
 3069,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3299
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 7|2028-03-09|14": {
 "t": "Kanaren, Madeira und marokkanisches Flair",
@@ -8677,7 +13675,17 @@
 1729,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1929
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-03-09|7": {
 "t": "Kanaren mit Madeira",
@@ -8692,7 +13700,17 @@
 899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+999
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-03-10|14": {
 "t": "Best of Mittelamerika",
@@ -8708,7 +13726,18 @@
 3019,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3239
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2028-03-10|7": {
 "t": "Kanaren mit Madeira",
@@ -8723,7 +13752,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+929
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-03-12|14": {
 "t": "Winterliches Norwegen",
@@ -8738,7 +13777,17 @@
 2099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2429
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-03-12|7": {
 "t": "Kanaren mit Madeira",
@@ -8753,7 +13802,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+949
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-03-13|14": {
 "t": "Best of Mittelamerika",
@@ -8769,7 +13828,18 @@
 2989,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3189
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Flow|2028-03-13|10": {
 "t": "Europas Westküste",
@@ -8784,7 +13854,17 @@
 1229,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1429
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-03-13|9": {
 "t": "Europas Westküste",
@@ -8799,7 +13879,17 @@
 1149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1329
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-03-14|20": {
 "t": "Transozean",
@@ -8814,7 +13904,17 @@
 1829,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2029
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-03-15|14": {
 "t": "Karibische Inselwelten",
@@ -8830,7 +13930,18 @@
 3069,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3299
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2028-03-15|19": {
 "t": "Transozean",
@@ -8845,7 +13956,17 @@
 1579,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1829
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-03-16|14": {
 "t": "Kanaren, Azoren und marokkanisches Flair",
@@ -8860,7 +13981,17 @@
 1929,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2099
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-03-16|7": {
 "t": "Kanaren mit Marokko",
@@ -8875,7 +14006,17 @@
 879,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+949
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-03-17|14": {
 "t": "Karibische Inseln",
@@ -8891,7 +14032,18 @@
 3149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3369
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2028-03-17|7": {
 "t": "Kanaren mit Madeira",
@@ -8906,7 +14058,17 @@
 849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+929
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-03-20|14": {
 "t": "Karibische Inseln",
@@ -8922,7 +14084,18 @@
 3069,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3269
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 6|2028-03-21|14": {
 "t": "Südostasien und Vietnam",
@@ -8937,7 +14110,17 @@
 2399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2699
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-03-22|14": {
 "t": "Karibische Inselwelten",
@@ -8953,7 +14136,18 @@
 3069,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3299
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Flow|2028-03-22|8": {
 "t": "Höhepunkte des westlichen Mittelmeers",
@@ -8968,7 +14162,17 @@
 999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1099
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-03-23|7": {
 "t": "Blühende Azoren",
@@ -8983,7 +14187,17 @@
 1079,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1179
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-03-23|8": {
 "t": "Höhepunkte des westlichen Mittelmeers",
@@ -8998,7 +14212,17 @@
 969,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1069
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-03-24|14": {
 "t": "Best of Mittelamerika",
@@ -9014,7 +14238,18 @@
 3019,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3219
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Relax|2028-03-24|7": {
 "t": "Kanaren mit Marokko",
@@ -9029,7 +14264,17 @@
 929,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+999
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-03-26|14": {
 "t": "Westeuropas Vielfalt",
@@ -9044,7 +14289,17 @@
 2329,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2699
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-03-26|7": {
 "t": "Kanaren mit Marokko",
@@ -9059,7 +14314,17 @@
 929,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1029
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-03-27|14": {
 "t": "Best of Mittelamerika",
@@ -9075,7 +14340,18 @@
 3019,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3219
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 1|2028-03-29|24": {
 "t": "Große Karibikreise und Auszeit auf dem Atlantik",
@@ -9090,7 +14366,17 @@
 3469,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3899
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-03-30|10": {
 "t": "Kanarischer Frühling und Spaniens Süden",
@@ -9105,7 +14391,17 @@
 1429,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1579
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-03-30|7": {
 "t": "Faszination Mittelmeer",
@@ -9120,7 +14416,17 @@
 949,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1019
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-03-31|14": {
 "t": "Karibische Inseln",
@@ -9136,7 +14442,18 @@
 3219,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3419
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Flow|2028-03-31|7": {
 "t": "Faszination Mittelmeer",
@@ -9151,7 +14468,17 @@
 969,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1069
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-03-31|7": {
 "t": "Kanaren mit Madeira",
@@ -9166,7 +14493,17 @@
 949,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1049
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-04-02|7": {
 "t": "Kanaren mit Madeira",
@@ -9181,7 +14518,17 @@
 999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1129
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-04-03|14": {
 "t": "Karibische Inseln",
@@ -9197,7 +14544,18 @@
 3219,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3389
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff 5|2028-04-03|8": {
 "t": "Glanzlichter des westlichen Mittelmeers",
@@ -9212,7 +14570,17 @@
 1169,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1299
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-04-04|15": {
 "t": "Japans große Schätze",
@@ -9227,7 +14595,17 @@
 3399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3749
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-04-05|17": {
 "t": "Transatlantik",
@@ -9242,7 +14620,17 @@
 1779,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1999
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-04-06|11": {
 "t": "Faszination Mittelmeer",
@@ -9257,7 +14645,17 @@
 1719,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1869
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-04-07|21": {
 "t": "Transatlantik",
@@ -9272,7 +14670,17 @@
 2219,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2499
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-04-07|11": {
 "t": "Faszination Mittelmeer",
@@ -9287,7 +14695,17 @@
 1699,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1849
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-04-07|7": {
 "t": "Kanaren mit Marokko",
@@ -9302,7 +14720,17 @@
 999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1099
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-04-09|7": {
 "t": "Faszination Mittelmeer",
@@ -9317,7 +14745,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1199
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-04-09|7": {
 "t": "Kanaren mit Marokko",
@@ -9332,7 +14770,17 @@
 1029,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1129
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-04-10|18": {
 "t": "Transatlantik",
@@ -9347,7 +14795,17 @@
 1899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2149
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-04-11|10": {
 "t": "Faszination Mittelmeer",
@@ -9362,7 +14820,17 @@
 1699,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1849
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-04-14|16": {
 "t": "Transatlantik",
@@ -9377,7 +14845,17 @@
 1549,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1749
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-04-14|7": {
 "t": "Kanaren mit Madeira",
@@ -9392,7 +14870,17 @@
 1029,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1129
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-04-16|7": {
 "t": "Italiens Sonnenseiten",
@@ -9407,7 +14895,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1199
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-04-16|7": {
 "t": "Kanaren mit Madeira",
@@ -9422,7 +14920,17 @@
 1029,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1129
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-04-17|13": {
 "t": "Transatlantik",
@@ -9437,7 +14945,17 @@
 1319,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1499
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-04-17|7": {
 "t": "Höhepunkte des westlichen Mittelmeers",
@@ -9452,7 +14970,17 @@
 999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1099
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-04-18|7": {
 "t": "Höhepunkte des westlichen Mittelmeers",
@@ -9467,7 +14995,17 @@
 969,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1069
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-04-19|14": {
 "t": "Faszination Japan",
@@ -9482,7 +15020,17 @@
 3479,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3999
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-04-19|42": {
 "t": "Weltentdecker-Route",
@@ -9497,7 +15045,17 @@
 9279,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+10349
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-04-21|11": {
 "t": "Kanaren, Madeira und Europas Westküste",
@@ -9512,7 +15070,17 @@
 1679,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1849
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-04-23|12": {
 "t": "Westeuropas Vielfalt",
@@ -9527,7 +15095,17 @@
 1999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2279
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-04-23|9": {
 "t": "Kanaren, Madeira und Europas Westküste",
@@ -9542,7 +15120,17 @@
 1379,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1499
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-04-30|10": {
 "t": "Adults-only: Kanarische Inseln, Flamenco und Fiesta",
@@ -9557,7 +15145,17 @@
 1449,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1599
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-05-02|3": {
 "t": "Adults-only: Entspannte Auszeit zwischen Hamburg und Kopenhagen",
@@ -9572,7 +15170,17 @@
 669,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+719
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-05-03|14": {
 "t": "Die Vielfalt des Fernen Osten",
@@ -9587,7 +15195,17 @@
 3229,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3699
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-05-03|28": {
 "t": "Weltentdecker-Route",
@@ -9602,7 +15220,17 @@
 5749,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+6479
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-05-03|8": {
 "t": "Höhepunkte des westlichen Mittelmeers",
@@ -9617,7 +15245,17 @@
 1199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1319
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-05-04|8": {
 "t": "Höhepunkte des westlichen Mittelmeers",
@@ -9632,7 +15270,17 @@
 1169,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1269
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-05-05|9": {
 "t": "Adults-only: Großbritanniens Schätze",
@@ -9647,7 +15295,17 @@
 1699,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1949
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-05-07|14": {
 "t": "Schönheiten von Norwegen und Dänemark",
@@ -9662,7 +15320,17 @@
 2429,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2769
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-05-07|7": {
 "t": "Vielfalt Norwegens",
@@ -9677,7 +15345,17 @@
 1219,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1399
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-05-08|10": {
 "t": "Europas Westküste",
@@ -9692,7 +15370,17 @@
 1449,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1649
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-05-10|11": {
 "t": "Von den Balearen an die Adria",
@@ -9707,7 +15395,17 @@
 1849,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2019
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-05-10|18": {
 "t": "Mediterrane Inseln und Adria intensiv",
@@ -9723,7 +15421,18 @@
 3474,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3744
 ]
+],
+"fl": 1
+}
+}
 },
 "Mein Schiff Flow|2028-05-11|7": {
 "t": "Faszination Mittelmeer",
@@ -9738,7 +15447,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1199
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-05-12|14": {
 "t": "Höhepunkte des östlichen Mittelmeers",
@@ -9753,7 +15472,17 @@
 2489,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2739
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-05-12|7": {
 "t": "Inseln des östlichen Mittelmeers",
@@ -9768,7 +15497,17 @@
 1219,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1349
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-05-12|7": {
 "t": "Faszination Mittelmeer",
@@ -9783,7 +15522,17 @@
 1049,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1169
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-05-14|7": {
 "t": "Adults-only: Metropolen der Ostsee",
@@ -9798,7 +15547,17 @@
 1379,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1579
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-05-14|10": {
 "t": "Großbritanniens Schätze",
@@ -9813,7 +15572,17 @@
 1669,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1899
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-05-14|7": {
 "t": "Skandinavische Metropolen & Küstenidylle",
@@ -9828,7 +15597,17 @@
 1219,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1399
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-05-17|14": {
 "t": "Südostasiens Höhepunkte",
@@ -9843,7 +15622,17 @@
 2729,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3079
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-05-17|36": {
 "t": "Weltentdecker-Route",
@@ -9858,7 +15647,17 @@
 5579,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+6199
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-05-18|7": {
 "t": "Skandinaviens Küstenhighlights",
@@ -9873,7 +15672,17 @@
 1179,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1379
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-05-18|7": {
 "t": "Höhepunkte des westlichen Mittelmeers",
@@ -9888,7 +15697,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1199
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-05-19|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -9903,7 +15722,17 @@
 2519,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2769
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-05-19|7": {
 "t": "Östliches Mittelmeer mit Istanbul",
@@ -9918,7 +15747,17 @@
 1299,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1419
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-05-19|7": {
 "t": "Höhepunkte des westlichen Mittelmeers",
@@ -9933,7 +15772,17 @@
 1049,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1169
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-05-20|7": {
 "t": "Westeuropas Vielfalt",
@@ -9948,7 +15797,17 @@
 1079,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1199
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-05-21|8": {
 "t": "Metropolen der Ostsee",
@@ -9963,7 +15822,17 @@
 1529,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1749
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-05-21|7": {
 "t": "Norwegen mit Geirangerfjord",
@@ -9978,7 +15847,17 @@
 1369,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1569
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-05-24|4": {
 "t": "Amsterdam entdecken: Entspannung an Bord & Grachten an Land",
@@ -9993,7 +15872,17 @@
 949,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1029
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-05-25|10": {
 "t": "Sonniges Iberien und Marokko",
@@ -10008,7 +15897,17 @@
 1729,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1899
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-05-26|14": {
 "t": "Vielfalt des östlichen Mittelmeers",
@@ -10023,7 +15922,17 @@
 2489,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2739
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-05-26|7": {
 "t": "Vielfalt des östlichen Mittelmeers",
@@ -10038,7 +15947,17 @@
 1249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1369
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-05-26|10": {
 "t": "Sonniges Iberien und Marokko",
@@ -10053,7 +15972,17 @@
 1699,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1879
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-05-27|12": {
 "t": "Islands Naturwunder",
@@ -10068,7 +15997,17 @@
 2349,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2749
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-05-28|12": {
 "t": "Sommerbeginn in Norwegen",
@@ -10083,7 +16022,17 @@
 2279,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2649
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-05-28|7": {
 "t": "Metropolen der Ostsee",
@@ -10098,7 +16047,17 @@
 1379,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1579
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-05-28|7": {
 "t": "Norwegens Fjordwelten",
@@ -10113,7 +16072,17 @@
 1399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1599
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-05-29|7": {
 "t": "Schätze des Nordens",
@@ -10128,7 +16097,17 @@
 1229,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1429
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-05-31|22": {
 "t": "Indischer Ozean mit Mauritius",
@@ -10143,7 +16122,17 @@
 2979,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3399
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-05-31|43": {
 "t": "Weltentdecker-Route",
@@ -10158,7 +16147,17 @@
 4879,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+5579
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-06-02|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -10173,7 +16172,17 @@
 2439,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2719
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-06-02|7": {
 "t": "Ägypten und griechische Inseln",
@@ -10188,7 +16197,17 @@
 1269,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1399
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-06-04|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -10203,7 +16222,17 @@
 1219,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1349
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-06-04|12": {
 "t": "Sommerliches Norwegen",
@@ -10218,7 +16247,17 @@
 2279,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2649
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-06-04|9": {
 "t": "Höhepunkte des westlichen Mittelmeers",
@@ -10233,7 +16272,17 @@
 1449,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1599
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-06-04|9": {
 "t": "Norwegens Fjordwelten",
@@ -10248,7 +16297,17 @@
 1819,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2099
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-06-05|11": {
 "t": "Metropolen der Ostsee",
@@ -10263,7 +16322,17 @@
 2099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2399
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-06-05|9": {
 "t": "Höhepunkte des westlichen Mittelmeers",
@@ -10278,7 +16347,17 @@
 1429,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1579
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-06-08|10": {
 "t": "Naturparadies Norwegen",
@@ -10293,7 +16372,17 @@
 1609,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1879
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-06-09|12": {
 "t": "Islands Naturwunder",
@@ -10308,7 +16397,17 @@
 2349,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2749
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-06-09|14": {
 "t": "Höhepunkte des östlichen Mittelmeers",
@@ -10323,7 +16422,17 @@
 2419,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2689
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-06-09|7": {
 "t": "Inseln des östlichen Mittelmeers",
@@ -10338,7 +16447,17 @@
 1219,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1349
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-06-13|9": {
 "t": "Höhepunkte des westlichen Mittelmeers",
@@ -10353,7 +16472,17 @@
 1449,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1599
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-06-13|12": {
 "t": "Norwegens Fjordwelten mit Nordkap",
@@ -10368,7 +16497,17 @@
 2669,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3069
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-06-14|9": {
 "t": "Höhepunkte des westlichen Mittelmeers",
@@ -10383,7 +16522,17 @@
 1429,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1579
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-06-16|3": {
 "t": "Kurze Auszeit in Dänemark",
@@ -10398,7 +16547,17 @@
 649,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+749
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-06-16|14": {
 "t": "Vielfalt des östlichen Mittelmeers",
@@ -10413,7 +16572,17 @@
 2339,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2589
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-06-16|7": {
 "t": "Östliches Mittelmeer mit Istanbul",
@@ -10428,7 +16597,17 @@
 1249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1369
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-06-18|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -10443,7 +16622,17 @@
 1199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1319
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-06-18|18": {
 "t": "Norwegens Fjordwelten & Islands Naturwunder",
@@ -10458,7 +16647,17 @@
 4299,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+4999
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-06-19|10": {
 "t": "Metropolen der Ostsee",
@@ -10473,7 +16672,17 @@
 1949,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2229
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-06-20|14": {
 "t": "Islands Naturwunder",
@@ -10488,7 +16697,17 @@
 2649,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3069
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-06-21|12": {
 "t": "Sommerzauber in Norwegen",
@@ -10503,7 +16722,17 @@
 2279,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2649
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-06-22|21": {
 "t": "Transozean",
@@ -10518,7 +16747,17 @@
 2129,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2449
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-06-22|10": {
 "t": "Sonniges Iberien und Marokko",
@@ -10533,7 +16772,17 @@
 1729,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1899
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-06-23|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -10548,7 +16797,17 @@
 2219,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2469
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-06-23|7": {
 "t": "Vielfalt des östlichen Mittelmeers",
@@ -10563,7 +16822,17 @@
 1119,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1249
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-06-23|10": {
 "t": "Sonniges Iberien und Marokko",
@@ -10578,7 +16847,17 @@
 1699,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1879
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-06-25|7": {
 "t": "Nordische Metropolen",
@@ -10593,7 +16872,17 @@
 1299,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1469
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-06-29|12": {
 "t": "Metropolen der Ostsee",
@@ -10608,7 +16897,17 @@
 2379,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2699
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-06-30|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -10623,7 +16922,17 @@
 2189,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2439
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-06-30|7": {
 "t": "Zauberhafte Inseln",
@@ -10638,7 +16947,17 @@
 1119,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1249
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-07-02|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -10653,7 +16972,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1219
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-07-02|9": {
 "t": "Metropolen des westlichen Mittelmeers",
@@ -10668,7 +16997,17 @@
 1449,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1579
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-07-02|10": {
 "t": "Norwegens Fjordwelten",
@@ -10683,7 +17022,17 @@
 1919,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2199
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-07-03|12": {
 "t": "Norwegens Fjordwelten mit Nordkap",
@@ -10698,7 +17047,17 @@
 2379,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2779
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-07-03|9": {
 "t": "Metropolen des westlichen Mittelmeers",
@@ -10713,7 +17072,17 @@
 1429,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1549
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-07-04|10": {
 "t": "Best of Großbritannien",
@@ -10728,7 +17097,17 @@
 1669,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1949
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-07-06|14": {
 "t": "Norwegens Fjorde und Spitzbergen",
@@ -10743,7 +17122,17 @@
 3199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3699
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-07-07|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -10758,7 +17147,17 @@
 2189,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2439
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-07-07|7": {
 "t": "Inseln des östlichen Mittelmeers",
@@ -10773,7 +17172,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1219
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-07-11|12": {
 "t": "Ostsee Zauber",
@@ -10788,7 +17197,17 @@
 2379,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2699
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-07-11|9": {
 "t": "Metropolen des westlichen Mittelmeers",
@@ -10803,7 +17222,17 @@
 1499,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1649
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-07-12|9": {
 "t": "Metropolen des westlichen Mittelmeers",
@@ -10818,7 +17247,17 @@
 1479,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1629
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-07-12|12": {
 "t": "Norwegens Naturschönheiten",
@@ -10833,7 +17272,17 @@
 2369,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2719
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-07-13|14": {
 "t": "Europas Sonnenseite und die Schönheiten der Westküste",
@@ -10848,7 +17297,17 @@
 2289,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2519
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-07-13|7": {
 "t": "Iberische Sonnenseiten",
@@ -10863,7 +17322,17 @@
 1199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1319
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-07-14|14": {
 "t": "Rund um die grüne Insel",
@@ -10878,7 +17347,17 @@
 2899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3319
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-07-14|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -10893,7 +17372,17 @@
 2219,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2469
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-07-14|7": {
 "t": "Schönheiten der Ägäis",
@@ -10908,7 +17397,17 @@
 1119,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1249
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-07-15|12": {
 "t": "Islands Naturwunder",
@@ -10923,7 +17422,17 @@
 2299,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2679
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-07-20|14": {
 "t": "Rund um die Iberische Halbinsel",
@@ -10938,7 +17447,17 @@
 2239,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2469
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-07-20|7": {
 "t": "Sommerzeit an der Westküste",
@@ -10953,7 +17472,17 @@
 1119,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1249
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-07-20|18": {
 "t": "Hoher Norden: Island, Spitzbergen und Norwegen",
@@ -10968,7 +17497,17 @@
 4249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+4919
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-07-20|10": {
 "t": "Sonniges Iberien und Marokko",
@@ -10983,7 +17522,17 @@
 1729,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1899
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-07-21|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -10998,7 +17547,17 @@
 2269,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2519
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-07-21|7": {
 "t": "Inselwelt zum Verlieben",
@@ -11013,7 +17572,17 @@
 1119,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1249
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-07-21|10": {
 "t": "Sonniges Iberien und Marokko",
@@ -11028,7 +17597,17 @@
 1699,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1879
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-07-23|14": {
 "t": "Ostsee Zauber",
@@ -11043,7 +17622,17 @@
 2999,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3429
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-07-24|13": {
 "t": "Norwegens Naturschönheiten mit Geirangerfjord",
@@ -11058,7 +17647,17 @@
 2649,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3019
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-07-27|12": {
 "t": "Sommerzauber in Norwegen",
@@ -11073,7 +17672,17 @@
 2349,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2749
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-07-27|14": {
 "t": "Rund um die Iberische Halbinsel",
@@ -11088,7 +17697,17 @@
 2239,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2469
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-07-27|7": {
 "t": "Sommerzeit an der Westküste mit Marokko",
@@ -11103,7 +17722,17 @@
 1149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1269
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-07-28|12": {
 "t": "Islands Naturwunder",
@@ -11118,7 +17747,17 @@
 2329,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2699
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-07-28|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -11133,7 +17772,17 @@
 2269,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2519
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-07-28|7": {
 "t": "Zauberhafte Inseln",
@@ -11148,7 +17797,17 @@
 1169,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1299
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-07-30|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -11163,7 +17822,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1219
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-07-30|9": {
 "t": "Faszination Mittelmeer",
@@ -11178,7 +17847,17 @@
 1479,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1629
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-07-31|9": {
 "t": "Faszination Mittelmeer",
@@ -11193,7 +17872,17 @@
 1449,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1599
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-08-03|14": {
 "t": "Rund um die Iberische Halbinsel",
@@ -11208,7 +17897,17 @@
 2239,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2439
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-08-03|7": {
 "t": "Sommerzeit an der Westküste",
@@ -11223,7 +17922,17 @@
 1119,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1219
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-08-04|14": {
 "t": "Vielfalt des östlichen Mittelmeers",
@@ -11238,7 +17947,17 @@
 2219,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2469
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-08-04|7": {
 "t": "Vielfalt des östlichen Mittelmeers",
@@ -11253,7 +17972,17 @@
 1119,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1249
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-08-06|7": {
 "t": "Metropolen der Ostsee",
@@ -11268,7 +17997,17 @@
 1399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1629
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-08-06|7": {
 "t": "Norwegens Fjordwelten",
@@ -11283,7 +18022,17 @@
 1249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1419
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-08-07|14": {
 "t": "Sehnsuchtsziel Spitzbergen",
@@ -11298,7 +18047,17 @@
 3099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3599
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-08-08|12": {
 "t": "Islands Naturwunder",
@@ -11313,7 +18072,17 @@
 2179,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2529
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-08-08|9": {
 "t": "Faszination Mittelmeer",
@@ -11328,7 +18097,17 @@
 1449,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1599
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-08-09|12": {
 "t": "Fjordland Norwegen",
@@ -11343,7 +18122,17 @@
 2279,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2649
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-08-09|9": {
 "t": "Faszination Mittelmeer",
@@ -11358,7 +18147,17 @@
 1429,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1579
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-08-10|14": {
 "t": "Rund um die Iberische Halbinsel",
@@ -11373,7 +18172,17 @@
 2239,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2439
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-08-10|7": {
 "t": "Sommerzeit an der Westküste mit Marokko",
@@ -11388,7 +18197,17 @@
 1149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1249
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-08-11|14": {
 "t": "Höhepunkte des östlichen Mittelmeers",
@@ -11403,7 +18222,17 @@
 2219,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2469
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-08-11|7": {
 "t": "Östliches Mittelmeer mit Istanbul",
@@ -11418,7 +18247,17 @@
 1119,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1249
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-08-13|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -11433,7 +18272,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1219
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-08-17|14": {
 "t": "Rund um die Iberische Halbinsel",
@@ -11448,7 +18297,17 @@
 2239,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2439
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-08-17|7": {
 "t": "Sommerzeit an der Westküste",
@@ -11463,7 +18322,17 @@
 1119,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1219
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-08-17|10": {
 "t": "Sonniges Iberien und Marokko",
@@ -11478,7 +18347,17 @@
 1729,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1899
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-08-18|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -11493,7 +18372,17 @@
 2269,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2489
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-08-18|7": {
 "t": "Inseln des östlichen Mittelmeers",
@@ -11508,7 +18397,17 @@
 1119,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1249
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-08-18|10": {
 "t": "Sonniges Iberien und Marokko",
@@ -11523,7 +18422,17 @@
 1699,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1879
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-08-20|10": {
 "t": "Großbritanniens Schätze",
@@ -11538,7 +18447,17 @@
 1649,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1899
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-08-21|13": {
 "t": "Westeuropas Vielfalt",
@@ -11553,7 +18472,17 @@
 2479,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2799
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-08-21|7": {
 "t": "Metropolen der Ostsee",
@@ -11568,7 +18497,17 @@
 1399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1599
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-08-21|9": {
 "t": "Norwegen mit Geirangerfjord",
@@ -11583,7 +18522,17 @@
 1819,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2099
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-08-23|4": {
 "t": "Skandinavische Auszeit: Entspannung an Bord & Hygge an Land",
@@ -11598,7 +18547,17 @@
 779,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+879
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-08-24|14": {
 "t": "Rund um die Iberische Halbinsel",
@@ -11613,7 +18572,17 @@
 2239,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2439
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-08-24|7": {
 "t": "Sommerzeit an der Westküste mit Marokko",
@@ -11628,7 +18597,17 @@
 1149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1249
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-08-25|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -11643,7 +18622,17 @@
 2239,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2489
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-08-25|7": {
 "t": "Zauberhafte Inseln",
@@ -11658,7 +18647,17 @@
 1169,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1299
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-08-27|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -11673,7 +18672,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1219
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-08-27|10": {
 "t": "Metropolen des westlichen Mittelmeers",
@@ -11688,7 +18697,17 @@
 1729,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1899
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-08-28|10": {
 "t": "Metropolen der Ostsee intensiv",
@@ -11703,7 +18722,17 @@
 1899,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2179
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-08-28|10": {
 "t": "Metropolen des westlichen Mittelmeers",
@@ -11718,7 +18747,17 @@
 1699,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1879
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-08-30|10": {
 "t": "Großbritanniens Schätze",
@@ -11733,7 +18772,17 @@
 1649,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1899
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-08-30|11": {
 "t": "Norwegens Fjordwelten",
@@ -11748,7 +18797,17 @@
 2049,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2349
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-08-31|17": {
 "t": "Glanzlichter der Iberischen Halbinsel",
@@ -11763,7 +18822,17 @@
 2599,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2849
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-08-31|7": {
 "t": "Sommerzeit an der Westküste",
@@ -11778,7 +18847,17 @@
 1119,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1219
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-09-01|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -11793,7 +18872,17 @@
 2269,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2489
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-09-01|7": {
 "t": "Vielfalt des östlichen Mittelmeers",
@@ -11808,7 +18897,17 @@
 1099,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1219
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-09-03|7": {
 "t": "Zauberhaftes Südengland",
@@ -11823,7 +18922,17 @@
 1029,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1179
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-09-06|8": {
 "t": "Faszination Mittelmeer",
@@ -11838,7 +18947,17 @@
 1399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1529
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-09-07|10": {
 "t": "Iberische Highlights",
@@ -11853,7 +18972,17 @@
 1529,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1649
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-09-07|8": {
 "t": "Faszination Mittelmeer",
@@ -11868,7 +18997,17 @@
 1399,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1529
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-09-08|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -11883,7 +19022,17 @@
 2419,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2639
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-09-08|7": {
 "t": "Schönheiten der Ägäis",
@@ -11898,7 +19047,17 @@
 1199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1299
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-09-09|7": {
 "t": "Norwegens Fjordwelten",
@@ -11913,7 +19072,17 @@
 1179,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1399
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-09-10|12": {
 "t": "Best of Großbritannien und Irland",
@@ -11928,7 +19097,17 @@
 2419,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2749
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-09-10|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -11943,7 +19122,17 @@
 1169,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1269
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-09-10|7": {
 "t": "Norwegens Naturschönheiten",
@@ -11958,7 +19147,17 @@
 1219,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1419
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-09-12|14": {
 "t": "Ostküste der USA und Kanada",
@@ -11973,7 +19172,17 @@
 2069,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2269
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-09-14|10": {
 "t": "Sonniges Iberien und Marokko",
@@ -11988,7 +19197,17 @@
 1629,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1799
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-09-15|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -12003,7 +19222,17 @@
 2469,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2689
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-09-15|7": {
 "t": "Inselwelt zum Verlieben",
@@ -12018,7 +19247,17 @@
 1249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1369
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-09-15|10": {
 "t": "Sonniges Iberien und Marokko",
@@ -12033,7 +19272,17 @@
 1629,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1779
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-09-16|7": {
 "t": "Fjordland Norwegen",
@@ -12048,7 +19297,17 @@
 1129,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1329
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-09-17|7": {
 "t": "Norwegen mit Geirangerfjord",
@@ -12063,7 +19322,17 @@
 1369,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1569
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-09-22|7": {
 "t": "Adults-only: Fjordland Norwegen",
@@ -12078,7 +19347,17 @@
 1129,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1329
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-09-22|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -12093,7 +19372,17 @@
 2419,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2639
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-09-22|7": {
 "t": "Zauberhafte Inseln",
@@ -12108,7 +19397,17 @@
 1249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1349
 ]
+]
+}
+}
 },
 "Mein Schiff 4|2028-09-24|7": {
 "t": "Sehnsuchtsziele an der Adria",
@@ -12168,7 +19467,17 @@
 1279,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1429
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-09-26|9": {
 "t": "Florida und Bahamas",
@@ -12183,7 +19492,17 @@
 1249,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1399
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-09-29|4": {
 "t": "Amsterdam entdecken",
@@ -12198,7 +19517,17 @@
 979,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1049
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-09-29|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -12213,7 +19542,17 @@
 2319,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2569
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-09-29|7": {
 "t": "Vielfalt des östlichen Mittelmeers",
@@ -12228,7 +19567,17 @@
 1199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1319
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-10-01|14": {
 "t": "Höhepunkte des westlichen Mittelmeers",
@@ -12243,7 +19592,17 @@
 2019,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2269
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-10-01|7": {
 "t": "Höhepunkte des westlichen Mittelmeers",
@@ -12258,7 +19617,17 @@
 1019,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1149
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-10-01|2": {
 "t": "Kopenhagen erleben: Feiern an Bord & Hygge an Land",
@@ -12273,7 +19642,17 @@
 589,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+649
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-10-01|9": {
 "t": "Norwegens Naturschönheiten",
@@ -12288,7 +19667,17 @@
 1479,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1699
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-10-02|9": {
 "t": "La dolce vita",
@@ -12303,7 +19692,17 @@
 1449,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1599
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-10-03|12": {
 "t": "Westeuropas Vielfalt",
@@ -12318,7 +19717,17 @@
 2029,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2299
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-10-03|5": {
 "t": "Hyggelige Kurzreise Dänemark",
@@ -12333,7 +19742,17 @@
 979,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1049
 ]
+]
+}
+}
 },
 "Mein Schiff Flow|2028-10-03|9": {
 "t": "La dolce vita",
@@ -12348,7 +19767,17 @@
 1449,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1599
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-10-05|11": {
 "t": "Neuengland und Kanada",
@@ -12363,7 +19792,17 @@
 1349,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1499
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-10-06|14": {
 "t": "Höhepunkte des östlichen Mittelmeers",
@@ -12378,7 +19817,17 @@
 2289,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2539
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-10-06|7": {
 "t": "Östliches Mittelmeer mit Istanbul",
@@ -12393,7 +19842,17 @@
 1149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1269
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-10-08|7": {
 "t": "Fjordland Norwegen",
@@ -12408,7 +19867,17 @@
 979,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1149
 ]
+]
+}
+}
 },
 "Mein Schiff 6|2028-10-08|7": {
 "t": "Faszination Mittelmeer",
@@ -12423,7 +19892,17 @@
 1019,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1149
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-10-08|9": {
 "t": "Europas Westküste",
@@ -12438,7 +19917,17 @@
 1329,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1499
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-10-10|7": {
 "t": "Vielfalt Norwegens",
@@ -12453,7 +19942,17 @@
 1049,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1229
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-10-13|14": {
 "t": "Östliches Mittelmeer intensiv",
@@ -12468,7 +19967,17 @@
 2319,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2569
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-10-13|7": {
 "t": "Inseln des östlichen Mittelmeers",
@@ -12483,7 +19992,17 @@
 1169,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1299
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-10-15|14": {
 "t": "Zauberhaftes Norwegen und Ostseemetropolen",
@@ -12498,7 +20017,17 @@
 2129,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2499
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-10-15|7": {
 "t": "Metropolen der Ostsee",
@@ -12513,7 +20042,17 @@
 1199,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1379
 ]
+]
+}
+}
 },
 "Mein Schiff 3|2028-10-15|8": {
 "t": "Norwegens Fjordwelten",
@@ -12528,7 +20067,17 @@
 1149,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1349
 ]
+]
+}
+}
 },
 "Mein Schiff 1|2028-10-16|11": {
 "t": "Florida und Bahamas",
@@ -12543,7 +20092,17 @@
 1599,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1779
 ]
+]
+}
+}
 },
 "Mein Schiff 7|2028-10-17|10": {
 "t": "Sonniges Iberien und Marokko",
@@ -12558,7 +20117,17 @@
 1449,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1579
 ]
+]
+}
+}
 },
 "Mein Schiff Relax|2028-10-17|4": {
 "t": "Oslo entdecken",
@@ -12573,7 +20142,17 @@
 869,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+919
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-10-20|14": {
 "t": "Ägypten, Inselglück und La dolce vita",
@@ -12588,7 +20167,17 @@
 2169,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2399
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-10-20|7": {
 "t": "Ägypten und griechische Inseln",
@@ -12603,7 +20192,17 @@
 1169,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1299
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-10-22|7": {
 "t": "Herbstliches Nordland",
@@ -12618,7 +20217,17 @@
 949,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1129
 ]
+]
+}
+}
 },
 "Mein Schiff 5|2028-10-27|7": {
 "t": "Mediterrane Auszeit",
@@ -12633,7 +20242,17 @@
 1029,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1149
 ]
+]
+}
+}
 },
 "Mein Schiff 2|2028-10-29|3": {
 "t": "Kopenhagen entdecken",
@@ -12648,7 +20267,244 @@
 719,
 "Innen"
 ]
+],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+769
 ]
+]
+}
+}
+},
+"Mein Schiff 4|2027-02-28|14": {
+"t": "",
+"p": [],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2349
+]
+]
+}
+}
+},
+"Mein Schiff 4|2027-03-14|14": {
+"t": "",
+"p": [],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2999
+]
+],
+"fl": 1
+}
+}
+},
+"Mein Schiff 4|2027-03-21|7": {
+"t": "",
+"p": [],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1999
+]
+],
+"fl": 1
+}
+}
+},
+"Mein Schiff 4|2027-03-28|14": {
+"t": "",
+"p": [],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2379
+]
+]
+}
+}
+},
+"Mein Schiff 3|2027-04-18|13": {
+"t": "",
+"p": [],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2819
+]
+]
+}
+}
+},
+"Mein Schiff Relax|2027-05-09|7": {
+"t": "",
+"p": [],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+1629
+]
+]
+}
+}
+},
+"Mein Schiff 2|2027-05-16|11": {
+"t": "",
+"p": [],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3499
+]
+]
+}
+}
+},
+"Mein Schiff 4|2027-05-30|14": {
+"t": "",
+"p": [],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3229
+]
+]
+}
+}
+},
+"Mein Schiff 4|2027-07-18|14": {
+"t": "",
+"p": [],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2829
+]
+]
+}
+}
+},
+"Mein Schiff 1|2027-07-18|14": {
+"t": "",
+"p": [],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3779
+]
+]
+}
+}
+},
+"Mein Schiff 4|2027-08-08|14": {
+"t": "",
+"p": [],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3119
+]
+],
+"fl": 1
+}
+}
+},
+"Mein Schiff 4|2027-08-15|14": {
+"t": "",
+"p": [],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2779
+]
+]
+}
+}
+},
+"Mein Schiff 4|2027-09-12|14": {
+"t": "",
+"p": [],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3179
+]
+]
+}
+}
+},
+"Mein Schiff 4|2027-09-26|14": {
+"t": "",
+"p": [],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2879
+]
+]
+}
+}
+},
+"Mein Schiff 4|2027-10-03|14": {
+"t": "",
+"p": [],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+2699
+]
+]
+}
+}
+},
+"Mein Schiff 4|2027-09-19|14": {
+"t": "",
+"p": [],
+"k": {
+"Außen": {
+"p": [
+[
+"2026-12-27",
+3279
+]
+]
+}
+}
 }
 }
 }
