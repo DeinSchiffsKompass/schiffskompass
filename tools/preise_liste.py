@@ -37,7 +37,10 @@ def main():
     d = json.load(open(P, encoding="utf-8")); H = d.setdefault("h", {})
     for k in [k for k in H if k.split("|")[1] <= T]: del H[k]
     hi = next(i for i, l in enumerate(L) if l.startswith("Reisenummer;"))
-    COLS = colmap([x.strip() for x in L[hi].split(";")])
+    HDR = [x.strip() for x in L[hi].split(";")]
+    if "Belegung" in HDR and "Kabinenfilter" in HDR:
+        return lang(L, hi, HDR, T, P, d, H)
+    COLS = colmap(HDR)
     seen = {c: 0 for c in COLS.values()}; down = up = new = 0; big = []
     for ln in L[hi + 1:]:
         r = [x.strip() for x in ln.split(";")]
@@ -70,4 +73,47 @@ def main():
     print("Stand %s: %s" % (T, ", ".join("%s %d" % x for x in seen.items())))
     print("neue Reisen %d, gesunken %d, gestiegen %d" % (new, down, up))
     for x in sorted(big)[:5]: print("  %s · %s: %d → %d €" % (x[1], x[2], x[3], x[4]))
+OCCMAP = [(r"2\s*kinder", "2+2"), (r"1\s*kind", "2+1"), (r"1\s*erwachsene", "1"), (r"2\s*erwachsene", "")]
+def lang(L, hi, HDR, T, P, d, H):
+    """Langformat: Reisenummer;Schiff;Abfahrt;Rückkehr;Reise;Belegung;Kabinenfilter;angezeigter Kabinentyp;Abpreis_EUR;Preisart;…
+    „Beliebig“-Zeilen werden übersprungen (das ist nur der günstigste Preis irgendeiner Kabine)."""
+    ix = {h: i for i, h in enumerate(HDR)}
+    seen = {}; down = up = new = 0; big = []
+    for ln in L[hi + 1:]:
+        r = [x.strip() for x in ln.split(";")]
+        if len(r) < len(HDR) - 2 or not re.match(r"\d{2}\.\d{2}\.\d{4}$", r[2]): continue
+        filt = r[ix["Kabinenfilter"]]
+        if filt.lower() == "beliebig": continue
+        cab = next((c for c, rx in CABRX if re.search(rx, filt.lower())), None)
+        if not cab: continue
+        occ = next((o for rx, o in OCCMAP if re.search(rx, r[ix["Belegung"]].lower())), None)
+        if occ is None: continue
+        key = cab if (cab == "Einzel" or not occ) else cab + "|" + occ
+        try: pr = int(round(float(r[ix["Abpreis_EUR"]].replace(".", "").replace(",", "."))))
+        except Exception: continue
+        if not 200 <= pr <= 99999: continue
+        a = D.date(*map(int, reversed(r[2].split(".")))); b = D.date(*map(int, reversed(r[3].split("."))))
+        iso = a.isoformat()
+        if iso <= T: continue
+        k = "%s|%s|%d" % (r[1], iso, (b - a).days)
+        nm = r[4].split(" - ", 1)[1].rsplit(" - ", 1)[0] if " - " in r[4] else r[4]
+        e = H.get(k)
+        if e is None: e = H[k] = {"t": nm, "p": []}; new += 1
+        if r[0]: e["c"] = r[0]
+        K = e.setdefault("k", {}).setdefault(key, {"p": []})
+        if "Preisart" in ix and "gesamt" in r[ix["Preisart"]].lower(): K["g"] = 1
+        pts = sorted([x for x in K["p"] if x[0] != T]); before = [x for x in pts if x[0] < T]
+        last = before[-1][1] if before else None
+        if last != pr:
+            pts.append([T, pr]); pts.sort()
+            if last is not None:
+                if pr < last: down += 1; big.append((pr - last, k, key, last, pr))
+                else: up += 1
+        K["p"] = pts; K["ls"] = max(K.get("ls", T), T); seen[key.split("|")[1] if "|" in key else ("1" if key == "Einzel" else "2")] = seen.get(key.split("|")[1] if "|" in key else ("1" if key == "Einzel" else "2"), 0) + 1
+    d["stand"] = max(d.get("stand", T), T)
+    json.dump(d, open(P, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    print("Stand %s (Langformat): Preise je Belegung %s" % (T, ", ".join("%s: %d" % x for x in sorted(seen.items()))))
+    print("neue Reisen %d, gesunken %d, gestiegen %d" % (new, down, up))
+    for x in sorted(big)[:5]: print("  %s · %s: %d → %d €" % (x[1], x[2], x[3], x[4]))
+
 if __name__ == "__main__": main()
