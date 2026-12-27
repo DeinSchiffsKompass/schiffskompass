@@ -10,6 +10,18 @@ Gespeichert werden nur Preisänderungen ([Datum, Preis]) plus das Prüfdatum "ls
 die Liste ist für ihren Tag maßgeblich (ein schon vorhandener Wert dieses Tages wird ersetzt).
 """
 import json, sys, os, re, datetime as D
+# Echte Einzelkabinen erkennt der Import am verifizierten Kategoriecode (EZ…/EK…, 3. Buchstabe I/A/B = Innen/Außen/Balkon) –
+# egal aus welchem Suchfilter der Preis stammt. Sie landen unter "Einzel Innen" / "Einzel Außen" / "Einzel Balkon",
+# reguläre Kabinen zur Alleinbelegung unter "Innen|1" usw. Kommt dieselbe Einzelkabine aus zwei Filtern, zählt der niedrigere Preis.
+EZART = {"I": "Innen", "A": "Außen", "B": "Balkon"}
+def ezkey(code):
+    m = re.match(r"^E[ZK]([IAB])", (code or "").strip().upper())
+    return "Einzel " + EZART[m.group(1)] if m else None
+def artkey(art):
+    t = (art or "").lower()
+    for c, rx in (("Innen", r"innen"), ("Außen", r"au(ß|ss)en"), ("Balkon", r"balkon")):
+        if re.search(rx, t): return "Einzel " + c
+    return "Einzel"
 CABRX = [("Junior Suite", r"junior"), ("Suite", r"suite"), ("Innen", r"innen"), ("Außen", r"au(ß|ss)en"), ("Balkon", r"balkon"),
          ("Veranda", r"veranda"), ("Familie", r"familie"), ("Einzel", r"einzelkabine")]
 def colmap(hdr):
@@ -41,7 +53,9 @@ def main():
     if "Belegung" in HDR and "Kabinenfilter" in HDR:
         return lang(L, hi, HDR, T, P, d, H)
     COLS = colmap(HDR); GES = {i for i in COLS if "gesamt" in HDR[i].lower()}
-    seen = {c: 0 for c in COLS.values()}; down = up = new = 0; big = []
+    # Begleitspalten: Kategoriecode nach einer Allein-Spalte, „Einzelkabine Art“ nach der Einzelkabinen-Spalte
+    SIDE = {i: i + 1 for i in COLS if i + 1 < len(HDR) and re.search(r"kategoriecode|code$| art$|– art|- art", HDR[i + 1].lower())}
+    seen = {}; down = up = new = 0; big = []
     for ln in L[hi + 1:]:
         r = [x.strip() for x in ln.split(";")]
         if len(r) < 6 or not re.match(r"\d{2}\.\d{2}\.\d{4}$", r[2]): continue
@@ -54,14 +68,20 @@ def main():
         if e is None: e = H[k] = {"t": nm, "p": []}; new += 1
         if not e.get("t"): e["t"] = nm
         if r[0]: e["c"] = r[0]
+        VAL = {}
         for i, cab in COLS.items():
             if i >= len(r): continue
             v = r[i].replace("€", "").strip()
             if not re.match(r"^[\d.]+(,\d+)?$", v): continue
             pr = int(round(float(v.replace(".", "").replace(",", "."))))
             if not 200 <= pr <= 99999: continue
+            side = r[SIDE[i]] if i in SIDE and SIDE[i] < len(r) else ""
+            if cab == "Einzel": cab = ezkey(side) or artkey(side)
+            elif cab.endswith("|1") and ezkey(side): cab = ezkey(side)
+            if cab not in VAL or pr < VAL[cab][0]: VAL[cab] = (pr, i in GES)
+        for cab, (pr, ges) in VAL.items():
             K = e.setdefault("k", {}).setdefault(cab, {"p": []})
-            if i in GES: K["g"] = 1
+            if ges: K["g"] = 1
             pts = [x for x in K["p"] if x[0] != T and x[0] < T] + [x for x in K["p"] if x[0] > T]
             pts.sort(); before = [x for x in pts if x[0] < T]
             last = before[-1][1] if before else None
@@ -70,7 +90,7 @@ def main():
                 if last is not None:
                     if pr < last: down += 1; big.append((pr - last, k, cab, last, pr))
                     else: up += 1
-            K["p"] = pts; K["ls"] = max(K.get("ls", T), T); seen[cab] += 1
+            K["p"] = pts; K["ls"] = max(K.get("ls", T), T); seen[cab] = seen.get(cab, 0) + 1
     d["stand"] = max(d.get("stand", T), T)
     json.dump(d, open(P, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print("Stand %s: %s" % (T, ", ".join("%s %d" % x for x in seen.items())))
@@ -92,6 +112,10 @@ def lang(L, hi, HDR, T, P, d, H):
         occ = next((o for rx, o in OCCMAP if re.search(rx, r[ix["Belegung"]].lower())), None)
         if occ is None: continue
         key = cab if (cab == "Einzel" or not occ) else cab + "|" + occ
+        if occ == "1":
+            ez = next((ezkey(x) for x in r if ezkey(x)), None)
+            if ez: key = ez
+            elif cab == "Einzel": key = artkey(r[ix["angezeigter Kabinentyp"]] if "angezeigter Kabinentyp" in ix else "")
         try: pr = int(round(float(r[ix["Abpreis_EUR"]].replace(".", "").replace(",", "."))))
         except Exception: continue
         if not 200 <= pr <= 99999: continue
@@ -112,7 +136,7 @@ def lang(L, hi, HDR, T, P, d, H):
             if last is not None:
                 if pr < last: down += 1; big.append((pr - last, k, key, last, pr))
                 else: up += 1
-        K["p"] = pts; K["ls"] = max(K.get("ls", T), T); seen[key.split("|")[1] if "|" in key else ("1" if key == "Einzel" else "2")] = seen.get(key.split("|")[1] if "|" in key else ("1" if key == "Einzel" else "2"), 0) + 1
+        K["p"] = pts; K["ls"] = max(K.get("ls", T), T); seen[key.split("|")[1] if "|" in key else ("1" if key.startswith("Einzel") else "2")] = seen.get(key.split("|")[1] if "|" in key else ("1" if key.startswith("Einzel") else "2"), 0) + 1
     d["stand"] = max(d.get("stand", T), T)
     json.dump(d, open(P, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print("Stand %s (Langformat): Preise je Belegung %s" % (T, ", ".join("%s: %d" % x for x in sorted(seen.items()))))
