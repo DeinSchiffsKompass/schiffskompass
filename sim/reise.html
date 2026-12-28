@@ -30,9 +30,11 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1
 <div id="load">Karte wird geladen …</div>
 <div class="top"><h1 id="ttl">Beispielreise: Hamburg – Le Havre – Zeebrügge – Hamburg</h1><div class="t" id="clk"></div></div>
 <div class="cap" id="cap"></div>
+<div id="rep" style="position:fixed;left:12px;right:12px;top:70px;max-height:40vh;overflow:auto;background:#06102af2;border:1px solid #ffffff22;border-radius:14px;padding:12px 14px;font-size:14px;display:none;z-index:4"></div>
 <div class="bar">
   <button id="play" class="on">Pause</button>
   <button id="sp">1×</button>
+  <button id="chk">Kurs prüfen</button>
   <input id="pos" type="range" min="0" max="10000" value="0" aria-label="Reiseverlauf">
   <div class="note">Prototyp · Simulation nach Fahrplan, keine echten Positionsdaten, Kurs genähert · Karte © <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org">OpenMapTiles</a> · Daten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a></div>
 </div>
@@ -157,6 +159,19 @@ function loop(t){const dt=last?Math.min(.1,(t-last)/1000):0;last=t;if(playing){r
 $("play").onclick=()=>{if(r>=TOTAL)r=0;playing=!playing;$("play").textContent=playing?"Pause":"Weiter";$("play").classList.toggle("on",playing)};
 $("sp").onclick=()=>{speed=speed===1?2:speed===2?4:1;$("sp").textContent=speed+"×"};
 $("pos").oninput=e=>{r=e.target.value/10000*TOTAL;dirty=1};
+/* Kursprüfung: fährt die Route in Zoom 12 ab und prüft jeden Punkt gegen die Wasserflächen der Karte */
+$("chk").onclick=async()=>{playing=false;$("play").textContent="Weiter";$("play").classList.remove("on");
+  const rep=$("rep");rep.style.display="block";rep.textContent="Prüfe Kurs …";
+  const wl=map.getStyle().layers.filter(l=>l.type==="fill"&&/water|ocean|river|lake/i.test(l.id)).map(l=>l.id);
+  const bad=[];let n=0;
+  for(const [li,l] of LEGS.entries()){for(let d=0;d<=l.len;d+=600){const q=at(l,d).p;
+    map.jumpTo({center:q,zoom:12.5,pitch:0,bearing:0});await new Promise(res=>{const done=()=>res();if(map.loaded())setTimeout(done,60);else map.once("idle",done);setTimeout(done,2500)});
+    const px=map.project(q);const hit=map.queryRenderedFeatures([[px.x-2,px.y-2],[px.x+2,px.y+2]],{layers:wl});n++;
+    if(!hit.length)bad.push({li,d,q});if(n%10===0)rep.textContent="Prüfe Kurs … "+n+" Punkte, "+bad.length+" an Land"}}
+  if(!map.getSource("bad"))map.addSource("bad",{type:"geojson",data:{type:"FeatureCollection",features:[]}}),map.addLayer({id:"bad",type:"circle",source:"bad",paint:{"circle-radius":6,"circle-color":"#FF3B30","circle-stroke-color":"#fff","circle-stroke-width":2}});
+  map.getSource("bad").setData({type:"FeatureCollection",features:bad.map(b=>({type:"Feature",geometry:{type:"Point",coordinates:b.q}}))});
+  rep.innerHTML="<b>"+n+" Kurspunkte geprüft, "+bad.length+" an Land.</b>"+(bad.length?"<br>Bitte als Screenshot an Claude schicken:<br>"+bad.map(b=>"E"+(b.li+1)+" km "+(b.d/1000).toFixed(1)+": "+b.q[1].toFixed(4)+", "+b.q[0].toFixed(4)).join("<br>"):"");
+  dirty=1};
 }
 </script>
 </body>
