@@ -50,6 +50,8 @@ def main():
     for k in [k for k in H if k.split("|")[1] <= T]: del H[k]
     hi = next(i for i, l in enumerate(L) if l.startswith("Reisenummer;"))
     HDR = [x.strip() for x in L[hi].split(";")]
+    if any(h.startswith("Einzelinnenkabine_EUR") for h in HDR):
+        return v2(L, hi, HDR, T, P, d, H)
     if "Belegung" in HDR and "Kabinenfilter" in HDR:
         return lang(L, hi, HDR, T, P, d, H)
     COLS = colmap(HDR); GES = {i for i in COLS if "gesamt" in HDR[i].lower()}
@@ -142,5 +144,72 @@ def lang(L, hi, HDR, T, P, d, H):
     print("Stand %s (Langformat): Preise je Belegung %s" % (T, ", ".join("%s: %d" % x for x in sorted(seen.items()))))
     print("neue Reisen %d, gesunken %d, gestiegen %d" % (new, down, up))
     for x in sorted(big)[:5]: print("  %s · %s: %d → %d €" % (x[1], x[2], x[3], x[4]))
+
+V2CAB = {"Innenkabine": "Innen", "Außenkabine": "Außen", "Balkonkabine": "Balkon", "Suite": "Suite", "Junior Suite": "Junior Suite",
+         "Familienkabine": "Familie", "Verandakabine": "Veranda"}
+def v2(L, hi, HDR, T, P, d, H):
+    """Schema v2 (ab 28.12.2026): feste Spaltennamen. Reisenummer;Schiff;Reisetitel;Abfahrt;Rückkehr; 2E-Kabinen;
+    Einzelinnen/-außen/-balkonkabine_EUR (echte Einzelkabinen); Doppelkabine_X_Alleinbelegung_EUR (+ _Originalcode);
+    2E+1K_/2E+2K_<Kabine>_Gesamt_EUR. „nicht erfasst“, „–“, NE, NV = kein Preis. Nur bis zum nächsten [ABSCHNITT]."""
+    ix = {h: i for i, h in enumerate(HDR)}
+    COLS = {}
+    for h, i in ix.items():
+        if h in V2CAB: COLS[i] = (V2CAB[h], None, False)
+        m = re.match(r"^Einzel(innen|außen|balkon)kabine_EUR$", h)
+        if m: COLS[i] = ("Einzel " + {"innen": "Innen", "außen": "Außen", "balkon": "Balkon"}[m.group(1)], ix.get(h + "_Originalcode"), False)
+        m = re.match(r"^Doppelkabine_(Innen|Außen|Balkon)_Alleinbelegung_EUR$", h)
+        if m: COLS[i] = (m.group(1) + "|1", ix.get(h + "_Originalcode"), False)
+        m = re.match(r"^2E\+([12])K_(.+)_Gesamt_EUR$", h)
+        if m and m.group(2) in V2CAB: COLS[i] = (V2CAB[m.group(2)] + "|2+" + m.group(1), None, True)
+    AGG = next((i for h, i in ix.items() if h.startswith("Einzelkabine (1 Person)")), None)
+    AGA = next((i for h, i in ix.items() if h.startswith("Einzelkabine – Art")), None)
+    def num(v):
+        v = (v or "").replace("€", "").strip()
+        if not re.match(r"^[\d.]+(,\d+)?$", v): return None
+        pr = int(round(float(v.replace(".", "").replace(",", "."))))
+        return pr if 200 <= pr <= 99999 else None
+    seen = {}; down = up = new = 0; big = []
+    for ln in L[hi + 1:]:
+        if ln.startswith("["): break
+        r = [x.strip() for x in ln.split(";")]
+        if len(r) < 8 or not re.match(r"\d{2}\.\d{2}\.\d{4}$", r[3]): continue
+        a = D.date(*map(int, reversed(r[3].split(".")))); b = D.date(*map(int, reversed(r[4].split("."))))
+        iso = a.isoformat()
+        if iso <= T: continue
+        k = "%s|%s|%d" % (r[1], iso, (b - a).days)
+        nm = r[2].split(" - ", 1)[1].rsplit(" - ", 1)[0] if " - " in r[2] else r[2]
+        VAL = {}
+        for i, (cab, ci, ges) in COLS.items():
+            pr = num(r[i]) if i < len(r) else None
+            if pr is None: continue
+            code = r[ci] if ci is not None and ci < len(r) else ""
+            if cab.endswith("|1") and ezkey(code): cab = ezkey(code)
+            if cab not in VAL or pr < VAL[cab][0]: VAL[cab] = (pr, ges)
+        if AGG is not None and AGG < len(r) and not any(c.startswith("Einzel") for c in VAL):
+            pr = num(r[AGG])
+            if pr is not None:
+                side = r[AGA] if AGA is not None and AGA < len(r) else ""
+                VAL[next((ezkey(x) for x in re.split(r"[\s/]+", side) if ezkey(x)), None) or artkey(side)] = (pr, False)
+        if not VAL and k not in H: continue
+        e = H.get(k)
+        if e is None: e = H[k] = {"t": nm, "p": []}; new += 1
+        if not e.get("t"): e["t"] = nm
+        if r[0]: e["c"] = r[0]
+        for cab, (pr, ges) in VAL.items():
+            K = e.setdefault("k", {}).setdefault(cab, {"p": []})
+            if ges: K["g"] = 1
+            pts = sorted([x for x in K["p"] if x[0] != T]); before = [x for x in pts if x[0] < T]
+            last = before[-1][1] if before else None
+            if last != pr:
+                pts.append([T, pr]); pts.sort()
+                if last is not None:
+                    if pr < last: down += 1; big.append((pr - last, k, cab, last, pr))
+                    else: up += 1
+            K["p"] = pts; K["ls"] = max(K.get("ls", T), T); seen[cab] = seen.get(cab, 0) + 1
+    d["stand"] = max(d.get("stand", T), T)
+    json.dump(d, open(P, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    print("Stand %s (Schema v2): %s" % (T, ", ".join("%s %d" % x for x in seen.items())))
+    print("neue Reisen %d, gesunken %d, gestiegen %d" % (new, down, up))
+    for x in sorted(big)[:8]: print("  %s · %s: %d → %d €" % (x[1], x[2], x[3], x[4]))
 
 if __name__ == "__main__": main()
