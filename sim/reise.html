@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reise-Simulation · DEIN SchiffsKompass</title>
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+:root{--ink:#EAF1FF;--mut:#A9BCE0;--acc:#2E8BFF;--bg:#050B1A}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#map{position:fixed;inset:0}
+.top{position:fixed;left:0;right:0;top:0;padding:14px 16px 30px;background:linear-gradient(#050B1Ae6,#050B1A00);pointer-events:none;text-align:center}
+.top h1{margin:0;font-size:18px;font-weight:800}
+.top .t{margin-top:2px;font-size:15px;color:var(--mut);font-variant-numeric:tabular-nums}
+.cap{position:fixed;left:16px;right:16px;bottom:128px;text-align:center;font-weight:800;font-size:clamp(21px,5.6vw,32px);line-height:1.15;text-shadow:0 2px 14px #000d;pointer-events:none}
+.cap small{display:block;font-size:.55em;font-weight:600;color:#D6E3FF;margin-top:4px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#06102aee;border-top:1px solid #ffffff14;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.bar button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #ffffff26;background:#0f1f45;color:var(--ink);font:600 15px system-ui,sans-serif}
+.bar button.on{background:var(--acc);border-color:var(--acc)}
+.bar input{width:min(52vw,320px);accent-color:var(--acc)}
+.note{width:100%;text-align:center;font-size:12px;color:var(--mut)}
+.note a{color:var(--mut)}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:5;font-weight:600;color:var(--mut)}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="load">Karte wird geladen …</div>
+<div class="top"><h1 id="ttl">Beispielreise: Hamburg – Le Havre – Zeebrügge – Hamburg</h1><div class="t" id="clk"></div></div>
+<div class="cap" id="cap"></div>
+<div class="bar">
+  <button id="play" class="on">Pause</button>
+  <button id="sp">1×</button>
+  <input id="pos" type="range" min="0" max="10000" value="0" aria-label="Reiseverlauf">
+  <div class="note">Prototyp · Simulation nach Fahrplan, keine echten Positionsdaten, Kurs genähert · Karte © <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org">OpenMapTiles</a> · Daten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+{
+/* ================= Reise (Beispiel) =================
+   Häfen mit Liegeplatz, Zeiten; Strecken als Wegpunkte über Wasser (genähert). */
+const PORTS={
+  HAM:{n:"Hamburg",p:[9.9335,53.5437]},
+  LEH:{n:"Le Havre",p:[0.105,49.4845]},
+  ZEE:{n:"Zeebrügge",p:[3.188,51.338]}
+};
+const ELBE=[[9.9335,53.5437],[9.922,53.5428],[9.890,53.5446],[9.840,53.5520],[9.795,53.5560],[9.740,53.5638],[9.690,53.5662],[9.600,53.5880],[9.530,53.6250],[9.450,53.7100],[9.390,53.7900],[9.240,53.8650],[9.130,53.8920],[8.900,53.8980],[8.700,53.9020],[8.480,53.9600],[8.100,54.0100]];
+const NSEA=[[8.100,54.0100],[7.000,53.9800],[6.000,53.8200],[4.900,53.3800],[4.300,52.6500],[3.500,52.0000],[2.700,51.5300]];
+const CHAN=[[2.700,51.5300],[1.600,51.0300],[0.900,50.6000],[0.300,50.0000],[-0.120,49.5600],[-0.060,49.4950],[0.070,49.4830],[0.105,49.4845]];
+const ZAPP=[[2.700,51.5300],[3.050,51.4100],[3.150,51.3600],[3.188,51.3380]];
+const rev=a=>a.slice().reverse();
+const LEGS=[
+  {from:"HAM",to:"LEH",dep:"2027-06-05T19:00",arr:"2027-06-07T08:00",path:ELBE.concat(NSEA.slice(1),CHAN.slice(1))},
+  {from:"LEH",to:"ZEE",dep:"2027-06-07T19:00",arr:"2027-06-08T08:00",path:rev(CHAN).concat(ZAPP.slice(1))},
+  {from:"ZEE",to:"HAM",dep:"2027-06-08T18:00",arr:"2027-06-10T07:00",path:rev(ZAPP).concat(rev(NSEA).slice(1),rev(ELBE).slice(1))}
+];
+
+/* ================= Geometrie ================= */
+const LAT0=52, MY=111320, MX=()=>111320; /* lokale Umrechnung je Ort */
+const mPerLon=lat=>111320*Math.cos(lat*Math.PI/180);
+function dist(a,b){const la=(a[1]+b[1])/2;return Math.hypot((b[0]-a[0])*mPerLon(la),(b[1]-a[1])*111320)}
+function spline(P,n){const o=[];for(let i=0;i<P.length-1;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(P.length-1,i+2)];for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;o.push([0,1].map(j=>.5*((2*p1[j])+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)))}}o.push(P[P.length-1]);return o}
+LEGS.forEach(l=>{l.pts=spline(l.path,16);l.cum=[0];for(let i=1;i<l.pts.length;i++)l.cum.push(l.cum[i-1]+dist(l.pts[i-1],l.pts[i]));l.len=l.cum[l.cum.length-1]});
+function at(l,d){d=Math.max(0,Math.min(l.len,d));let i=1;while(i<l.cum.length-1&&l.cum[i]<d)i++;const a=l.pts[i-1],b=l.pts[i],f=(d-l.cum[i-1])/((l.cum[i]-l.cum[i-1])||1),la=(a[1]+b[1])/2;
+  return{p:[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f],h:Math.atan2((b[0]-a[0])*mPerLon(la),(b[1]-a[1])*111320)}}
+
+/* ================= Ablauf =================
+   Jede Etappe: Auslaufen (nah, langsam) → Seefahrt (weit, schnell) → Einlaufen (nah, langsam) → Liegezeit. */
+const NEAR=9000;               /* Meter Hafenrevier an jedem Ende */
+const SEG=[];                  /* {kind,leg,s0,s1,t0,t1,real} */
+LEGS.forEach((l,i)=>{const td=Date.parse(l.dep),ta=Date.parse(l.arr),near=Math.min(NEAR,l.len*.3),tn=(ta-td)*Math.min(.12,near/l.len*1.6);
+  SEG.push({kind:"out",leg:l,s0:0,s1:near,t0:td,t1:td+tn,real:14});
+  SEG.push({kind:"sea",leg:l,s0:near,s1:l.len-near,t0:td+tn,t1:ta-tn,real:6+8*(ta-td)/864e5});
+  SEG.push({kind:"in",leg:l,s0:l.len-near,s1:l.len,t0:ta-tn,t1:ta,real:14});
+  const nx=LEGS[i+1];if(nx)SEG.push({kind:"port",leg:l,s0:l.len,s1:l.len,t0:ta,t1:Date.parse(nx.dep),real:5})});
+let acc=0;SEG.forEach(s=>{s.r0=acc;acc+=s.real;s.r1=acc});const TOTAL=acc;
+const sm=x=>x*x*(3-2*x);
+function state(r){r=Math.max(0,Math.min(TOTAL,r));const s=SEG.find(x=>r<=x.r1)||SEG[SEG.length-1];const f=(r-s.r0)/(s.real||1);
+  const g=s.kind==="out"?f*f:s.kind==="in"?1-(1-f)*(1-f):s.kind==="sea"?f:1;  /* langsam anfahren, sanft anlegen */
+  const d=s.s0+(s.s1-s.s0)*g,q=at(s.leg,d);const t=s.t0+(s.t1-s.t0)*f;
+  const toPort=Math.min(d,s.leg.len-d);return{s,f,d,q,t,toPort}}
+
+/* ================= Schiff (eigenes Modell, ohne Namen/Logos) ================= */
+const L=333,B=41.4,C={navy:"#14254F",white:"#F4F6F8",glass:"#6E95C2",lit:"#FFD98A",deck:"#D9DEE4",teak:"#B9946A"};
+function hull(w){const h=w/2,b=L/2,s=-L/2,o=[];for(let i=0;i<=6;i++){const a=i/6*Math.PI/2;o.push([s-6*(1-Math.cos(a)),-h*(.82+.18*Math.sin(a))])}
+  o.push([b-L*.22,-h]);for(let i=1;i<=8;i++){const t=i/8;o.push([b-L*.22+t*L*.22,-h*(1-Math.pow(t,1.7))])}for(let i=7;i>=1;i--){const t=i/8;o.push([b-L*.22+t*L*.22,h*(1-Math.pow(t,1.7))])}o.push([b-L*.22,h]);
+  for(let i=6;i>=0;i--){const a=i/6*Math.PI/2;o.push([s-6*(1-Math.cos(a)),h*(.82+.18*Math.sin(a))])}return o}
+const R=(x0,x1,y0,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+const E=(cx,cy,rx,ry)=>Array.from({length:18},(_,i)=>[cx+rx*Math.cos(i/18*Math.PI*2),cy+ry*Math.sin(i/18*Math.PI*2)]);
+const P=[];const add=(poly,b,t,c)=>P.push({poly,b,t,c});
+add(hull(B),0,6,C.navy);add(hull(B),6,17,C.white);
+const X0=-L/2+14,X1=L/2-58,SB=B-3;
+for(let k=0;k<11;k++){const z=17+k*3.1,x1=X1-k*1.2;add(R(X0,x1,-SB/2,-SB/2+1.6),z,z+2.1,"G");add(R(X0,x1,SB/2-1.6,SB/2),z,z+2.1,"G");add(R(X0,x1,-SB/2+1.6,SB/2-1.6),z,z+3.1,C.white);add(R(X0,x1,-SB/2,-SB/2+1.6),z+2.1,z+3.1,C.white);add(R(X0,x1,SB/2-1.6,SB/2),z+2.1,z+3.1,C.white)}
+add(R(X1-18,X1-4,-B/2-1.5,B/2+1.5),46,50.5,C.white);add(R(X1-17,X1-5,-B/2,B/2),46.6,49.6,"G");
+add(R(X0+10,X1-22,-SB/2+2,SB/2-2),51,57,C.white);add(R(X0+20,X1-30,-SB/2+4,SB/2-4),57,58.4,C.deck);add(R(X0+70,X0+120,-9,9),58.4,59,C.teak);add(R(X0+82,X0+104,-5,5),58.4,59.2,"#3FA9D6");add(R(X0+140,X1-28,-SB/2+5,SB/2-5),58.4,62.5,"G");
+add(E(-L/2+70,0,11,7),57,69,C.white);add(E(-L/2+70,0,11,7),69,71.5,C.navy);
+function place(pt,c,h){const s=Math.sin(h),k=Math.cos(h),la=c[1];const e=pt[0]*s+pt[1]*k,n=pt[0]*k-pt[1]*s;return[c[0]+e/mPerLon(la),c[1]+n/111320]}
+function shipGeo(c,h,night){return{type:"FeatureCollection",features:P.map(o=>{const r=o.poly.map(p=>place(p,c,h));r.push(r[0]);return{type:"Feature",properties:{b:o.b,t:o.t,c:o.c==="G"?(night?C.lit:C.glass):o.c},geometry:{type:"Polygon",coordinates:[r]}}})}}
+
+/* ================= Karte ================= */
+const st0=state(0);
+const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",center:st0.q.p,zoom:15,pitch:66,bearing:0,maxPitch:80,attributionControl:false});
+let ready=false;
+function init(){if(ready)return;ready=true;const ld=document.getElementById("load");if(ld)ld.remove();
+  const src=Object.keys(map.getStyle().sources).find(k=>map.getStyle().sources[k].type==="vector")||"openmaptiles";
+  map.getStyle().layers.filter(l=>/building/.test(l.id)).forEach(l=>{try{map.setLayoutProperty(l.id,"visibility","none")}catch(e){}});
+  const firstSym=(map.getStyle().layers.find(l=>l.type==="symbol")||{}).id;
+  map.addLayer({id:"b3d",type:"fill-extrusion",source:src,"source-layer":"building",minzoom:13.5,paint:{"fill-extrusion-color":"#D9D3C7","fill-extrusion-height":["coalesce",["get","render_height"],10],"fill-extrusion-base":["coalesce",["get","render_min_height"],0],"fill-extrusion-opacity":.9}},firstSym);
+  /* Nacht-Abdunklung über der Karte, unter dem Schiff */
+  map.addSource("dim",{type:"geojson",data:{type:"Feature",geometry:{type:"Polygon",coordinates:[[[-60,20],[60,20],[60,75],[-60,75],[-60,20]]]}}});
+  map.addLayer({id:"dim",type:"fill",source:"dim",paint:{"fill-color":"#06102A","fill-opacity":0}},firstSym);
+  /* ganze Route gestrichelt, gefahrene Strecke hell */
+  map.addSource("route",{type:"geojson",data:{type:"FeatureCollection",features:LEGS.map(l=>({type:"Feature",geometry:{type:"LineString",coordinates:l.pts}}))}});
+  map.addLayer({id:"route",type:"line",source:"route",paint:{"line-color":"#7FB2FF","line-width":2,"line-dasharray":[2,2],"line-opacity":["interpolate",["linear"],["zoom"],9,.9,12,0]}});
+  map.addSource("done",{type:"geojson",data:{type:"Feature",geometry:{type:"LineString",coordinates:[st0.q.p,st0.q.p]}}});
+  map.addLayer({id:"done",type:"line",source:"done",paint:{"line-color":"#FFFFFF","line-width":3,"line-opacity":["interpolate",["linear"],["zoom"],9,1,12,0]}});
+  map.addSource("ports",{type:"geojson",data:{type:"FeatureCollection",features:Object.values(PORTS).map(p=>({type:"Feature",properties:{n:p.n},geometry:{type:"Point",coordinates:p.p}}))}});
+  map.addLayer({id:"pdot",type:"circle",source:"ports",maxzoom:12,paint:{"circle-radius":6,"circle-color":"#FFFFFF","circle-stroke-color":"#2E8BFF","circle-stroke-width":3}});
+  map.addLayer({id:"plab",type:"symbol",source:"ports",maxzoom:12,layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],"text-size":15,"text-offset":[0,1.3],"text-anchor":"top"},paint:{"text-color":"#FFFFFF","text-halo-color":"#0B1A3D","text-halo-width":2}});
+  map.addSource("ship",{type:"geojson",data:shipGeo(st0.q.p,st0.q.h,true)});
+  map.addLayer({id:"ship",type:"fill-extrusion",source:"ship",minzoom:11,paint:{"fill-extrusion-color":["get","c"],"fill-extrusion-base":["get","b"],"fill-extrusion-height":["get","t"],"fill-extrusion-vertical-gradient":true}});
+  map.addSource("dot",{type:"geojson",data:{type:"Feature",geometry:{type:"Point",coordinates:st0.q.p}}});
+  map.addLayer({id:"dotg",type:"circle",source:"dot",maxzoom:11.5,paint:{"circle-radius":18,"circle-color":"#2E8BFF","circle-opacity":.35,"circle-blur":.8}});
+  map.addLayer({id:"dot",type:"circle",source:"dot",maxzoom:11.5,paint:{"circle-radius":7,"circle-color":"#FFFFFF","circle-stroke-color":"#2E8BFF","circle-stroke-width":3}});
+  requestAnimationFrame(loop)}
+map.on("load",init);
+
+/* ================= Kamera & Bild ================= */
+const $=i=>document.getElementById(i);
+const WD=["So.","Mo.","Di.","Mi.","Do.","Fr.","Sa."];
+const fmt=t=>{const d=new Date(t);return WD[d.getDay()]+", "+String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear()+" · "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+" Uhr"};
+const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+let r=0,playing=true,last=0,speed=1,brg=0,dirty=0;
+function nightOf(t){const h=new Date(t).getHours()+new Date(t).getMinutes()/60;return h<5?1:h<6.5?1-(h-5)/1.5:h<20.5?0:h<22?(h-20.5)/1.5:1}
+function caption(S){const l=S.s.leg,A=PORTS[l.from].n,Z=PORTS[l.to].n;
+  if(S.s.kind==="out")return["Leinen los in "+A,"Abfahrt "+hm(Date.parse(l.dep))+" Uhr"];
+  if(S.s.kind==="in")return["Einlaufen in "+Z,"Ankunft "+hm(Date.parse(l.arr))+" Uhr"];
+  if(S.s.kind==="port"){const nx=LEGS[LEGS.indexOf(l)+1];return[Z,"Liegezeit "+hm(Date.parse(l.arr))+"–"+hm(Date.parse(nx.dep))+" Uhr"]}
+  const d=new Date(S.t),d0=new Date(l.dep),d1=new Date(l.arr);const sameDay=(a,b)=>a.toDateString()===b.toDateString();
+  return[!sameDay(d,d0)&&!sameDay(d,d1)?"Seetag":"Auf See","Kurs "+Z]}
+function frame(){const S=state(r),q=S.q;const night=nightOf(S.t);
+  map.getSource("ship").setData(shipGeo(q.p,q.h,night>.4));map.getSource("dot").setData({type:"Feature",geometry:{type:"Point",coordinates:q.p}});
+  /* gefahrene Strecke bis hier */
+  const li=LEGS.indexOf(S.s.leg);const done=[];for(let i=0;i<li;i++)done.push(...LEGS[i].pts);const l=S.s.leg;for(let i=0;i<l.pts.length&&l.cum[i]<=S.d;i++)done.push(l.pts[i]);done.push(q.p);
+  map.getSource("done").setData({type:"Feature",geometry:{type:"LineString",coordinates:done.length>1?done:[q.p,q.p]}});
+  map.setPaintProperty("dim","fill-opacity",.55*night);
+  /* Zoom folgt der Entfernung zum nächsten Hafen: nah = Schiff groß, auf See = weite Übersicht */
+  const k=sm(Math.max(0,Math.min(1,(S.toPort-1500)/(NEAR-1500))));
+  const zoom=15.4-(15.4-6.3)*k,pitch=68-(68-25)*k;
+  const hd=q.h*180/Math.PI;let want=(hd+30)*(1-k);let diff=((want-brg+540)%360)-180;brg+=diff*.08;
+  map.jumpTo({center:q.p,zoom,pitch,bearing:brg});
+  $("clk").textContent=fmt(S.t);const c=caption(S);const html=c[0]+"<small>"+c[1]+"</small>";if($("cap").innerHTML!==html)$("cap").innerHTML=html;
+  $("pos").value=Math.round(r/TOTAL*10000)}
+function loop(t){const dt=last?Math.min(.1,(t-last)/1000):0;last=t;if(playing){r=Math.min(TOTAL,r+dt*speed);if(r>=TOTAL){playing=false;$("play").textContent="Nochmal";$("play").classList.remove("on")}}if(playing||dirty){frame();dirty=0}requestAnimationFrame(loop)}
+$("play").onclick=()=>{if(r>=TOTAL)r=0;playing=!playing;$("play").textContent=playing?"Pause":"Weiter";$("play").classList.toggle("on",playing)};
+$("sp").onclick=()=>{speed=speed===1?2:speed===2?4:1;$("sp").textContent=speed+"×"};
+$("pos").oninput=e=>{r=e.target.value/10000*TOTAL;dirty=1};
+}
+</script>
+</body>
+</html>
