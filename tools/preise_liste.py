@@ -152,15 +152,30 @@ def v2(L, hi, HDR, T, P, d, H):
     Einzelinnen/-außen/-balkonkabine_EUR (echte Einzelkabinen); Doppelkabine_X_Alleinbelegung_EUR (+ _Originalcode);
     2E+1K_/2E+2K_<Kabine>_Gesamt_EUR. „nicht erfasst“, „–“, NE, NV = kein Preis. Nur bis zum nächsten [ABSCHNITT]."""
     ix = {h: i for i, h in enumerate(HDR)}
+    # Schema v3: dieselben Spalten zusätzlich „_Mit_Flug_EUR“ → Schlüssel mit Endung "@f" (Preis inkl. Flug)
     COLS = {}
-    for h, i in ix.items():
-        if h in V2CAB: COLS[i] = (V2CAB[h], None, False)
+    for h0, i in ix.items():
+        fl = "_Mit_Flug_EUR" in h0
+        h = (h0.replace("_Mit_Flug_EUR", "_EUR") if fl else h0)
+        if h.endswith("kabine_EUR") and h[:-4] in V2CAB: h = h[:-4]
+        if h == "Suite_EUR" or h == "Junior Suite_EUR": h = h[:-4]
+        sfx = "@f" if fl else ""
+        _cols(COLS, h, h0, i, ix, sfx)
+    return v2b(L, hi, HDR, T, P, d, H, ix, COLS)
+
+def _cols(COLS, h, h0, i, ix, sfx):
+    if True:
+        if h in V2CAB: COLS[i] = (V2CAB[h] + sfx, None, False)
+        m = re.match(r"^Reguläre_Kabine_(Suite|Junior_Suite|Familienkabine|Verandakabine)_Alleinbelegung_EUR$", h)
+        if m: COLS[i] = ({"Suite": "Suite", "Junior_Suite": "Junior Suite", "Familienkabine": "Familie", "Verandakabine": "Veranda"}[m.group(1)] + "|1" + sfx, ix.get(h0 + "_Originalcode"), False)
         m = re.match(r"^Einzel(innen|außen|balkon)kabine_EUR$", h)
-        if m: COLS[i] = ("Einzel " + {"innen": "Innen", "außen": "Außen", "balkon": "Balkon"}[m.group(1)], ix.get(h + "_Originalcode"), False)
+        if m: COLS[i] = ("Einzel " + {"innen": "Innen", "außen": "Außen", "balkon": "Balkon"}[m.group(1)] + sfx, ix.get(h0 + "_Originalcode"), False)
         m = re.match(r"^Doppelkabine_(Innen|Außen|Balkon)_Alleinbelegung_EUR$", h)
-        if m: COLS[i] = (m.group(1) + "|1", ix.get(h + "_Originalcode"), False)
+        if m: COLS[i] = (m.group(1) + "|1" + sfx, ix.get(h0 + "_Originalcode"), False)
         m = re.match(r"^2E\+([12])K_(.+)_Gesamt_EUR$", h)
-        if m and m.group(2) in V2CAB: COLS[i] = (V2CAB[m.group(2)] + "|2+" + m.group(1), None, True)
+        if m and m.group(2) in V2CAB: COLS[i] = (V2CAB[m.group(2)] + "|2+" + m.group(1) + sfx, None, True)
+
+def v2b(L, hi, HDR, T, P, d, H, ix, COLS):
     AGG = next((i for h, i in ix.items() if h.startswith("Einzelkabine (1 Person)")), None)
     AGA = next((i for h, i in ix.items() if h.startswith("Einzelkabine – Art")), None)
     def num(v):
@@ -183,7 +198,8 @@ def v2(L, hi, HDR, T, P, d, H):
             pr = num(r[i]) if i < len(r) else None
             if pr is None: continue
             code = r[ci] if ci is not None and ci < len(r) else ""
-            if cab.endswith("|1") and ezkey(code): cab = ezkey(code)
+            sf = "@f" if cab.endswith("@f") else ""
+            if cab[:len(cab) - len(sf)].endswith("|1") and ezkey(code): cab = ezkey(code) + sf
             if cab not in VAL or pr < VAL[cab][0]: VAL[cab] = (pr, ges)
         if AGG is not None and AGG < len(r) and not any(c.startswith("Einzel") for c in VAL):
             pr = num(r[AGG])
