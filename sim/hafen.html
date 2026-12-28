@@ -100,7 +100,7 @@ function wakeGeo(d){const pts=[];for(let k=0;k<=24;k++){const q=at(d-L/2-k*22);p
 const start=at(0);
 const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/dark",center:toG(start.p),zoom:15.2,pitch:68,bearing:80,maxPitch:80,attributionControl:false,antialias:true});
 let ready=false;map.on("error",()=>{if(!ready&&!map.__fb&&!map.isStyleLoaded()){map.__fb=1;map.setStyle("https://tiles.openfreemap.org/styles/liberty")}});
-map.on("load",()=>{ready=true;
+function init(){if(ready)return;ready=true;
   const ld=document.getElementById("load");if(ld)ld.remove();
   const src=Object.keys(map.getStyle().sources).find(k=>map.getStyle().sources[k].type==="vector")||"openmaptiles";
   /* Nachtstimmung: Wasser tief, Land dunkel */
@@ -116,7 +116,8 @@ map.on("load",()=>{ready=true;
   map.addLayer({id:"ship",type:"fill-extrusion",source:"ship",paint:{"fill-extrusion-color":["get","c"],"fill-extrusion-base":["get","b"],"fill-extrusion-height":["get","t"],"fill-extrusion-opacity":1,"fill-extrusion-vertical-gradient":true}});
   map.addLayer({id:"nav",type:"circle",source:"lights",filter:["==",["get","g"],0],paint:{"circle-color":["get","c"],"circle-radius":["get","r"],"circle-blur":.4}});
   requestAnimationFrame(loop);
-});
+}
+map.on("load",init);map.on("style.load",()=>{if(map.__fb)setTimeout(init,50)});
 
 /* ---------- Ablauf ---------- */
 let u=0,playing=true,last=0,view=1,orbit=0;
