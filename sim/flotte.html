@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Flotte heute – Globus-Test · DEIN SchiffsKompass</title>
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+:root{--ink:#0B2470;--mut:#5A6B8C;--acc:#0A6FD8;--bg:#EEF3FA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#0B2470;color:#fff;padding:18px 16px 16px}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;color:#CFE0FF;font-size:14px}
+main{max-width:720px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:18px;margin:0 0 12px;box-shadow:0 2px 10px #0b24701a;overflow:hidden}
+.hd{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.hd b{font-size:17px}
+.hd span{color:var(--mut);font-size:14px}
+.hd button{margin-left:auto;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--acc);color:#fff;font:700 15px system-ui}
+.slot{height:0;transition:height .3s}
+.card.on .slot{height:min(72vh,520px)}
+#map{width:100%;height:100%}
+.info{position:absolute;left:10px;right:10px;bottom:10px;background:#0B2470e6;color:#fff;border-radius:12px;padding:8px 12px;font-size:14px;pointer-events:none}
+.slotw{position:relative;height:100%}
+.note{color:var(--mut);font-size:12px;text-align:center;padding:4px 12px 20px}
+.note a{color:var(--mut)}
+#st{padding:12px 14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><h1>Wo ist die Flotte heute? – Globus-Test</h1><p>Tippe auf ein Schiff: Der Globus fliegt vom Weltall bis zum Schiff.</p></header>
+<main>
+  <div id="st">Flottendaten werden aus der App geladen …</div>
+  <div id="list"></div>
+  <div class="note">Test, nicht in der App · Positionen aus der App (Hafen bzw. Seegebiet), nicht metergenau · Schiffsmodelle eigene Nachbildung ohne Namen und Logos · Satellitenbild © Esri, Maxar, Earthstar Geographics · Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> über <a href="https://openfreemap.org">OpenFreeMap</a></div>
+</main>
+<div id="mapHome" style="display:none"><div class="slotw" id="mapWrap"><div id="map"></div><div class="info" id="info"></div></div></div>
+<iframe id="app" src="../index.html#flotte" style="position:absolute;width:390px;height:844px;left:-9999px;top:0;border:0" aria-hidden="true" tabindex="-1"></iframe>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.js"></script>
+<script src="schiffe.js?v=1"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const CLASS={"Mein Schiff 1":"ms1","Mein Schiff 2":"ms1","Mein Schiff 7":"ms1","Mein Schiff 3":"ms3","Mein Schiff 4":"ms3","Mein Schiff 5":"ms3","Mein Schiff 6":"ms3","Mein Schiff Relax":"flow","Mein Schiff Flow":"flow"};
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const mPerLon=lat=>111320*Math.cos(lat*Math.PI/180);
+function place(pt,c,h){const s=Math.sin(h),k=Math.cos(h);const e=pt[0]*s+pt[1]*k,n=pt[0]*k-pt[1]*s;return[c[0]+e/mPerLon(c[1]),c[1]+n/111320]}
+function shipGeo(cls,c,h){return{type:"FeatureCollection",features:SKShips.build(cls).parts.map(o=>{const r=o.poly.map(p=>place(p,c,h));r.push(r[0]);return{type:"Feature",properties:{b:o.b,t:o.t,c:o.c==="GLASS"?SKShips.COL.glass:o.c},geometry:{type:"Polygon",coordinates:[r]}}})}}
+
+/* ---- Flottendaten aus der App (gleiche Domain, versteckt geladen) ---- */
+let SH=[];
+function waitApp(n){let w;try{w=$("app").contentWindow}catch(e){}
+  const s=w&&w.GL&&w.GL.ships;
+  if(s&&s.length){SH=s.map(x=>({n:x.n,lat:+x.lat,lon:+x.lon,type:x.type,ort:x.ort,zeit:x.zeit,weiter:x.weiter})).filter(x=>isFinite(x.lat)&&isFinite(x.lon));render();return}
+  if(n>60){$("st").textContent="Flottendaten konnten nicht geladen werden.";return}setTimeout(()=>waitApp(n+1),250)}
+$("app").addEventListener("load",()=>waitApp(0));
+function render(){$("st").remove();
+  $("list").innerHTML=SH.map((s,i)=>'<section class="card" id="c'+i+'"><div class="hd"><div><b>'+esc(s.n)+'</b><br><span>'+esc(s.type==="sea"?s.ort:"Im Hafen: "+s.ort)+'</span></div><button data-i="'+i+'">Zum Schiff</button></div><div class="slot"></div></section>').join("");
+  $("list").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)open(+b.dataset.i)})}
+
+/* ---- ein Globus, der in die gewählte Karte wandert ---- */
+let map=null,cur=-1;
+function mk(){map=new maplibregl.Map({container:"map",attributionControl:false,maxPitch:75,center:[10,30],zoom:1.2,
+  style:{version:8,projection:{type:"globe"},glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+    sources:{sat:{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:18},
+             omt:{type:"vector",url:"https://tiles.openfreemap.org/planet"}},
+    sky:{"sky-color":"#0B1A3D","horizon-color":"#7FA9E6","fog-color":"#9EC2F0","atmosphere-blend":["interpolate",["linear"],["zoom"],0,1,6,.6,10,0]},
+    layers:[{id:"bg",type:"background",paint:{"background-color":"#02060F"}},{id:"sat",type:"raster",source:"sat"},
+            {id:"water",type:"fill",source:"omt","source-layer":"water",paint:{"fill-color":"#000","fill-opacity":0}}]}});
+  map.on("load",()=>{map.addSource("ship",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+    map.addLayer({id:"ship",type:"fill-extrusion",source:"ship",minzoom:12,paint:{"fill-extrusion-color":["get","c"],"fill-extrusion-base":["get","b"],"fill-extrusion-height":["get","t"],"fill-extrusion-vertical-gradient":true}});
+    map.addSource("pt",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+    map.addLayer({id:"ptg",type:"circle",source:"pt",maxzoom:12.5,paint:{"circle-radius":16,"circle-color":"#2E8BFF","circle-opacity":.4,"circle-blur":.7}});
+    map.addLayer({id:"pt",type:"circle",source:"pt",maxzoom:12.5,paint:{"circle-radius":6,"circle-color":"#fff","circle-stroke-color":"#2E8BFF","circle-stroke-width":3}});
+    if(cur>=0)fly(cur)})}
+function open(i){const card=$("c"+i);if(cur===i){card.classList.remove("on");cur=-1;$("mapHome").appendChild($("mapWrap"));return}
+  document.querySelectorAll(".card.on").forEach(c=>c.classList.remove("on"));card.classList.add("on");card.querySelector(".slot").appendChild($("mapWrap"));cur=i;
+  setTimeout(()=>{card.scrollIntoView({behavior:"smooth",block:"start"});if(!map)mk();else{map.resize();fly(i)}},320)}
+/* Liegeplatz-Näherung: nächstgelegenes Wasser um die Hafenkoordinate suchen, Schiff parallel zur Kante legen */
+function snap(p){const px=map.project(p);const W=["water"];const isW=(x,y)=>map.queryRenderedFeatures([x,y],{layers:W}).length>0;
+  if(isW(px.x,px.y))return{p,h:null};
+  for(let r=6;r<=260;r+=6){for(let a=0;a<360;a+=12){const x=px.x+r*Math.cos(a*Math.PI/180),y=px.y+r*Math.sin(a*Math.PI/180);
+    if(isW(x,y)){const ll=map.unproject([x+Math.cos(a*Math.PI/180)*40,y+Math.sin(a*Math.PI/180)*40]);const ok=isW(x+Math.cos(a*Math.PI/180)*40,y+Math.sin(a*Math.PI/180)*40);
+      const q=ok?map.unproject([x+Math.cos(a*Math.PI/180)*30,y+Math.sin(a*Math.PI/180)*30]):map.unproject([x,y]);
+      return{p:[q.lng,q.lat],h:(a+90)*Math.PI/180+map.getBearing()*Math.PI/180}}}}return{p,h:null}}
+function fly(i){const s=SH[i],cls=CLASS[s.n]||"flow",p=[s.lon,s.lat];
+  $("info").textContent=s.n+" · "+(s.type==="sea"?s.ort:"Hafen "+s.ort)+(s.zeit?" · "+s.zeit:"");
+  map.getSource("ship").setData({type:"FeatureCollection",features:[]});map.getSource("pt").setData({type:"Feature",geometry:{type:"Point",coordinates:p}});
+  map.jumpTo({center:[p[0]-40,Math.max(-50,Math.min(50,p[1]-10))],zoom:1.1,pitch:0,bearing:0});
+  const sea=s.type==="sea";
+  setTimeout(()=>map.flyTo({center:p,zoom:sea?14.2:15.2,pitch:60,bearing:-20,duration:7000,curve:1.6,essential:true}),400);
+  map.once("moveend",()=>{const go=()=>{const r=sea?{p,h:0}:snap(p);const h=r.h==null?0:r.h;
+      map.getSource("ship").setData(shipGeo(cls,r.p,h));map.getSource("pt").setData({type:"Feature",geometry:{type:"Point",coordinates:r.p}});
+      map.easeTo({center:r.p,bearing:(h*180/Math.PI)+35,duration:2500})};
+    if(map.loaded())go();else map.once("idle",go)})}
+}
+</script>
+</body>
+</html>
