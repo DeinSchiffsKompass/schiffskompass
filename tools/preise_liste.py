@@ -49,7 +49,8 @@ def main():
     d = json.load(open(P, encoding="utf-8")); H = d.setdefault("h", {})
     for k in [k for k in H if k.split("|")[1] <= T]: del H[k]
     hi = next(i for i, l in enumerate(L) if l.startswith("Reisenummer;"))
-    HDR = [x.strip() for x in L[hi].split(";")]
+    import csv
+    HDR = [x.strip() for x in next(csv.reader([L[hi]], delimiter=";"))]
     if any(h.startswith("Einzelinnenkabine_EUR") for h in HDR):
         return v2(L, hi, HDR, T, P, d, H)
     if "Belegung" in HDR and "Kabinenfilter" in HDR:
@@ -184,9 +185,12 @@ def v2b(L, hi, HDR, T, P, d, H, ix, COLS):
         pr = int(round(float(v.replace(".", "").replace(",", "."))))
         return pr if 200 <= pr <= 99999 else None
     seen = {}; down = up = new = 0; big = []
-    for ln in L[hi + 1:]:
-        if ln.startswith("["): break
-        r = [x.strip() for x in ln.split(";")]
+    # Zeilen als CSV lesen: Felder in Anführungszeichen dürfen Semikolons enthalten (ab Schema v3 z. B. „Metadatenstand“)
+    import csv, io
+    end = next((j for j in range(hi + 1, len(L)) if L[j].startswith("[")), len(L))
+    ROWS = list(csv.reader(io.StringIO("\n".join(L[hi + 1:end])), delimiter=";"))
+    for r in ROWS:
+        r = [x.strip() for x in r]
         if len(r) < 8 or not re.match(r"\d{2}\.\d{2}\.\d{4}$", r[3]): continue
         a = D.date(*map(int, reversed(r[3].split(".")))); b = D.date(*map(int, reversed(r[4].split("."))))
         iso = a.isoformat()
