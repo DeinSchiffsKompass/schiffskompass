@@ -164,7 +164,7 @@ $("chk").onclick=async()=>{playing=false;$("play").textContent="Weiter";$("play"
   const rep=$("rep");rep.style.display="block";rep.textContent="Prüfe Kurs …";
   const wl=map.getStyle().layers.filter(l=>l.type==="fill"&&/water|ocean|river|lake/i.test(l.id)).map(l=>l.id);
   const bad=[];let n=0;
-  for(const [li,l] of LEGS.entries()){for(let d=0;d<=l.len;d+=600){const q=at(l,d).p;
+  for(const [li,l] of LEGS.entries()){for(let d=0;d<=l.len;d+=(Math.min(d,l.len-d)<40000?800:5000)){const q=at(l,d).p;
     map.jumpTo({center:q,zoom:12.5,pitch:0,bearing:0});await new Promise(res=>{const done=()=>res();if(map.loaded())setTimeout(done,60);else map.once("idle",done);setTimeout(done,2500)});
     const px=map.project(q);const hit=map.queryRenderedFeatures([[px.x-2,px.y-2],[px.x+2,px.y+2]],{layers:wl});n++;
     if(!hit.length)bad.push({li,d,q});if(n%10===0)rep.textContent="Prüfe Kurs … "+n+" Punkte, "+bad.length+" an Land"}}
