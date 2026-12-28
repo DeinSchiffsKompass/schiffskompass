@@ -35,20 +35,22 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1
   <button id="play" class="on">Pause</button>
   <button id="sp">1×</button>
   <button id="chk">Kurs prüfen</button>
+  <select id="cls" aria-label="Schiffsklasse" style="min-height:44px;border-radius:12px;background:#0f1f45;color:#EAF1FF;border:1px solid #ffffff26;font:600 15px system-ui;padding:0 10px"><option value="flow">Relax / Flow</option><option value="ms1">Mein Schiff 1 / 2 / 7</option><option value="ms3">Mein Schiff 3 – 6</option></select>
   <input id="pos" type="range" min="0" max="10000" value="0" aria-label="Reiseverlauf">
   <div class="note">Prototyp · Simulation nach Fahrplan, keine echten Positionsdaten, Kurs genähert · Karte © <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org">OpenMapTiles</a> · Daten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="schiffe.js?v=1"></script>
 <script>
 {
 /* ================= Reise (Beispiel) =================
    Häfen mit Liegeplatz, Zeiten; Strecken als Wegpunkte über Wasser (genähert). */
 const PORTS={
-  HAM:{n:"Hamburg",p:[9.9335,53.5437]},
+  HAM:{n:"Hamburg (HafenCity)",p:[9.9950,53.5386]},
   LEH:{n:"Le Havre",p:[0.105,49.4845]},
   ZEE:{n:"Zeebrügge",p:[3.188,51.338]}
 };
-const ELBE=[[9.9335,53.5437],[9.922,53.5428],[9.890,53.5446],[9.840,53.5520],[9.795,53.5560],[9.740,53.5638],[9.690,53.5662],[9.600,53.5880],[9.530,53.6250],[9.450,53.7100],[9.390,53.7900],[9.240,53.8650],[9.130,53.8920],[8.900,53.8980],[8.700,53.9020],[8.480,53.9600],[8.100,54.0100]];
+const ELBE=[[9.9950,53.5386],[9.9880,53.5403],[9.9800,53.5425],[9.9700,53.5444],[9.9550,53.5450],[9.9420,53.5437],[9.922,53.5428],[9.890,53.5446],[9.840,53.5520],[9.795,53.5560],[9.740,53.5638],[9.690,53.5662],[9.600,53.5880],[9.530,53.6250],[9.450,53.7100],[9.390,53.7900],[9.240,53.8650],[9.130,53.8920],[8.900,53.8980],[8.700,53.9020],[8.480,53.9600],[8.100,54.0100]];
 const NSEA=[[8.100,54.0100],[7.000,53.9800],[6.000,53.8200],[4.900,53.3800],[4.300,52.6500],[3.500,52.0000],[2.700,51.5300]];
 const CHAN=[[2.700,51.5300],[1.600,51.0300],[0.900,50.6000],[0.300,50.0000],[-0.120,49.5600],[-0.060,49.4950],[0.070,49.4830],[0.105,49.4845]];
 const ZAPP=[[2.700,51.5300],[3.050,51.4100],[3.150,51.3600],[3.188,51.3380]];
@@ -84,22 +86,11 @@ function state(r){r=Math.max(0,Math.min(TOTAL,r));const s=SEG.find(x=>r<=x.r1)||
   const d=s.s0+(s.s1-s.s0)*g,q=at(s.leg,d);const t=s.t0+(s.t1-s.t0)*f;
   const toPort=Math.min(d,s.leg.len-d);return{s,f,d,q,t,toPort}}
 
-/* ================= Schiff (eigenes Modell, ohne Namen/Logos) ================= */
-const L=333,B=41.4,C={navy:"#14254F",white:"#F4F6F8",glass:"#6E95C2",lit:"#FFD98A",deck:"#D9DEE4",teak:"#B9946A"};
-function hull(w){const h=w/2,b=L/2,s=-L/2,o=[];for(let i=0;i<=6;i++){const a=i/6*Math.PI/2;o.push([s-6*(1-Math.cos(a)),-h*(.82+.18*Math.sin(a))])}
-  o.push([b-L*.22,-h]);for(let i=1;i<=8;i++){const t=i/8;o.push([b-L*.22+t*L*.22,-h*(1-Math.pow(t,1.7))])}for(let i=7;i>=1;i--){const t=i/8;o.push([b-L*.22+t*L*.22,h*(1-Math.pow(t,1.7))])}o.push([b-L*.22,h]);
-  for(let i=6;i>=0;i--){const a=i/6*Math.PI/2;o.push([s-6*(1-Math.cos(a)),h*(.82+.18*Math.sin(a))])}return o}
-const R=(x0,x1,y0,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
-const E=(cx,cy,rx,ry)=>Array.from({length:18},(_,i)=>[cx+rx*Math.cos(i/18*Math.PI*2),cy+ry*Math.sin(i/18*Math.PI*2)]);
-const P=[];const add=(poly,b,t,c)=>P.push({poly,b,t,c});
-add(hull(B),0,6,C.navy);add(hull(B),6,17,C.white);
-const X0=-L/2+14,X1=L/2-58,SB=B-3;
-for(let k=0;k<11;k++){const z=17+k*3.1,x1=X1-k*1.2;add(R(X0,x1,-SB/2,-SB/2+1.6),z,z+2.1,"G");add(R(X0,x1,SB/2-1.6,SB/2),z,z+2.1,"G");add(R(X0,x1,-SB/2+1.6,SB/2-1.6),z,z+3.1,C.white);add(R(X0,x1,-SB/2,-SB/2+1.6),z+2.1,z+3.1,C.white);add(R(X0,x1,SB/2-1.6,SB/2),z+2.1,z+3.1,C.white)}
-add(R(X1-18,X1-4,-B/2-1.5,B/2+1.5),46,50.5,C.white);add(R(X1-17,X1-5,-B/2,B/2),46.6,49.6,"G");
-add(R(X0+10,X1-22,-SB/2+2,SB/2-2),51,57,C.white);add(R(X0+20,X1-30,-SB/2+4,SB/2-4),57,58.4,C.deck);add(R(X0+70,X0+120,-9,9),58.4,59,C.teak);add(R(X0+82,X0+104,-5,5),58.4,59.2,"#3FA9D6");add(R(X0+140,X1-28,-SB/2+5,SB/2-5),58.4,62.5,"G");
-add(E(-L/2+70,0,11,7),57,69,C.white);add(E(-L/2+70,0,11,7),69,71.5,C.navy);
+/* ================= Schiff: Modell der gewählten Mein-Schiff-Klasse (sim/schiffe.js, ohne Namen/Logos) ================= */
+let SHIP="flow";try{const q=new URLSearchParams(location.search).get("schiff");if(q&&SKShips.CLS[q])SHIP=q}catch(e){}
+let P=SKShips.build(SHIP).parts;const C={glass:SKShips.COL.glass,lit:SKShips.COL.glassLit};
 function place(pt,c,h){const s=Math.sin(h),k=Math.cos(h),la=c[1];const e=pt[0]*s+pt[1]*k,n=pt[0]*k-pt[1]*s;return[c[0]+e/mPerLon(la),c[1]+n/111320]}
-function shipGeo(c,h,night){return{type:"FeatureCollection",features:P.map(o=>{const r=o.poly.map(p=>place(p,c,h));r.push(r[0]);return{type:"Feature",properties:{b:o.b,t:o.t,c:o.c==="G"?(night?C.lit:C.glass):o.c},geometry:{type:"Polygon",coordinates:[r]}}})}}
+function shipGeo(c,h,night){return{type:"FeatureCollection",features:P.map(o=>{const r=o.poly.map(p=>place(p,c,h));r.push(r[0]);return{type:"Feature",properties:{b:o.b,t:o.t,c:o.c==="GLASS"?(night?C.lit:C.glass):o.c},geometry:{type:"Polygon",coordinates:[r]}}})}}
 
 /* ================= Karte ================= */
 const st0=state(0);
@@ -157,6 +148,7 @@ function frame(){const S=state(r),q=S.q;const night=nightOf(S.t);
   $("pos").value=Math.round(r/TOTAL*10000)}
 function loop(t){const dt=last?Math.min(.1,(t-last)/1000):0;last=t;if(playing){r=Math.min(TOTAL,r+dt*speed);if(r>=TOTAL){playing=false;$("play").textContent="Nochmal";$("play").classList.remove("on")}}if(playing||dirty){frame();dirty=0}requestAnimationFrame(loop)}
 $("play").onclick=()=>{if(r>=TOTAL)r=0;playing=!playing;$("play").textContent=playing?"Pause":"Weiter";$("play").classList.toggle("on",playing)};
+$("cls").value=SHIP;$("cls").onchange=e=>{SHIP=e.target.value;P=SKShips.build(SHIP).parts;dirty=1};
 $("sp").onclick=()=>{speed=speed===1?2:speed===2?4:1;$("sp").textContent=speed+"×"};
 $("pos").oninput=e=>{r=e.target.value/10000*TOTAL;dirty=1};
 /* Kursprüfung: fährt die Route in Zoom 12 ab und prüft jeden Punkt gegen die Wasserflächen der Karte */
