@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hafen-Simulation · DEIN SchiffsKompass</title>
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+:root{--ink:#EAF1FF;--mut:#9FB3D9;--acc:#2E8BFF;--bg:#050B1A}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#map{position:fixed;inset:0}
+.top{position:fixed;left:0;right:0;top:0;padding:14px 16px 28px;background:linear-gradient(#050B1Add,#050B1A00);pointer-events:none;text-align:center}
+.top h1{margin:0;font-size:19px;font-weight:800;letter-spacing:.01em}
+.top .t{margin-top:2px;font-size:15px;color:var(--mut);font-variant-numeric:tabular-nums}
+.cap{position:fixed;left:16px;right:16px;bottom:118px;text-align:center;font-weight:800;font-size:clamp(20px,5.4vw,30px);line-height:1.15;text-shadow:0 2px 14px #000c;pointer-events:none;transition:opacity .6s}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#06102aee;border-top:1px solid #ffffff14;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.bar button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #ffffff26;background:#0f1f45;color:var(--ink);font:600 15px inherit;font-family:inherit}
+.bar button.on{background:var(--acc);border-color:var(--acc)}
+.bar input{width:min(46vw,260px);accent-color:var(--acc)}
+.note{width:100%;text-align:center;font-size:12px;color:var(--mut)}
+.note a{color:var(--mut)}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:5;font-weight:600;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="load">Hafen wird geladen …</div>
+<div class="top"><h1 id="ttl">Mein Schiff Flow läuft in Hamburg ein</h1><div class="t" id="clk">So., 03.01.2027 · 04:30 Uhr</div></div>
+<div class="cap" id="cap"></div>
+<div class="bar">
+  <button id="play" class="on">Pause</button>
+  <button id="v1" class="on">Verfolgen</button>
+  <button id="v2">Von oben</button>
+  <button id="v3">Frei</button>
+  <input id="pos" type="range" min="0" max="1000" value="0" aria-label="Fortschritt">
+  <div class="note">Prototyp · Simulation nach Fahrplan, keine echten Positionsdaten · Liegeplatz Altona angenommen · Karte © <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org">OpenMapTiles</a> · Daten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+{
+/* ---------- Strecke: Elbe aufwärts bis zum Liegeplatz (Prototyp, Kurs genähert) ---------- */
+const ROUTE=[[9.640,53.5660],[9.680,53.5662],[9.705,53.5660],[9.740,53.5638],[9.770,53.5598],[9.795,53.5560],[9.815,53.5542],[9.840,53.5520],[9.865,53.5482],[9.890,53.5446],[9.910,53.5431],[9.922,53.5428],[9.929,53.5432],[9.9335,53.5437]];
+const T0=4*60+20, T1=5*60+30;            /* Simulationszeit 04:20 → 05:30 Uhr */
+const DUR=95;                              /* Sekunden für den ganzen Ablauf bei 1× */
+const CAPS=[[0,"Kurz vor Wedel: Die Flow kommt von der Nordsee."],[.16,"Willkomm Höft – Begrüßung mit Nationalhymne."],[.42,"Vorbei an Blankenese."],[.66,"Övelgönne und die Containerbrücken."],[.86,"Langsam an den Liegeplatz."],[.985,"Fest in Hamburg – 05:30 Uhr."]];
+
+/* Meter ↔ Grad um Hamburg */
+const LAT0=53.55, MY=111320, MX=111320*Math.cos(LAT0*Math.PI/180);
+const toM=p=>[p[0]*MX,p[1]*MY], toG=m=>[m[0]/MX,m[1]/MY];
+
+/* Catmull-Rom-Glättung, dann nach Länge parametrisieren */
+function spline(P,n){const o=[];for(let i=0;i<P.length-1;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(P.length-1,i+2)];for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;o.push([0,1].map(j=>.5*((2*p1[j])+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)))}}o.push(P[P.length-1]);return o}
+const PM=spline(ROUTE.map(toM),24);const CUM=[0];for(let i=1;i<PM.length;i++)CUM.push(CUM[i-1]+Math.hypot(PM[i][0]-PM[i-1][0],PM[i][1]-PM[i-1][1]));const LEN=CUM[CUM.length-1];
+function at(d){d=Math.max(0,Math.min(LEN,d));let i=1;while(i<CUM.length-1&&CUM[i]<d)i++;const a=PM[i-1],b=PM[i],f=(d-CUM[i-1])/((CUM[i]-CUM[i-1])||1);return{p:[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f],h:Math.atan2(b[0]-a[0],b[1]-a[1])}}
+/* Fahrt: gleichmäßig, am Ende sanft bremsen */
+const ease=u=>u<.8?u/.8*.9:.9+.1*(1-Math.pow(1-(u-.8)/.2,2));
+
+/* ---------- Schiff: eigenes Modell im Stil der Mein-Schiff-Neubauten, ohne Namen und Logos ---------- */
+const L=316,B=42;
+const C={navy:"#14254F",white:"#F4F6F8",glass:"#6E95C2",lit:"#FFD98A",deck:"#D9DEE4",teak:"#B9946A",funnel:"#F4F6F8"};
+function hullOutline(w,bow,stern){/* x längs (Bug +), y quer */const h=w/2,pts=[];pts.push([stern,-h*.82]);
+  for(let i=0;i<=6;i++){const a=-Math.PI/2+i*Math.PI/12;pts.push([stern+ (1-Math.cos(i/6*Math.PI/2))*-6, -h*(.82+.18*Math.sin(i/6*Math.PI/2))])}
+  pts.push([bow-L*.22,-h]);for(let i=1;i<=8;i++){const t=i/8;pts.push([bow-L*.22+t*L*.22,-h*(1-Math.pow(t,1.7))])}
+  for(let i=7;i>=1;i--){const t=i/8;pts.push([bow-L*.22+t*L*.22,h*(1-Math.pow(t,1.7))])}pts.push([bow-L*.22,h]);
+  for(let i=6;i>=0;i--){pts.push([stern+(1-Math.cos(i/6*Math.PI/2))*-6,h*(.82+.18*Math.sin(i/6*Math.PI/2))])}return pts}
+function rect(x0,x1,y0,y1){return[[x0,y0],[x1,y0],[x1,y1],[x0,y1]]}
+function ell(cx,cy,rx,ry,n){const o=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;o.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)])}return o}
+const PARTS=[];const add=(poly,b,t,c)=>PARTS.push({poly,b,t,c});
+add(hullOutline(B,L/2,-L/2),0,6,C.navy);
+add(hullOutline(B,L/2,-L/2),6,17,C.white);
+/* Aufbau mit Balkonreihen: Glasbänder (nachts erleuchtet) und weiße Decks im Wechsel */
+const SX0=-L/2+14,SX1=L/2-58,SB=B-3;
+for(let k=0;k<9;k++){const z=17+k*3.4;
+  add(rect(SX0,SX1-k*1.2,-SB/2,-SB/2+1.6),z,z+2.3,"GLASS");add(rect(SX0,SX1-k*1.2,SB/2-1.6,SB/2),z,z+2.3,"GLASS");
+  add(rect(SX0,SX1-k*1.2,-SB/2+1.6,SB/2-1.6),z,z+3.4,C.white);
+  add(rect(SX0,SX1-k*1.2,-SB/2,-SB/2+1.6),z+2.3,z+3.4,C.white);add(rect(SX0,SX1-k*1.2,SB/2-1.6,SB/2),z+2.3,z+3.4,C.white)}
+/* Brücke mit Nocken, vorne gerundet */
+add(rect(SX1-18,SX1-4,-B/2-1.5,B/2+1.5),44,48,C.white);add(rect(SX1-17,SX1-5,-B/2,B/2),44.6,47.2,"GLASS");
+/* Sonnendeck, Pool, Glasfront */
+add(rect(SX0+20,SX1-22,-SB/2+2,SB/2-2),47.6,49,C.deck);add(rect(SX0+70,SX0+120,-9,9),49,49.6,C.teak);add(rect(SX0+82,SX0+104,-5,5),49,49.8,"#3FA9D6");
+add(rect(SX0+130,SX1-24,-SB/2+3,SB/2-3),49,53,"GLASS");
+/* Schornstein achtern, mit dunklem Abschluss */
+add(ell(-L/2+70,0,11,7,18),47.6,60,C.funnel);add(ell(-L/2+70,0,11,7,18),60,62.5,C.navy);
+/* Heck-Terrassen gestuft */
+for(let k=0;k<4;k++)add(rect(-L/2+4,-L/2+14,-SB/2+1,SB/2-1),17+k*5,19+k*5,C.white);
+
+/* Licht-Punkte: Positionslaternen und Deckslicht */
+const LIGHTS=[{p:[SX1-11,-B/2-1.5],c:"#FF3B30",r:3},{p:[SX1-11,B/2+1.5],c:"#30D158",r:3},{p:[L/2-4,0],c:"#FFFFFF",r:3},{p:[-L/2+70,0],c:"#FFFFFF",r:2.5}];
+for(let x=SX0;x<SX1;x+=14){LIGHTS.push({p:[x,-B/2-6],c:"#FFD98A",r:5,g:1});LIGHTS.push({p:[x,B/2+6],c:"#FFD98A",r:5,g:1})}
+
+function place(pt,ctr,h){const s=Math.sin(h),c=Math.cos(h);return toG([ctr[0]+pt[0]*s+pt[1]*c,ctr[1]+pt[0]*c-pt[1]*s])}
+function shipGeo(ctr,h,night){return{type:"FeatureCollection",features:PARTS.map(o=>{const ring=o.poly.map(p=>place(p,ctr,h));ring.push(ring[0]);return{type:"Feature",properties:{b:o.b,t:o.t,c:o.c==="GLASS"?(night?C.lit:C.glass):o.c},geometry:{type:"Polygon",coordinates:[ring]}}})}}
+function lightGeo(ctr,h){return{type:"FeatureCollection",features:LIGHTS.map(o=>({type:"Feature",properties:{c:o.c,r:o.r,g:o.g?1:0},geometry:{type:"Point",coordinates:place(o.p,ctr,h)}}))}}
+function wakeGeo(d){const pts=[];for(let k=0;k<=24;k++){const q=at(d-L/2-k*22);pts.push(toG(q.p))}return{type:"Feature",geometry:{type:"LineString",coordinates:pts}}}
+
+/* ---------- Karte ---------- */
+const start=at(0);
+const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/dark",center:toG(start.p),zoom:15.2,pitch:68,bearing:80,maxPitch:80,attributionControl:false,antialias:true});
+let ready=false;map.on("error",()=>{if(!ready&&!map.__fb&&!map.isStyleLoaded()){map.__fb=1;map.setStyle("https://tiles.openfreemap.org/styles/liberty")}});
+map.on("load",()=>{ready=true;
+  const ld=document.getElementById("load");if(ld)ld.remove();
+  const src=Object.keys(map.getStyle().sources).find(k=>map.getStyle().sources[k].type==="vector")||"openmaptiles";
+  /* Nachtstimmung: Wasser tief, Land dunkel */
+  map.getStyle().layers.forEach(l=>{try{if(/water/.test(l.id)&&l.type==="fill")map.setPaintProperty(l.id,"fill-color","#081733");if(l.type==="background")map.setPaintProperty(l.id,"background-color","#0B1222")}catch(e){}});
+  map.getStyle().layers.filter(l=>/building/.test(l.id)).forEach(l=>{try{map.setLayoutProperty(l.id,"visibility","none")}catch(e){}});
+  map.addLayer({id:"b3d",type:"fill-extrusion",source:src,"source-layer":"building",minzoom:13,paint:{"fill-extrusion-color":["interpolate",["linear"],["coalesce",["get","render_height"],10],0,"#1C2740",40,"#2A3A5E",120,"#3B5080"],"fill-extrusion-height":["coalesce",["get","render_height"],10],"fill-extrusion-base":["coalesce",["get","render_min_height"],0],"fill-extrusion-opacity":.92}});
+  map.setLight({anchor:"map",color:"#BFD3FF",intensity:.45,position:[1.4,250,40]});
+  map.addSource("wake",{type:"geojson",data:wakeGeo(0)});
+  map.addLayer({id:"wake",type:"line",source:"wake",paint:{"line-color":"#CFE3FF","line-opacity":.35,"line-width":["interpolate",["exponential",2],["zoom"],12,2,17,40],"line-blur":8}});
+  map.addSource("lights",{type:"geojson",data:lightGeo(start.p,start.h)});
+  map.addLayer({id:"glow",type:"circle",source:"lights",filter:["==",["get","g"],1],paint:{"circle-color":["get","c"],"circle-radius":["interpolate",["exponential",2],["zoom"],13,1,18,60],"circle-blur":1,"circle-opacity":.35,"circle-pitch-alignment":"map"}});
+  map.addSource("ship",{type:"geojson",data:shipGeo(start.p,start.h,true)});
+  map.addLayer({id:"ship",type:"fill-extrusion",source:"ship",paint:{"fill-extrusion-color":["get","c"],"fill-extrusion-base":["get","b"],"fill-extrusion-height":["get","t"],"fill-extrusion-opacity":1,"fill-extrusion-vertical-gradient":true}});
+  map.addLayer({id:"nav",type:"circle",source:"lights",filter:["==",["get","g"],0],paint:{"circle-color":["get","c"],"circle-radius":["get","r"],"circle-blur":.4}});
+  requestAnimationFrame(loop);
+});
+
+/* ---------- Ablauf ---------- */
+let u=0,playing=true,last=0,view=1,orbit=0;
+const $=i=>document.getElementById(i);
+function fmt(min){const h=Math.floor(min/60),m=Math.floor(min%60);return"So., 03.01.2027 · "+String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+" Uhr"}
+function frame(){const d=ease(u)*LEN,q=at(d);
+  map.getSource("ship").setData(shipGeo(q.p,q.h,true));map.getSource("lights").setData(lightGeo(q.p,q.h));map.getSource("wake").setData(wakeGeo(d));
+  $("clk").textContent=fmt(T0+(T1-T0)*u);$("pos").value=Math.round(u*1000);
+  let cap="";CAPS.forEach(c=>{if(u>=c[0])cap=c[1]});if($("cap").textContent!==cap)$("cap").textContent=cap;
+  const brg=q.h*180/Math.PI;
+  if(view===1){orbit+=.03;map.jumpTo({center:toG(q.p),bearing:brg+35+12*Math.sin(orbit/9),pitch:70,zoom:15.6})}
+  else if(view===2){map.jumpTo({center:toG(q.p),bearing:brg,pitch:0,zoom:15.9})}}
+function loop(t){const dt=last?Math.min(.1,(t-last)/1000):0;last=t;if(playing){u=Math.min(1,u+dt/DUR);if(u>=1)playing=false,$("play").textContent="Nochmal",$("play").classList.remove("on")}if(playing||loop.dirty){frame();loop.dirty=0}requestAnimationFrame(loop)}
+$("play").onclick=()=>{if(u>=1)u=0;playing=!playing;$("play").textContent=playing?"Pause":"Weiter";$("play").classList.toggle("on",playing)};
+$("pos").oninput=e=>{u=e.target.value/1000;loop.dirty=1};
+[["v1",1],["v2",2],["v3",3]].forEach(([id,v])=>$(id).onclick=()=>{view=v;["v1","v2","v3"].forEach(x=>$(x).classList.toggle("on",x===id));loop.dirty=1});
+}
+</script>
+</body>
+</html>
