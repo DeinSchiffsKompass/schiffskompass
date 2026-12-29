@@ -214,7 +214,7 @@ function go(i){sel=i;lastMove=Date.now();const s=SH[i],q=s.cur||now(s),st=s.st;s
   $("info").style.bottom=(document.querySelector(".bar").offsetHeight+10)+"px";$("info").style.display="block";$("info").innerHTML="<b></b><br><span></span>";$("info").querySelector("b").textContent=s.n;$("info").querySelector("span").textContent=line;
   const sea=!!(st&&st.sea);s.atSea=false;
   /* Auf offener See hat das Satellitenbild bei starkem Zoom keine Kacheln („Map data not yet available“) – dort Meer aus den OpenStreetMap-Wasserflächen zeichnen */
-  map.setPaintProperty("water","fill-color","#0F3E63");map.setPaintProperty("water","fill-opacity",sea?["interpolate",["linear"],["zoom"],9,0,10.5,1]:0);map.setPaintProperty("waves","fill-opacity",sea?["interpolate",["linear"],["zoom"],10,0,12,.8]:0);
+  map.setPaintProperty("water","fill-color","#0F3E63");map.setPaintProperty("water","fill-opacity",sea?["interpolate",["linear"],["zoom"],9,0,10.5,1]:0);
   map.flyTo({center:q.p,zoom:sea?13.4:15,pitch:58,bearing:-20,duration:6500,curve:1.5,essential:true});
   map.once("moveend",()=>{const fin=()=>{let p=s.cur.p,h=s.cur.h;const bb=berth(p,CLASS[s.n]||"flow",sea?h:null);if(bb){p=bb.p;h=bb.h}else{const r=snap(p);p=r.p;if(!sea&&r.h!=null)h=r.h}if(!sea&&st&&st.port)s.fix={port:st.port.n,p,h};
       s.cur={p,h};s.hold=Date.now();s.atSea=sea;if(sea){const raw=now(s);s.off=[p[0]-raw.p[0],p[1]-raw.p[1]]}tick();map.easeTo({center:p,zoom:sea?14.4:15.6,bearing:h/D2R+35,pitch:62,duration:2600})};if(map.loaded())setTimeout(fin,150);else map.once("idle",fin)})}
@@ -225,7 +225,6 @@ let lt=0,wf=0,wl=0;function spin(t){const dt=lt?(t-lt)/1000:0;lt=t;
   if(ready&&sel>=0&&SH[sel].atSea&&map.getZoom()>10){const s=SH[sel],raw=now(s),off=s.off||[0,0],p=[raw.p[0]+off[0],raw.p[1]+off[1]],h=raw.h,cls=CLASS[s.n]||"flow";
     s.cur={p,h};map.getSource("wake").setData(wakeGeo(cls,p,h,t));
     if(t-wl>250){wl=t;map.getSource("model").setData({type:"FeatureCollection",features:SH.flatMap((x,i)=>shipGeo(CLASS[x.n]||"flow",i===sel?p:(x.cur||now(x)).p,i===sel?h:(x.cur||now(x)).h))})}
-    if(t-wf>140){wf=t;map.setPaintProperty("waves","fill-pattern","wave"+(Math.floor(t/140)%6))}
     if(!map.isMoving()&&!map.isZooming())map.setCenter(p)}
   else if(ready&&map.getSource("wake")&&wl>=0){map.getSource("wake").setData({type:"FeatureCollection",features:[]});wl=-1}if(ready&&sel<0&&map.getZoom()<3.2&&Date.now()-lastMove>5000&&!map.isMoving()){const c=map.getCenter();map.setCenter([c.lng+dt*4,c.lat])}requestAnimationFrame(spin)}
 }
