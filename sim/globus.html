@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Flotten-Globus – Test · DEIN SchiffsKompass</title>
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+:root{--ink:#EAF1FF;--mut:#A9BCE0;--acc:#0A6FD8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#02060F;color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#map{position:fixed;inset:0}
+.top{position:fixed;left:0;right:0;top:0;padding:14px 16px 26px;background:linear-gradient(#02060Fdd,#02060F00);text-align:center;pointer-events:none}
+.top h1{margin:0;font-size:19px}
+.top p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.info{position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));background:#0B2470ee;border-radius:14px;padding:10px 14px;font-size:15px;display:none}
+.info b{font-size:17px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:#06102aee}
+.bar button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #ffffff26;background:#0f1f45;color:var(--ink);font:600 15px system-ui}
+.note{width:100%;text-align:center;font-size:11px;color:var(--mut)}
+.note a{color:var(--mut)}
+#st{position:fixed;inset:0;display:grid;place-items:center;color:var(--mut);font-weight:600;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="top"><h1>Wo ist die Flotte heute?</h1><p id="sub">Tippe auf ein Schiff, um hinzufliegen.</p></div>
+<div id="st">Flotte wird geladen …</div>
+<div class="info" id="info"></div>
+<div class="bar"><button id="back">Ganze Welt</button>
+  <div class="note">Test · Positionen aus der App (Hafen bzw. Seegebiet), Liegeplatz genähert · Schiffsmodelle eigene Nachbildung ohne Namen und Logos · Karte © <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org">OpenMapTiles</a> · Daten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a></div></div>
+<iframe id="app" src="../index.html#flotte" style="position:absolute;width:390px;height:844px;left:-9999px;top:0;border:0" aria-hidden="true" tabindex="-1"></iframe>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.js"></script>
+<script src="schiffe.js?v=1"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const CLASS={"Mein Schiff 1":"ms1","Mein Schiff 2":"ms1","Mein Schiff 7":"ms1","Mein Schiff 3":"ms3","Mein Schiff 4":"ms3","Mein Schiff 5":"ms3","Mein Schiff 6":"ms3","Mein Schiff Relax":"flow","Mein Schiff Flow":"flow"};
+const SHORT=n=>n.replace("Mein Schiff ","MS ");
+const mPerLon=lat=>111320*Math.cos(lat*Math.PI/180);
+function place(pt,c,h){const s=Math.sin(h),k=Math.cos(h);const e=pt[0]*s+pt[1]*k,n=pt[0]*k-pt[1]*s;return[c[0]+e/mPerLon(c[1]),c[1]+n/111320]}
+function shipGeo(cls,c,h){const b=SKShips.build(cls);return b.parts.map(o=>{const r=o.poly.map(p=>place(p,c,h));r.push(r[0]);return{type:"Feature",properties:{b:o.b,t:o.t,c:o.c==="GLASS"?SKShips.COL.glass:o.c},geometry:{type:"Polygon",coordinates:[r]}}})}
+
+let SH=[],ready=false,WL=[];
+const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",center:[0,30],zoom:1.3,maxPitch:75,attributionControl:false});
+map.on("style.load",()=>{try{map.setProjection({type:"globe"})}catch(e){}});
+map.on("load",()=>{ready=true;
+  WL=map.getStyle().layers.filter(l=>l.type==="fill"&&l["source-layer"]==="water").map(l=>l.id);
+  try{map.setSky({"sky-color":"#0B1A3D","horizon-color":"#7FA9E6","fog-color":"#BFD6F5","atmosphere-blend":["interpolate",["linear"],["zoom"],0,1,7,.5,10,0]})}catch(e){}
+  map.addSource("ships",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+  map.addLayer({id:"sg",type:"circle",source:"ships",maxzoom:13,paint:{"circle-radius":16,"circle-color":"#2E8BFF","circle-opacity":.35,"circle-blur":.6}});
+  map.addLayer({id:"sd",type:"circle",source:"ships",maxzoom:13,paint:{"circle-radius":7,"circle-color":"#fff","circle-stroke-color":"#0A6FD8","circle-stroke-width":3}});
+  map.addLayer({id:"sl",type:"symbol",source:"ships",maxzoom:13,layout:{"text-field":["get","k"],"text-font":["Noto Sans Bold"],"text-size":13,"text-offset":[0,1.2],"text-anchor":"top","text-allow-overlap":false},paint:{"text-color":"#fff","text-halo-color":"#0B2470","text-halo-width":2}});
+  map.addSource("model",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+  map.addLayer({id:"model",type:"fill-extrusion",source:"model",minzoom:12,paint:{"fill-extrusion-color":["get","c"],"fill-extrusion-base":["get","b"],"fill-extrusion-height":["get","t"],"fill-extrusion-vertical-gradient":true}});
+  map.on("click","sd",e=>go(+e.features[0].properties.i));map.on("click","sg",e=>go(+e.features[0].properties.i));
+  map.on("mouseenter","sd",()=>map.getCanvas().style.cursor="pointer");map.on("mouseleave","sd",()=>map.getCanvas().style.cursor="");
+  draw()});
+
+/* Flottendaten aus der App (gleiche Domain) */
+function waitApp(n){let w;try{w=$("app").contentWindow}catch(e){}const s=w&&w.GL&&w.GL.ships;
+  if(s&&s.length){SH=s.map(x=>({n:x.n,lat:+x.lat,lon:+x.lon,type:x.type,ort:x.ort,zeit:x.zeit,weiter:x.weiter,pos:null,h:0})).filter(x=>isFinite(x.lat)&&isFinite(x.lon));$("st").remove();draw();return}
+  if(n>80){$("st").textContent="Flottendaten konnten nicht geladen werden.";return}setTimeout(()=>waitApp(n+1),250)}
+$("app").addEventListener("load",()=>waitApp(0));
+function draw(){if(!ready||!SH.length)return;
+  map.getSource("ships").setData({type:"FeatureCollection",features:SH.map((s,i)=>({type:"Feature",properties:{i,k:SHORT(s.n)},geometry:{type:"Point",coordinates:s.pos||[s.lon,s.lat]}}))});
+  const all=[];SH.forEach(s=>{if(s.pos)all.push(...shipGeo(CLASS[s.n]||"flow",s.pos,s.h))});map.getSource("model").setData({type:"FeatureCollection",features:all})}
+
+/* Auf dem Wasser? Prüft die Wasserflächen der Karte im aktuellen Bild */
+const isW=(x,y)=>map.queryRenderedFeatures([[x-1,y-1],[x+1,y+1]],{layers:WL}).length>0;
+/* Nächstes Wasser finden; Schiff mit genug Abstand zur Kante, längs zur Kante ausgerichtet */
+function snap(p){const c=map.project(p);if(isW(c.x,c.y)&&isW(c.x+25,c.y)&&isW(c.x-25,c.y)&&isW(c.x,c.y+25)&&isW(c.x,c.y-25))return{p,h:null,moved:false};
+  for(let r=8;r<=420;r+=8)for(let a=0;a<360;a+=10){const ax=Math.cos(a*Math.PI/180),ay=Math.sin(a*Math.PI/180),x=c.x+r*ax,y=c.y+r*ay;
+    if(isW(x,y)){let k=0;while(k<60&&isW(x+ax*(k+4),y+ay*(k+4)))k+=4;const d=Math.min(k/2,30);const q=map.unproject([x+ax*d,y+ay*d]);
+      const hdg=Math.atan2(ax,-ay)+Math.PI/2+map.getBearing()*Math.PI/180;return{p:[q.lng,q.lat],h:hdg,moved:true}}}
+  return{p,h:null,moved:false}}
+function go(i){const s=SH[i],p=s.pos||[s.lon,s.lat],sea=s.type==="sea";
+  $("info").style.display="block";$("info").innerHTML="<b></b><br><span></span>";$("info").querySelector("b").textContent=s.n;$("info").querySelector("span").textContent=(sea?s.ort:"Im Hafen: "+s.ort)+(s.zeit?" · "+s.zeit:"");
+  map.flyTo({center:p,zoom:sea?13.6:15,pitch:58,bearing:-20,duration:6500,curve:1.5,essential:true});
+  map.once("moveend",()=>{const fin=()=>{if(!s.pos){const r=snap([s.lon,s.lat]);s.pos=r.p;s.h=r.h==null?0:r.h;draw()}
+      map.easeTo({center:s.pos,zoom:sea?14.6:15.6,bearing:s.h*180/Math.PI+35,pitch:62,duration:2600})};
+    if(map.loaded())setTimeout(fin,150);else map.once("idle",fin)})}
+$("back").onclick=()=>{$("info").style.display="none";map.flyTo({center:map.getCenter(),zoom:1.3,pitch:0,bearing:0,duration:4500})};
+}
+</script>
+</body>
+</html>
