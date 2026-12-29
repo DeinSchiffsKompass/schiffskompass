@@ -190,10 +190,12 @@ function go(i){sel=i;lastMove=Date.now();const s=SH[i],q=s.cur||now(s),st=s.st;s
   const line=st&&st.sea?"Auf See: "+st.sea.from.n+" → "+st.sea.to.n+" · Ankunft "+dm(st.sea.to.an)+" "+hm(st.sea.to.an)+" Uhr":st&&st.port?"Im Hafen: "+st.port.n+" · bis "+hm(st.port.ab)+" Uhr":(s.type==="sea"?s.ort:"Im Hafen: "+s.ort);
   $("info").style.bottom=(document.querySelector(".bar").offsetHeight+10)+"px";$("info").style.display="block";$("info").innerHTML="<b></b><br><span></span>";$("info").querySelector("b").textContent=s.n;$("info").querySelector("span").textContent=line;
   const sea=!!(st&&st.sea);
+  /* Auf offener See hat das Satellitenbild bei starkem Zoom keine Kacheln („Map data not yet available“) – dort Meer aus den OpenStreetMap-Wasserflächen zeichnen */
+  map.setPaintProperty("water","fill-color","#0F3E63");map.setPaintProperty("water","fill-opacity",sea?["interpolate",["linear"],["zoom"],9,0,10.5,1]:0);
   map.flyTo({center:q.p,zoom:sea?13.4:15,pitch:58,bearing:-20,duration:6500,curve:1.5,essential:true});
   map.once("moveend",()=>{const fin=()=>{let p=s.cur.p,h=s.cur.h;const bb=berth(p,CLASS[s.n]||"flow",sea?h:null);if(bb){p=bb.p;h=bb.h}else{const r=snap(p);p=r.p;if(!sea&&r.h!=null)h=r.h}if(!sea&&st&&st.port)s.fix={port:st.port.n,p,h};
       s.cur={p,h};s.hold=Date.now();tick();map.easeTo({center:p,zoom:sea?14.4:15.6,bearing:h/D2R+35,pitch:62,duration:2600})};if(map.loaded())setTimeout(fin,150);else map.once("idle",fin)})}
-$("back").onclick=()=>{sel=-1;$("info").style.display="none";map.getSource("route").setData({type:"FeatureCollection",features:[]});map.flyTo({center:map.getCenter(),zoom:1.4,pitch:0,bearing:0,duration:4500});lastMove=Date.now()-8000};
+$("back").onclick=()=>{map.setPaintProperty("water","fill-opacity",0);sel=-1;$("info").style.display="none";map.getSource("route").setData({type:"FeatureCollection",features:[]});map.flyTo({center:map.getCenter(),zoom:1.4,pitch:0,bearing:0,duration:4500});lastMove=Date.now()-8000};
 /* Globus dreht sich langsam, solange niemand ihn bewegt */
 ["mousedown","touchstart","wheel"].forEach(ev=>map.getCanvas().addEventListener(ev,()=>{lastMove=Date.now()},{passive:true}));
 let lt=0;function spin(t){const dt=lt?(t-lt)/1000:0;lt=t;if(ready&&sel<0&&map.getZoom()<3.2&&Date.now()-lastMove>5000&&!map.isMoving()){const c=map.getCenter();map.setCenter([c.lng+dt*4,c.lat])}requestAnimationFrame(spin)}
