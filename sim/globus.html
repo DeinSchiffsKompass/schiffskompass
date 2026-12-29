@@ -77,10 +77,14 @@ function snap(p){const c=map.project(p);if(isW(c.x,c.y)&&isW(c.x+25,c.y)&&isW(c.
   return{p,h:null,moved:false}}
 function go(i){const s=SH[i],p=s.pos||[s.lon,s.lat],sea=s.type==="sea";
   $("info").style.display="block";$("info").innerHTML="<b></b><br><span></span>";$("info").querySelector("b").textContent=s.n;$("info").querySelector("span").textContent=(sea?s.ort:"Im Hafen: "+s.ort)+(s.zeit?" · "+s.zeit:"");
-  map.flyTo({center:p,zoom:sea?13.6:15,pitch:58,bearing:-20,duration:6500,curve:1.5,essential:true});
-  map.once("moveend",()=>{const fin=()=>{if(!s.pos){const r=snap([s.lon,s.lat]);s.pos=r.p;s.h=r.h==null?0:r.h;draw()}
-      map.easeTo({center:s.pos,zoom:sea?14.6:15.6,bearing:s.h*180/Math.PI+35,pitch:62,duration:2600})};
-    if(map.loaded())setTimeout(fin,150);else map.once("idle",fin)})}
+  const whenIdle=f=>{if(map.loaded())setTimeout(f,150);else map.once("idle",f)};
+  const close=()=>{map.flyTo({center:s.pos||p,zoom:sea?13.6:15,pitch:58,bearing:-20,duration:sea?3500:6500,curve:1.5,essential:true});
+    map.once("moveend",()=>whenIdle(()=>{if(!s.fine){const r=snap(s.pos||p);s.pos=r.p;if(r.h!=null)s.h=r.h;s.fine=1;draw()}
+      map.easeTo({center:s.pos,zoom:sea?14.6:15.6,bearing:s.h*180/Math.PI+35,pitch:62,duration:2600})}))};
+  /* Seetag: Position ist aus dem Fahrplan geschätzt. Erst aus der Höhe (Zoom 7) aufs offene Meer legen, mit Abstand zur Küste, dann hinunter. */
+  if(sea&&!s.coarse){map.flyTo({center:p,zoom:7,pitch:0,bearing:0,duration:4500,curve:1.4,essential:true});
+    map.once("moveend",()=>whenIdle(()=>{const r=snap(p);s.pos=r.p;s.h=r.h==null?0:r.h;s.coarse=1;draw();close()}))}
+  else close()}
 $("back").onclick=()=>{$("info").style.display="none";map.flyTo({center:map.getCenter(),zoom:1.3,pitch:0,bearing:0,duration:4500})};
 }
 </script>
