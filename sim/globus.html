@@ -29,7 +29,7 @@ html,body{margin:0;height:100%;background:#02060F;color:var(--ink);font:15px/1.4
 <div id="st">Flotte wird geladen …</div>
 <div class="info" id="info"></div>
 <div class="bar"><button id="back">Ganze Welt</button>
-  <div class="note">Test · Positionen aus der App (Hafen bzw. Seegebiet), Liegeplatz genähert · Schiffsmodelle eigene Nachbildung ohne Namen und Logos · Karte © <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org">OpenMapTiles</a> · Daten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a></div></div>
+  <div class="note">Test · Positionen aus der App (Hafen bzw. Seegebiet), Liegeplatz genähert · Schiffsmodelle eigene Nachbildung ohne Namen und Logos · Satellitenbild © Esri, Maxar, Earthstar Geographics · Tag/Nacht nach Sonnenstand jetzt · Wasserflächen © <a href="https://openfreemap.org">OpenFreeMap</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a></div></div>
 <iframe id="app" src="../index.html#flotte" style="position:absolute;width:390px;height:844px;left:-9999px;top:0;border:0" aria-hidden="true" tabindex="-1"></iframe>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.js"></script>
 <script src="schiffe.js?v=1"></script>
@@ -43,10 +43,38 @@ function place(pt,c,h){const s=Math.sin(h),k=Math.cos(h);const e=pt[0]*s+pt[1]*k
 function shipGeo(cls,c,h){const b=SKShips.build(cls);return b.parts.map(o=>{const r=o.poly.map(p=>place(p,c,h));r.push(r[0]);return{type:"Feature",properties:{b:o.b,t:o.t,c:o.c==="GLASS"?SKShips.COL.glass:o.c},geometry:{type:"Polygon",coordinates:[r]}}})}
 
 let SH=[],ready=false,WL=[];
-const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",center:[0,30],zoom:1.3,maxPitch:75,attributionControl:false});
+/* Satellitenbild als Globus; Vektordaten von OpenStreetMap nur unsichtbar, um Wasser zu erkennen */
+const map=new maplibregl.Map({container:"map",center:[0,25],zoom:1.3,maxPitch:75,attributionControl:false,
+  style:{version:8,projection:{type:"globe"},glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+    sources:{sat:{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19},omt:{type:"vector",url:"https://tiles.openfreemap.org/planet"}},
+    layers:[{id:"bg",type:"background",paint:{"background-color":"#02060F"}},{id:"sat",type:"raster",source:"sat"},
+      {id:"water",type:"fill",source:"omt","source-layer":"water",paint:{"fill-color":"#000","fill-opacity":0}}]}});
 map.on("style.load",()=>{try{map.setProjection({type:"globe"})}catch(e){}});
-map.on("load",()=>{ready=true;
-  WL=map.getStyle().layers.filter(l=>l.type==="fill"&&l["source-layer"]==="water").map(l=>l.id);
+/* Tag und Nacht: Nachtseite aus dem aktuellen Sonnenstand, mit Dämmerungsstufen */
+function sun(t){const d=t/864e5+2440587.5-2451545,g=(357.529+.98560028*d)*Math.PI/180,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*Math.PI/180,e=(23.439-36e-8*d)*Math.PI/180;
+  const dec=Math.asin(Math.sin(e)*Math.sin(L)),ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),gmst=(18.697374558+24.06570982441908*d)%24;let lon=(ra*180/Math.PI-gmst*15)%360;if(lon>180)lon-=360;if(lon<-180)lon+=360;return{dec,lon}}
+function nightPoly(t,alt){const S=sun(t),pts=[],a=alt*Math.PI/180;for(let x=-180;x<=180;x+=2){const H=(x-S.lon)*Math.PI/180;
+  /* Breite, bei der die Sonnenhöhe = alt: Lösung von sin(a)=sin φ sin δ + cos φ cos δ cos H */
+  const A=Math.sin(S.dec),B=Math.cos(S.dec)*Math.cos(H),r=Math.hypot(A,B),ph=Math.atan2(A,B);let v=Math.sin(a)/r;v=Math.max(-1,Math.min(1,v));
+  let lat=(Math.asin(v)-ph);lat=-(Math.PI/2-Math.abs(lat))*Math.sign(lat)||0;
+  pts.push([x,Math.max(-85,Math.min(85,termLat(S,H,a)))])}
+  const pole=S.dec>0?-85:85;return{type:"Feature",geometry:{type:"Polygon",coordinates:[[[-180,pole]].concat(pts,[[180,pole],[-180,pole]])]}}}
+/* numerisch: Breite der Grenze (Sonnenhöhe = a) bei Stundenwinkel H */
+function termLat(S,H,a){let lo=-90,hi=90;const f=p=>Math.sin(p*Math.PI/180)*Math.sin(S.dec)+Math.cos(p*Math.PI/180)*Math.cos(S.dec)*Math.cos(H)-Math.sin(a);
+  const sLo=f(lo);for(let i=0;i<40;i++){const m=(lo+hi)/2;if((f(m)>0)===(sLo>0))lo=m;else hi=m}return(lo+hi)/2}
+function lines(){const L=(lat,n)=>({type:"Feature",properties:{n},geometry:{type:"LineString",coordinates:Array.from({length:181},(_,i)=>[-180+i*2,lat])}});
+  return{type:"FeatureCollection",features:[L(0,"Äquator"),L(23.44,"Wendekreis des Krebses"),L(-23.44,"Wendekreis des Steinbocks"),L(66.56,"Nördlicher Polarkreis"),L(-66.56,"Südlicher Polarkreis"),
+    {type:"Feature",properties:{n:"Datumsgrenze"},geometry:{type:"LineString",coordinates:Array.from({length:171},(_,i)=>[180,-85+i])}}]}}
+function updNight(){const t=Date.now();["n0","n6","n12"].forEach((id,k)=>{const s=map.getSource(id);if(s)s.setData(nightPoly(t,[0,-6,-12][k]))});
+  const S=sun(t),p=map.getSource("sunpt");if(p)p.setData({type:"Feature",geometry:{type:"Point",coordinates:[S.lon,S.dec*180/Math.PI]}})}
+map.on("load",()=>{ready=true;WL=["water"];
+  [["n0",.22],["n6",.18],["n12",.18]].forEach(([id,o])=>{map.addSource(id,{type:"geojson",data:{type:"FeatureCollection",features:[]}});map.addLayer({id,type:"fill",source:id,maxzoom:9,paint:{"fill-color":"#020818","fill-opacity":o}})});
+  map.addSource("lines",{type:"geojson",data:lines()});
+  map.addLayer({id:"lines",type:"line",source:"lines",maxzoom:9,paint:{"line-color":["match",["get","n"],"Äquator","#FFD24A","Datumsgrenze","#FF8A8A","#BFD6FF"],"line-width":["match",["get","n"],"Äquator",1.8,1],"line-dasharray":[3,3],"line-opacity":.85}});
+  map.addLayer({id:"linel",type:"symbol",source:"lines",maxzoom:9,layout:{"symbol-placement":"line","text-field":["get","n"],"text-font":["Noto Sans Regular"],"text-size":12,"symbol-spacing":600},paint:{"text-color":"#fff","text-halo-color":"#000","text-halo-width":1.5}});
+  map.addSource("sunpt",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+  map.addLayer({id:"sun",type:"circle",source:"sunpt",maxzoom:9,paint:{"circle-radius":9,"circle-color":"#FFD24A","circle-blur":.3,"circle-stroke-color":"#fff","circle-stroke-width":1}});
+  updNight();setInterval(updNight,60000);
   try{map.setSky({"sky-color":"#0B1A3D","horizon-color":"#7FA9E6","fog-color":"#BFD6F5","atmosphere-blend":["interpolate",["linear"],["zoom"],0,1,7,.5,10,0]})}catch(e){}
   map.addSource("ships",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
   map.addLayer({id:"sg",type:"circle",source:"ships",maxzoom:13,paint:{"circle-radius":16,"circle-color":"#2E8BFF","circle-opacity":.35,"circle-blur":.6}});
