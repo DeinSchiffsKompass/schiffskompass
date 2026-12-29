@@ -29,91 +29,162 @@ html,body{margin:0;height:100%;background:#02060F;color:var(--ink);font:15px/1.4
 <div id="st">Flotte wird geladen …</div>
 <div class="info" id="info"></div>
 <div class="bar"><button id="back">Ganze Welt</button>
-  <div class="note">Test · Positionen aus der App (Hafen bzw. Seegebiet), Liegeplatz genähert · Schiffsmodelle eigene Nachbildung ohne Namen und Logos · Satellitenbild © Esri, Maxar, Earthstar Geographics · Tag/Nacht nach Sonnenstand jetzt · Wasserflächen © <a href="https://openfreemap.org">OpenFreeMap</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a></div></div>
+  <div class="note">Test · Positionen auf See aus dem Fahrplan simuliert (ungefähr), im Hafen genähert · Schiffsmodelle eigene Nachbildung ohne Namen und Logos · Satellitenbild © Esri, Maxar, Earthstar Geographics · Stadtlichter: NASA Black Marble · Küstenlinien: Natural Earth · Wasserflächen © <a href="https://openfreemap.org">OpenFreeMap</a>, Daten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a></div></div>
 <iframe id="app" src="../index.html#flotte" style="position:absolute;width:390px;height:844px;left:-9999px;top:0;border:0" aria-hidden="true" tabindex="-1"></iframe>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <script src="schiffe.js?v=1"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
 const CLASS={"Mein Schiff 1":"ms1","Mein Schiff 2":"ms1","Mein Schiff 7":"ms1","Mein Schiff 3":"ms3","Mein Schiff 4":"ms3","Mein Schiff 5":"ms3","Mein Schiff 6":"ms3","Mein Schiff Relax":"flow","Mein Schiff Flow":"flow"};
 const SHORT=n=>n.replace("Mein Schiff ","MS ");
-const mPerLon=lat=>111320*Math.cos(lat*Math.PI/180);
+const D2R=Math.PI/180,mPerLon=lat=>111320*Math.cos(lat*D2R);
 function place(pt,c,h){const s=Math.sin(h),k=Math.cos(h);const e=pt[0]*s+pt[1]*k,n=pt[0]*k-pt[1]*s;return[c[0]+e/mPerLon(c[1]),c[1]+n/111320]}
-function shipGeo(cls,c,h){const b=SKShips.build(cls);return b.parts.map(o=>{const r=o.poly.map(p=>place(p,c,h));r.push(r[0]);return{type:"Feature",properties:{b:o.b,t:o.t,c:o.c==="GLASS"?SKShips.COL.glass:o.c},geometry:{type:"Polygon",coordinates:[r]}}})}
+function shipGeo(cls,c,h){return SKShips.build(cls).parts.map(o=>{const r=o.poly.map(p=>place(p,c,h));r.push(r[0]);return{type:"Feature",properties:{b:o.b,t:o.t,c:o.c==="GLASS"?SKShips.COL.glass:o.c},geometry:{type:"Polygon",coordinates:[r]}}})}
 
-let SH=[],ready=false,WL=[];
-/* Satellitenbild als Globus; Vektordaten von OpenStreetMap nur unsichtbar, um Wasser zu erkennen */
-const map=new maplibregl.Map({container:"map",center:[0,25],zoom:1.3,maxPitch:75,attributionControl:false,
+/* ================= Landmaske (Natural Earth 1:50 Mio.) als Raster 0,1° – für Seewege ================= */
+const RES=10,MW=360*RES,MH=180*RES;let MASK=null;
+async function loadLand(){try{const tj=await (await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/land-50m.json")).json();const geo=topojson.feature(tj,tj.objects.land);
+  const cv=document.createElement("canvas");cv.width=MW;cv.height=MH;const g=cv.getContext("2d");g.fillStyle="#000";
+  const X=lon=>(lon+180)*RES,Y=lat=>(90-lat)*RES;
+  (geo.features||[geo]).forEach(f=>{const G=f.geometry,P=G.type==="Polygon"?[G.coordinates]:G.coordinates;P.forEach(poly=>{g.beginPath();poly.forEach(r=>{r.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));g.closePath()});g.fill("evenodd")})});
+  const d=g.getImageData(0,0,MW,MH).data;MASK=new Uint8Array(MW*MH);for(let i=0;i<MASK.length;i++)MASK[i]=d[i*4+3]>100?1:0}catch(e){MASK=null}}
+const cell=(lon,lat)=>[Math.max(0,Math.min(MW-1,Math.floor((lon+180)*RES))),Math.max(0,Math.min(MH-1,Math.floor((90-lat)*RES)))];
+const land=(x,y)=>MASK?MASK[y*MW+((x%MW)+MW)%MW]:0;
+const lonOf=x=>x/RES-180+.5/RES,latOf=y=>90-y/RES-.5/RES;
+function nearestWater(x,y){if(!land(x,y))return[x,y];for(let r=1;r<40;r++)for(let dx=-r;dx<=r;dx++)for(let dy=-r;dy<=r;dy++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;if(!land(x+dx,y+dy))return[x+dx,y+dy]}return[x,y]}
+/* A* über Wasserzellen, Küstennähe leicht bestraft; Ergebnis vereinfacht */
+function seaRoute(a,b){if(!MASK)return[a,b];let [ax,ay]=nearestWater(...cell(a[0],a[1])),[bx,by]=nearestWater(...cell(b[0],b[1]));
+  const pad=60,x0=Math.min(ax,bx)-pad,x1=Math.max(ax,bx)+pad,y0=Math.max(0,Math.min(ay,by)-pad),y1=Math.min(MH-1,Math.max(ay,by)+pad),W=x1-x0+1,H=y1-y0+1;
+  if(W*H>900000)return[a,b];
+  const idx=(x,y)=>(y-y0)*W+(x-x0),G=new Float32Array(W*H).fill(1e9),F=new Int32Array(W*H).fill(-1),C=new Uint8Array(W*H);
+  const near=(x,y)=>{for(let k=1;k<=2;k++)if(land(x+k,y)||land(x-k,y)||land(x,y+k)||land(x,y-k))return 1;return 0};
+  const heap=[];const push=(f,i)=>{heap.push([f,i]);let n=heap.length-1;while(n){const p=(n-1)>>1;if(heap[p][0]<=heap[n][0])break;[heap[p],heap[n]]=[heap[n],heap[p]];n=p}};
+  const pop=()=>{const t=heap[0],l=heap.pop();if(heap.length){heap[0]=l;let n=0;for(;;){let a=2*n+1,b=a+1,m=n;if(a<heap.length&&heap[a][0]<heap[m][0])m=a;if(b<heap.length&&heap[b][0]<heap[m][0])m=b;if(m===n)break;[heap[m],heap[n]]=[heap[n],heap[m]];n=m}}return t};
+  const hz=(x,y)=>Math.hypot((x-bx)*Math.cos(latOf(y)*D2R),y-by);
+  const s=idx(ax,ay);G[s]=0;push(hz(ax,ay),s);const N=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];let found=false,it=0;
+  while(heap.length&&it++<1500000){const [,i]=pop();if(C[i])continue;C[i]=1;const x=x0+i%W,y=y0+Math.floor(i/W);if(x===bx&&y===by){found=true;break}
+    for(const [dx,dy] of N){const nx=x+dx,ny=y+dy;if(nx<x0||nx>x1||ny<y0||ny>y1)continue;const j=idx(nx,ny);if(C[j])continue;if(land(nx,ny)&&!(nx===bx&&ny===by))continue;
+      const c=G[i]+Math.hypot(dx*Math.cos(latOf(ny)*D2R),dy)*(near(nx,ny)?1.6:1);if(c<G[j]){G[j]=c;F[j]=i;push(c+hz(nx,ny),j)}}}
+  if(!found)return[a,b];let path=[],i=idx(bx,by);while(i>=0){path.push([lonOf(x0+i%W),latOf(y0+Math.floor(i/W))]);i=F[i]}path.reverse();
+  const clear=(p,q)=>{const n=Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])*RES*2);for(let k=1;k<n;k++){const t=k/n,[x,y]=cell(p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t);if(land(x,y))return false}return true};
+  const out=[path[0]];let k=0;while(k<path.length-1){let j=path.length-1;while(j>k+1&&!clear(path[k],path[j]))j--;out.push(path[j]);k=j}
+  return[a].concat(out.slice(1,-1),[b])}
+/* Flussreviere, die in der groben Landmaske fehlen: Kurs von Liegeplatz bis See */
+const RIVER={"Hamburg":[[9.9950,53.5386],[9.9880,53.5403],[9.9800,53.5425],[9.9700,53.5444],[9.9550,53.5450],[9.9420,53.5437],[9.922,53.5428],[9.890,53.5446],[9.840,53.5520],[9.795,53.5560],[9.740,53.5638],[9.690,53.5662],[9.600,53.5880],[9.530,53.6250],[9.450,53.7100],[9.390,53.7900],[9.240,53.8650],[9.130,53.8920],[8.900,53.8980],[8.700,53.9020],[8.480,53.9600],[8.100,54.0100]]};
+function seaRouteP(A,B){const ra=RIVER[A.n],rb=RIVER[B.n];const a=ra?ra[ra.length-1]:A.c,b=rb?rb[rb.length-1]:B.c;let m=seaRoute(a,b);
+  if(ra)m=ra.concat(m.slice(1));if(rb)m=m.slice(0,-1).concat(rb.slice().reverse());return m}
+function pathLen(P){let L=[0];for(let i=1;i<P.length;i++){const la=(P[i][1]+P[i-1][1])/2;L.push(L[i-1]+Math.hypot((P[i][0]-P[i-1][0])*mPerLon(la),(P[i][1]-P[i-1][1])*111320))}return L}
+function along(P,L,f){const d=f*L[L.length-1];let i=1;while(i<L.length-1&&L[i]<d)i++;const a=P[i-1],b=P[i],t=(d-L[i-1])/((L[i]-L[i-1])||1),la=(a[1]+b[1])/2;return{p:[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],h:Math.atan2((b[0]-a[0])*mPerLon(la),(b[1]-a[1])*111320)}}
+
+/* ================= Fahrplan → Position zu jeder Uhrzeit ================= */
+let W=null;
+function coord(name){if(!W)return null;const P=W.SKPOS||{},A=W.SKPOSA||{};const n=String(name).split(",")[0].trim();
+  const tries=[n,n.replace(/\s*\(.*\)/,"").trim(),(n.match(/\(([^)]+)\)/)||[])[1]].filter(Boolean);for(const t of tries){const c=P[t]||A[t];if(c)return[c[1],c[0]]}return null}
+function times(z){const m=String(z||"").match(/(\d{1,2}):(\d{2})/g)||[];const ab=/Abfahrt|bis/i.test(z),an=/Ankunft/i.test(z);
+  if(m.length>=2)return{an:m[0].padStart(5,"0"),ab:m[1].padStart(5,"0")};if(m.length===1){const v=m[0].padStart(5,"0");return ab?{an:"00:00",ab:v}:an?{an:v,ab:"23:59"}:{an:v,ab:"23:59"}}return{an:"08:00",ab:"18:00"}}
+/* Uhrzeiten im Fahrplan sind Ortszeit des Hafens → in echte Zeit umrechnen */
+function ccOf(name){if(!W)return"";const P=W.SKPOS||{},A=W.SKPOSA||{};const n=String(name).split(",")[0].trim();const c=P[n]||A[n]||P[n.replace(/\s*\(.*\)/,"").trim()];return c&&c[2]||""}
+const flagOf=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].map(ch=>0x1F1E6+ch.charCodeAt(0)-65)):"";
+function zoneFor(name,c){try{if(W&&W.zoneOf)return W.zoneOf({type:"port",ort:name,flag:flagOf(ccOf(name)),lon:c[0],lat:c[1]})}catch(e){}return"Europe/Berlin"}
+function off(tz,ms){try{const d=new Date(ms),f=o=>new Date(d.toLocaleString("en-US",Object.assign({timeZone:o}))).getTime();return f(tz)-f("UTC")}catch(e){return 36e5}}
+const T=(d,hm,tz)=>{const u=Date.parse(d+"T"+hm+":00Z");return u-off(tz,u)};
+/* gleichnamige Häfen: der zur Region der Nachbarhäfen passende */
+const ALT={"Cartagena":[[-75.535,10.41],[-0.98,37.59]]};
+function plan(s){let rows=((s.rt&&s.rt.s)||[]).filter(r=>r[2]&&!/Seetag/i.test(r[2])).map(r=>({r,c:coord(r[2])})).filter(x=>x.c);
+  rows.forEach((x,i)=>{const n=x.r[2].split(",")[0].trim(),alt=ALT[n];if(!alt)return;const nb=(rows[i-1]||rows[i+1]);if(!nb)return;x.c=alt.slice().sort((a,b)=>Math.hypot(a[0]-nb.c[0],a[1]-nb.c[1])-Math.hypot(b[0]-nb.c[0],b[1]-nb.c[1]))[0]});
+  rows=rows.map(({r,c})=>{const t=times(r[3]),tz=zoneFor(r[2],c),nm=r[2].split(",")[0].trim();if(RIVER[nm])c=RIVER[nm][0];return{n:nm,c,an:T(r[0],t.an,tz),ab:T(r[0],t.ab,tz)}});
+  const M=[];rows.forEach(r=>{const l=M[M.length-1];if(l&&l.n===r.n){l.ab=r.ab}else M.push(r)});return M}
+function stateAt(s,t){const P=s.plan;if(!P||!P.length)return null;
+  for(let i=0;i<P.length;i++){const r=P[i];if(t>=r.an&&t<=r.ab)return{port:r,p:r.c,h:0};
+    const nx=P[i+1];if(nx&&t>r.ab&&t<nx.an){if(!r.route||r.rm!==!!MASK){r.route=seaRouteP(r,nx);r.L=pathLen(r.route);r.rm=!!MASK}const f=(t-r.ab)/(nx.an-r.ab);const q=along(r.route,r.L,f);return{sea:{from:r,to:nx,f},p:q.p,h:q.h,route:r.route}}}
+  return null}
+
+/* ================= Karte ================= */
+let SH=[],ready=false,sel=-1,lastMove=Date.now();
+const map=new maplibregl.Map({container:"map",center:[10,25],zoom:1.4,maxPitch:75,attributionControl:false,
   style:{version:8,projection:{type:"globe"},glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
     sources:{sat:{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19},omt:{type:"vector",url:"https://tiles.openfreemap.org/planet"}},
     layers:[{id:"bg",type:"background",paint:{"background-color":"#02060F"}},{id:"sat",type:"raster",source:"sat"},
       {id:"water",type:"fill",source:"omt","source-layer":"water",paint:{"fill-color":"#000","fill-opacity":0}}]}});
 map.on("style.load",()=>{try{map.setProjection({type:"globe"})}catch(e){}});
-/* Tag und Nacht: Nachtseite aus dem aktuellen Sonnenstand, mit Dämmerungsstufen */
-function sun(t){const d=t/864e5+2440587.5-2451545,g=(357.529+.98560028*d)*Math.PI/180,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*Math.PI/180,e=(23.439-36e-8*d)*Math.PI/180;
-  const dec=Math.asin(Math.sin(e)*Math.sin(L)),ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),gmst=(18.697374558+24.06570982441908*d)%24;let lon=(ra*180/Math.PI-gmst*15)%360;if(lon>180)lon-=360;if(lon<-180)lon+=360;return{dec,lon}}
-function nightPoly(t,alt){const S=sun(t),pts=[],a=alt*Math.PI/180;for(let x=-180;x<=180;x+=2){const H=(x-S.lon)*Math.PI/180;
-  /* Breite, bei der die Sonnenhöhe = alt: Lösung von sin(a)=sin φ sin δ + cos φ cos δ cos H */
-  const A=Math.sin(S.dec),B=Math.cos(S.dec)*Math.cos(H),r=Math.hypot(A,B),ph=Math.atan2(A,B);let v=Math.sin(a)/r;v=Math.max(-1,Math.min(1,v));
-  let lat=(Math.asin(v)-ph);lat=-(Math.PI/2-Math.abs(lat))*Math.sign(lat)||0;
-  pts.push([x,Math.max(-85,Math.min(85,termLat(S,H,a)))])}
-  const pole=S.dec>0?-85:85;return{type:"Feature",geometry:{type:"Polygon",coordinates:[[[-180,pole]].concat(pts,[[180,pole],[-180,pole]])]}}}
-/* numerisch: Breite der Grenze (Sonnenhöhe = a) bei Stundenwinkel H */
-function termLat(S,H,a){let lo=-90,hi=90;const f=p=>Math.sin(p*Math.PI/180)*Math.sin(S.dec)+Math.cos(p*Math.PI/180)*Math.cos(S.dec)*Math.cos(H)-Math.sin(a);
-  const sLo=f(lo);for(let i=0;i<40;i++){const m=(lo+hi)/2;if((f(m)>0)===(sLo>0))lo=m;else hi=m}return(lo+hi)/2}
+
+/* ---- Nacht mit Dämmerung und Stadtlichtern: eigenes Bild, jede Minute neu ---- */
+function sun(t){const d=t/864e5+2440587.5-2451545,g=(357.529+.98560028*d)*D2R,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*D2R,e=(23.439-36e-8*d)*D2R;
+  const dec=Math.asin(Math.sin(e)*Math.sin(L)),ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),gmst=(18.697374558+24.06570982441908*d)%24;let lon=(ra/D2R-gmst*15)%360;if(lon>180)lon-=360;if(lon<-180)lon+=360;return{dec,lon}}
+const NC=document.createElement("canvas");NC.width=1024;NC.height=1024;const NG=NC.getContext("2d");let LIGHTS=null;
+const ML=85.0511;
+(function loadLights(){const img=new Image();img.crossOrigin="anonymous";
+  img.onload=()=>{try{const c=document.createElement("canvas");c.width=1024;c.height=1024;const g=c.getContext("2d");g.drawImage(img,0,0,1024,1024);LIGHTS=g.getImageData(0,0,1024,1024).data;drawNight()}catch(e){LIGHTS=null}};
+  img.src="https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=VIIRS_Black_Marble&STYLES=&SRS=EPSG:3857&BBOX=-20037508.34,-20037508.34,20037508.34,20037508.34&WIDTH=1024&HEIGHT=1024&FORMAT=image/jpeg"})();
+const ROWLAT=Array.from({length:1024},(_,y)=>Math.atan(Math.sinh(Math.PI*(1-2*(y+.5)/1024)))/D2R);
+function drawNight(){const S=sun(Date.now()),id=NG.createImageData(1024,1024),o=id.data,sd=Math.sin(S.dec),cd=Math.cos(S.dec);
+  for(let y=0;y<1024;y++){const la=ROWLAT[y]*D2R,sl=Math.sin(la),cl=Math.cos(la);
+    for(let x=0;x<1024;x++){const lon=-180+(x+.5)/1024*360,alt=Math.asin(sl*sd+cl*cd*Math.cos((lon-S.lon)*D2R))/D2R;
+      /* Tag hell, Dämmerung bis −12°, dann tiefe Nacht */
+      const n=alt>=1?0:alt<=-12?1:(1-alt)/13;const dark=.72*n*n*(3-2*n),i=(y*1024+x)*4;
+      let L=0;if(LIGHTS&&n>.25){const v=LIGHTS[i]+LIGHTS[i+1]+LIGHTS[i+2];L=Math.min(1,Math.max(0,(v/765-.12)*2.2))*Math.min(1,(n-.25)/.5)}
+      o[i]=3+(255-3)*L;o[i+1]=8+(205-8)*L;o[i+2]=26+(130-26)*L;o[i+3]=255*Math.max(dark,L*.95)}}
+  NG.putImageData(id,0,0);const s=map.getSource("night");if(s){s.play();setTimeout(()=>s.pause(),300)}
+  const sp=map.getSource("sunpt");if(sp)sp.setData({type:"Feature",geometry:{type:"Point",coordinates:[S.lon,S.dec/D2R]}})}
 function lines(){const L=(lat,n)=>({type:"Feature",properties:{n},geometry:{type:"LineString",coordinates:Array.from({length:181},(_,i)=>[-180+i*2,lat])}});
   return{type:"FeatureCollection",features:[L(0,"Äquator"),L(23.44,"Wendekreis des Krebses"),L(-23.44,"Wendekreis des Steinbocks"),L(66.56,"Nördlicher Polarkreis"),L(-66.56,"Südlicher Polarkreis"),
     {type:"Feature",properties:{n:"Datumsgrenze"},geometry:{type:"LineString",coordinates:Array.from({length:171},(_,i)=>[180,-85+i])}}]}}
-function updNight(){const t=Date.now();["n0","n6","n12"].forEach((id,k)=>{const s=map.getSource(id);if(s)s.setData(nightPoly(t,[0,-6,-12][k]))});
-  const S=sun(t),p=map.getSource("sunpt");if(p)p.setData({type:"Feature",geometry:{type:"Point",coordinates:[S.lon,S.dec*180/Math.PI]}})}
-map.on("load",()=>{ready=true;WL=["water"];
-  [["n0",.22],["n6",.18],["n12",.18]].forEach(([id,o])=>{map.addSource(id,{type:"geojson",data:{type:"FeatureCollection",features:[]}});map.addLayer({id,type:"fill",source:id,maxzoom:9,paint:{"fill-color":"#020818","fill-opacity":o}})});
+map.on("load",()=>{ready=true;
+  map.addSource("night",{type:"canvas",canvas:NC,animate:false,coordinates:[[-180,ML],[180,ML],[180,-ML],[-180,-ML]]});
+  map.addLayer({id:"night",type:"raster",source:"night",maxzoom:10,paint:{"raster-opacity":1,"raster-fade-duration":0}});
   map.addSource("lines",{type:"geojson",data:lines()});
   map.addLayer({id:"lines",type:"line",source:"lines",maxzoom:9,paint:{"line-color":["match",["get","n"],"Äquator","#FFD24A","Datumsgrenze","#FF8A8A","#BFD6FF"],"line-width":["match",["get","n"],"Äquator",1.8,1],"line-dasharray":[3,3],"line-opacity":.85}});
   map.addLayer({id:"linel",type:"symbol",source:"lines",maxzoom:9,layout:{"symbol-placement":"line","text-field":["get","n"],"text-font":["Noto Sans Regular"],"text-size":12,"symbol-spacing":600},paint:{"text-color":"#fff","text-halo-color":"#000","text-halo-width":1.5}});
   map.addSource("sunpt",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
-  map.addLayer({id:"sun",type:"circle",source:"sunpt",maxzoom:9,paint:{"circle-radius":9,"circle-color":"#FFD24A","circle-blur":.3,"circle-stroke-color":"#fff","circle-stroke-width":1}});
-  updNight();setInterval(updNight,60000);
-  try{map.setSky({"sky-color":"#0B1A3D","horizon-color":"#7FA9E6","fog-color":"#BFD6F5","atmosphere-blend":["interpolate",["linear"],["zoom"],0,1,7,.5,10,0]})}catch(e){}
+  map.addLayer({id:"sun",type:"circle",source:"sunpt",maxzoom:9,paint:{"circle-radius":10,"circle-color":"#FFD24A","circle-blur":.35,"circle-stroke-color":"#fff","circle-stroke-width":1}});
+  map.addSource("route",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+  map.addLayer({id:"route",type:"line",source:"route",paint:{"line-color":["case",["==",["get","k"],"done"],"#FFFFFF","#7FB2FF"],"line-width":2.2,"line-dasharray":[2,1.5],"line-opacity":.9}});
   map.addSource("ships",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
-  map.addLayer({id:"sg",type:"circle",source:"ships",maxzoom:13,paint:{"circle-radius":16,"circle-color":"#2E8BFF","circle-opacity":.35,"circle-blur":.6}});
-  map.addLayer({id:"sd",type:"circle",source:"ships",maxzoom:13,paint:{"circle-radius":7,"circle-color":"#fff","circle-stroke-color":"#0A6FD8","circle-stroke-width":3}});
-  map.addLayer({id:"sl",type:"symbol",source:"ships",maxzoom:13,layout:{"text-field":["get","k"],"text-font":["Noto Sans Bold"],"text-size":13,"text-offset":[0,1.2],"text-anchor":"top","text-allow-overlap":false},paint:{"text-color":"#fff","text-halo-color":"#0B2470","text-halo-width":2}});
+  map.addLayer({id:"sg",type:"circle",source:"ships",maxzoom:12,paint:{"circle-radius":16,"circle-color":"#2E8BFF","circle-opacity":.4,"circle-blur":.6}});
+  map.addLayer({id:"sd",type:"circle",source:"ships",maxzoom:12,paint:{"circle-radius":7,"circle-color":"#fff","circle-stroke-color":"#0A6FD8","circle-stroke-width":3}});
+  map.addLayer({id:"sl",type:"symbol",source:"ships",maxzoom:12,layout:{"text-field":["get","k"],"text-font":["Noto Sans Bold"],"text-size":13,"text-offset":[0,1.2],"text-anchor":"top"},paint:{"text-color":"#fff","text-halo-color":"#0B2470","text-halo-width":2}});
   map.addSource("model",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
-  map.addLayer({id:"model",type:"fill-extrusion",source:"model",minzoom:12,paint:{"fill-extrusion-color":["get","c"],"fill-extrusion-base":["get","b"],"fill-extrusion-height":["get","t"],"fill-extrusion-vertical-gradient":true}});
-  map.on("click","sd",e=>go(+e.features[0].properties.i));map.on("click","sg",e=>go(+e.features[0].properties.i));
-  map.on("mouseenter","sd",()=>map.getCanvas().style.cursor="pointer");map.on("mouseleave","sd",()=>map.getCanvas().style.cursor="");
-  draw()});
+  map.addLayer({id:"model",type:"fill-extrusion",source:"model",minzoom:11,paint:{"fill-extrusion-color":["get","c"],"fill-extrusion-base":["get","b"],"fill-extrusion-height":["get","t"],"fill-extrusion-vertical-gradient":true}});
+  ["sd","sg"].forEach(l=>map.on("click",l,e=>go(+e.features[0].properties.i)));
+  drawNight();setInterval(drawNight,60000);tick();setInterval(tick,20000);requestAnimationFrame(spin)});
 
-/* Flottendaten aus der App (gleiche Domain) */
-function waitApp(n){let w;try{w=$("app").contentWindow}catch(e){}const s=w&&w.GL&&w.GL.ships;
-  if(s&&s.length){SH=s.map(x=>({n:x.n,lat:+x.lat,lon:+x.lon,type:x.type,ort:x.ort,zeit:x.zeit,weiter:x.weiter,pos:null,h:0})).filter(x=>isFinite(x.lat)&&isFinite(x.lon));$("st").remove();draw();return}
+/* ---- Flottendaten aus der App ---- */
+function waitApp(n){try{W=$("app").contentWindow}catch(e){}const s=W&&W.GL&&W.GL.ships;
+  if(s&&s.length){SH=s.map(x=>({n:x.n,lat:+x.lat,lon:+x.lon,type:x.type,ort:x.ort,zeit:x.zeit,rt:x.rt,fix:null}));SH.forEach(x=>{x.plan=plan(x)});const st=$("st");if(st)st.remove();tick();return}
   if(n>80){$("st").textContent="Flottendaten konnten nicht geladen werden.";return}setTimeout(()=>waitApp(n+1),250)}
 $("app").addEventListener("load",()=>waitApp(0));
-function draw(){if(!ready||!SH.length)return;
-  map.getSource("ships").setData({type:"FeatureCollection",features:SH.map((s,i)=>({type:"Feature",properties:{i,k:SHORT(s.n)},geometry:{type:"Point",coordinates:s.pos||[s.lon,s.lat]}}))});
-  const all=[];SH.forEach(s=>{if(s.pos)all.push(...shipGeo(CLASS[s.n]||"flow",s.pos,s.h))});map.getSource("model").setData({type:"FeatureCollection",features:all})}
+loadLand().then(()=>tick());
 
-/* Auf dem Wasser? Prüft die Wasserflächen der Karte im aktuellen Bild */
-const isW=(x,y)=>map.queryRenderedFeatures([[x-1,y-1],[x+1,y+1]],{layers:WL}).length>0;
-/* Nächstes Wasser finden; Schiff mit genug Abstand zur Kante, längs zur Kante ausgerichtet */
-function snap(p){const c=map.project(p);if(isW(c.x,c.y)&&isW(c.x+25,c.y)&&isW(c.x-25,c.y)&&isW(c.x,c.y+25)&&isW(c.x,c.y-25))return{p,h:null,moved:false};
-  for(let r=8;r<=420;r+=8)for(let a=0;a<360;a+=10){const ax=Math.cos(a*Math.PI/180),ay=Math.sin(a*Math.PI/180),x=c.x+r*ax,y=c.y+r*ay;
-    if(isW(x,y)){let k=0;while(k<60&&isW(x+ax*(k+4),y+ay*(k+4)))k+=4;const d=Math.min(k/2,30);const q=map.unproject([x+ax*d,y+ay*d]);
-      const hdg=Math.atan2(ax,-ay)+Math.PI/2+map.getBearing()*Math.PI/180;return{p:[q.lng,q.lat],h:hdg,moved:true}}}
-  return{p,h:null,moved:false}}
-function go(i){const s=SH[i],p=s.pos||[s.lon,s.lat],sea=s.type==="sea";
-  $("info").style.display="block";$("info").innerHTML="<b></b><br><span></span>";$("info").querySelector("b").textContent=s.n;$("info").querySelector("span").textContent=(sea?s.ort:"Im Hafen: "+s.ort)+(s.zeit?" · "+s.zeit:"");
-  const whenIdle=f=>{if(map.loaded())setTimeout(f,150);else map.once("idle",f)};
-  const close=()=>{map.flyTo({center:s.pos||p,zoom:sea?13.6:15,pitch:58,bearing:-20,duration:sea?3500:6500,curve:1.5,essential:true});
-    map.once("moveend",()=>whenIdle(()=>{if(!s.fine){const r=snap(s.pos||p);s.pos=r.p;if(r.h!=null)s.h=r.h;s.fine=1;draw()}
-      map.easeTo({center:s.pos,zoom:sea?14.6:15.6,bearing:s.h*180/Math.PI+35,pitch:62,duration:2600})}))};
-  /* Seetag: Position ist aus dem Fahrplan geschätzt. Erst aus der Höhe (Zoom 7) aufs offene Meer legen, mit Abstand zur Küste, dann hinunter. */
-  if(sea&&!s.coarse){map.flyTo({center:p,zoom:7,pitch:0,bearing:0,duration:4500,curve:1.4,essential:true});
-    map.once("moveend",()=>whenIdle(()=>{const r=snap(p);s.pos=r.p;s.h=r.h==null?0:r.h;s.coarse=1;draw();close()}))}
-  else close()}
-$("back").onclick=()=>{$("info").style.display="none";map.flyTo({center:map.getCenter(),zoom:1.3,pitch:0,bearing:0,duration:4500})};
+/* Position jedes Schiffs jetzt: im Hafen am (genäherten) Liegeplatz, auf See entlang des Seewegs nach Fahrplan */
+function now(s){const st=stateAt(s,Date.now());if(st){s.st=st;if(st.port){if(s.fix&&s.fix.port===st.port.n)return{p:s.fix.p,h:s.fix.h};return{p:st.p,h:0}}return{p:st.p,h:st.h}}
+  s.st=null;let p=[s.lon,s.lat];if(MASK){const [x,y]=nearestWater(...cell(p[0],p[1]));p=[lonOf(x),latOf(y)]}return{p,h:0}}
+function tick(){if(!ready||!SH.length)return;const F=[],M=[];
+  SH.forEach((s,i)=>{const q=(sel===i&&s.hold&&Date.now()-s.hold<60000)?s.cur:now(s);s.cur=q;F.push({type:"Feature",properties:{i,k:SHORT(s.n)},geometry:{type:"Point",coordinates:q.p}});M.push(...shipGeo(CLASS[s.n]||"flow",q.p,q.h))});
+  map.getSource("ships").setData({type:"FeatureCollection",features:F});map.getSource("model").setData({type:"FeatureCollection",features:M});
+  if(sel>=0)showRoute(sel)}
+function showRoute(i){const s=SH[i],st=s.st;if(!st||!st.sea){map.getSource("route").setData({type:"FeatureCollection",features:[]});return}
+  const R=st.route,L=pathLen(R),d=st.sea.f*L[L.length-1];const done=[],todo=[];R.forEach((p,k)=>{(L[k]<=d?done:todo).push(p)});done.push(s.cur.p);todo.unshift(s.cur.p);
+  map.getSource("route").setData({type:"FeatureCollection",features:[{type:"Feature",properties:{k:"done"},geometry:{type:"LineString",coordinates:done.length>1?done:[s.cur.p,s.cur.p]}},{type:"Feature",properties:{k:"todo"},geometry:{type:"LineString",coordinates:todo}}]})}
+const isW=(x,y)=>map.queryRenderedFeatures([[x-1,y-1],[x+1,y+1]],{layers:["water"]}).length>0;
+function snap(p){const c=map.project(p);if(isW(c.x,c.y)&&isW(c.x+25,c.y)&&isW(c.x-25,c.y)&&isW(c.x,c.y+25)&&isW(c.x,c.y-25))return{p,h:null};
+  for(let r=8;r<=420;r+=8)for(let a=0;a<360;a+=10){const ax=Math.cos(a*D2R),ay=Math.sin(a*D2R),x=c.x+r*ax,y=c.y+r*ay;
+    if(isW(x,y)){let k=0;while(k<60&&isW(x+ax*(k+4),y+ay*(k+4)))k+=4;const d=Math.min(k/2,30),q=map.unproject([x+ax*d,y+ay*d]);return{p:[q.lng,q.lat],h:Math.atan2(ax,-ay)+Math.PI/2+map.getBearing()*D2R}}}
+  return{p,h:null}}
+const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const dm=t=>{const d=new Date(t);return d.getDate()+"."+(d.getMonth()+1)+"."};
+function go(i){sel=i;lastMove=Date.now();const s=SH[i],q=s.cur||now(s),st=s.st;showRoute(i);
+  const line=st&&st.sea?"Auf See: "+st.sea.from.n+" → "+st.sea.to.n+" · Ankunft "+dm(st.sea.to.an)+" "+hm(st.sea.to.an)+" Uhr":st&&st.port?"Im Hafen: "+st.port.n+" · bis "+hm(st.port.ab)+" Uhr":(s.type==="sea"?s.ort:"Im Hafen: "+s.ort);
+  $("info").style.display="block";$("info").innerHTML="<b></b><br><span></span>";$("info").querySelector("b").textContent=s.n;$("info").querySelector("span").textContent=line;
+  const sea=!!(st&&st.sea);
+  map.flyTo({center:q.p,zoom:sea?13.4:15,pitch:58,bearing:-20,duration:6500,curve:1.5,essential:true});
+  map.once("moveend",()=>{const fin=()=>{let p=s.cur.p,h=s.cur.h;const r=snap(p);p=r.p;if(!sea&&r.h!=null)h=r.h;if(!sea&&st&&st.port)s.fix={port:st.port.n,p,h};
+      s.cur={p,h};s.hold=Date.now();tick();map.easeTo({center:p,zoom:sea?14.4:15.6,bearing:h/D2R+35,pitch:62,duration:2600})};if(map.loaded())setTimeout(fin,150);else map.once("idle",fin)})}
+$("back").onclick=()=>{sel=-1;$("info").style.display="none";map.getSource("route").setData({type:"FeatureCollection",features:[]});map.flyTo({center:map.getCenter(),zoom:1.4,pitch:0,bearing:0,duration:4500});lastMove=Date.now()-8000};
+/* Globus dreht sich langsam, solange niemand ihn bewegt */
+["mousedown","touchstart","wheel"].forEach(ev=>map.getCanvas().addEventListener(ev,()=>{lastMove=Date.now()},{passive:true}));
+let lt=0;function spin(t){const dt=lt?(t-lt)/1000:0;lt=t;if(ready&&sel<0&&map.getZoom()<3.2&&Date.now()-lastMove>5000&&!map.isMoving()){const c=map.getCenter();map.setCenter([c.lng+dt*4,c.lat])}requestAnimationFrame(spin)}
 }
 </script>
 </body>
