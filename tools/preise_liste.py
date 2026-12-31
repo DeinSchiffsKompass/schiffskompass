@@ -60,6 +60,9 @@ def main():
     L = open(sys.argv[1], encoding="utf-8").read().splitlines()
     m = re.search(r"(?:Stand:|GESAMTSTAND|Erhebung am)\s*(\d{2})\.(\d{2})\.(\d{4})", "\n".join(L[:4]))
     if not m: m = re.search(r"^Mein Schiff;[^\n]*;(\d{2})\.(\d{2})\.(\d{4})\s*$", L[0])  # Teilliste ab 31.12.2026
+    if not m:
+        mi = re.search(r"^Mein Schiff;[^\n]*;(\d{4})-(\d{2})-(\d{2})\s*$", L[0])  # historische Teilliste (ISO-Datum)
+        if mi: m = re.search(r"(\d{2})\.(\d{2})\.(\d{4})", "%s.%s.%s" % (mi.group(3), mi.group(2), mi.group(1)))
     if not m: sys.exit("Kein „Stand: TT.MM.JJJJ“ gefunden")
     # ISO-Daten (JJJJ-MM-TT) in Tabellenzeilen auf TT.MM.JJJJ bringen
     L = [re.sub(r"(?<=;)(\d{4})-(\d{2})-(\d{2})(?=;)", lambda x: "%s.%s.%s" % (x.group(3), x.group(2), x.group(1)), l) for l in L]
