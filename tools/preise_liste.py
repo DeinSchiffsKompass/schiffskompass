@@ -40,17 +40,36 @@ def colmap(hdr):
             elif re.search(r"allein|einzelbeleg|1\s*(person|erw)", t): occ = "1"
         M[i] = cab + ("|" + occ if occ else "")
     return M
+S4 = {"Innen": "Innenkabine", "Außen": "Außenkabine", "Balkon": "Balkonkabine", "Suite": "Suite", "Junior_Suite": "Junior Suite",
+      "Familien": "Familienkabine", "Veranda": "Verandakabine"}
+S4R = {"Suite": "Suite", "Junior_Suite": "Junior_Suite", "Familien": "Familienkabine", "Veranda": "Verandakabine"}
+def norm4(h0):
+    """Teilliste ab 31.12.2026: kurze Spaltennamen (Innen_EUR, Suite_Alleinbelegung_EUR, 2E_1K_Innen_Gesamt_EUR, …_Mit_Flug_…)
+    auf die Schema-v2/v3-Namen abbilden. pP-Familienspalten werden ignoriert (Gesamtpreis zählt)."""
+    fl = "_Mit_Flug" in h0; h = h0.replace("_Mit_Flug", "")
+    m = re.match(r"^(Innen|Außen|Balkon|Suite|Junior_Suite|Familien|Veranda)_EUR$", h)
+    if m: h = S4[m.group(1)] + "_EUR"
+    m = re.match(r"^(Suite|Junior_Suite|Familien|Veranda)_Alleinbelegung_EUR$", h)
+    if m: h = "Reguläre_Kabine_" + S4R[m.group(1)] + "_Alleinbelegung_EUR"
+    m = re.match(r"^2E_([12])K_(.+)_Gesamt_EUR$", h)
+    if m and m.group(2) in S4: h = "2E+%sK_%s_Gesamt_EUR" % (m.group(1), S4[m.group(2)])
+    if h == h0.replace("_Mit_Flug", "") and h == h0: return h0
+    return h[:-4] + "_Mit_Flug_EUR" if fl else h
+
 def main():
     L = open(sys.argv[1], encoding="utf-8").read().splitlines()
     m = re.search(r"(?:Stand:|GESAMTSTAND|Erhebung am)\s*(\d{2})\.(\d{2})\.(\d{4})", "\n".join(L[:4]))
+    if not m: m = re.search(r"^Mein Schiff;[^\n]*;(\d{2})\.(\d{2})\.(\d{4})\s*$", L[0])  # Teilliste ab 31.12.2026
     if not m: sys.exit("Kein „Stand: TT.MM.JJJJ“ gefunden")
+    # ISO-Daten (JJJJ-MM-TT) in Tabellenzeilen auf TT.MM.JJJJ bringen
+    L = [re.sub(r"(?<=;)(\d{4})-(\d{2})-(\d{2})(?=;)", lambda x: "%s.%s.%s" % (x.group(3), x.group(2), x.group(1)), l) for l in L]
     T = "%s-%s-%s" % (m.group(3), m.group(2), m.group(1))
     P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "preise.json")
     d = json.load(open(P, encoding="utf-8")); H = d.setdefault("h", {})
     for k in [k for k in H if k.split("|")[1] <= T]: del H[k]
     hi = next(i for i, l in enumerate(L) if l.startswith("Reisenummer;"))
     import csv
-    HDR = [x.strip() for x in next(csv.reader([L[hi]], delimiter=";"))]
+    HDR = [norm4(x.strip()) for x in next(csv.reader([L[hi]], delimiter=";"))]
     if any(h.startswith("Einzelinnenkabine_EUR") for h in HDR):
         return v2(L, hi, HDR, T, P, d, H)
     if "Belegung" in HDR and "Kabinenfilter" in HDR:
